@@ -1,16 +1,23 @@
 # Changelog
 
-## Unreleased
+## 2026.11.29
 
-- [fix] The Shop Pay button follows the theme border radius instead of its built-in 12px corners
-- [feat] Tabbed products tabs are uppercase and letter-spaced, with an underline that grows into the selected tab and a panel that slides in. A heading sits on the left of the tabs on wider screens; without one, the tabs are centered
-- [fix] The featured product hero button keeps its own width instead of stretching across the text column
-- [fix] Collection reveal uses the heading font on every row by default; alternating fonts is now opt-in
-- [feat] New "Collection reveal" section: collection names set very large, one per row. Hovering a row dims the others and shows that collection's image, which follows the pointer. Rows can alternate the heading and body fonts. On touch screens the images stay hidden and the rows are plain links
-- [feat] New "Collection bubbles" section: a row of round collection thumbnails with labels, centered when it fits and scrolling sideways when it doesn't
-- [feat] New "Featured product hero" section: a full-bleed image with a headline and, on top of it, the featured product's card (quick shop, price, swatches), on the left or right
-- [feat] New "Large wordmark" footer setting: shows the footer logo, or the shop name, across the full width at the bottom of the footer. The shop name is stretched to fit on one line whatever its length. Off by default
-- [fix] Testimonials without an author image no longer show a placeholder image: the author image input has no placeholder default, so a testimonial only shows an avatar when one is picked. The section preset still comes with images
+- [fix] The Shop Pay button follows the theme border radius instead of its built-in 12px corners (#270)
+- [feat] Tabbed products tabs are uppercase and letter-spaced, with an underline that grows into the selected tab and a panel that slides in. A heading sits on the left of the tabs on wider screens; without one, the tabs are centered (#268)
+- [fix] The featured product hero button keeps its own width instead of stretching across the text column (#269)
+- [fix] Collection reveal uses the heading font on every row by default; alternating fonts is now opt-in (#268)
+- [feat] New "Collection reveal" section: collection names set very large, one per row. Hovering a row dims the others and shows that collection's image, which follows the pointer. Rows can alternate the heading and body fonts. On touch screens the images stay hidden and the rows are plain links (#267)
+- [feat] New "Collection bubbles" section: a row of round collection thumbnails with labels, centered when it fits and scrolling sideways when it doesn't (#267)
+- [feat] New "Featured product hero" section: a full-bleed image with a headline and, on top of it, the featured product's card (quick shop, price, swatches), on the left or right (#267)
+- [feat] New "Large wordmark" footer setting: shows the footer logo, or the shop name, across the full width at the bottom of the footer. The shop name is stretched to fit on one line whatever its length. Off by default (#266)
+- [fix] Customer Account API rate limits (HTTP 429) are handled in `customerAccount.graphql`: a query is retried once when `Retry-After` is 2 seconds or less; a longer wait, a second 429 or any mutation fails with "Too many requests, please try again in N seconds." instead of an unhandled error. Mutations are never retried (#265)
+- [fix] Testimonials without an author image no longer show a placeholder image: the author image input has no placeholder default, so a testimonial only shows an avatar when one is picked. The section preset still comes with images (#264)
+- [fix] The cart follows the customer session through Hydrogen's cart and customer account handlers: signing in attaches the customer to the cart, signing out (including `customerAccount.logout()` from loaders) detaches them or expires the cart cookie, and first carts are created with the customer attached. Under `vite dev` the plain cart handlers stay registered, because Hydrogen 2026.10.3's customer-account package has no development build (#253)
+- [fix] Google Tag Manager loads only after Shopify's Customer Privacy API allows analytics, and loads as soon as a visitor accepts the consent banner. In regions without a consent requirement it loads as before (#252)
+- [fix] `window.Shopify.actions.openCart()` opens Pilot's cart drawer; the Shop Pay button is disabled whenever add to cart is (unavailable variant or a cart change in flight); product and collection views also dispatch the standard `shopify:product:view` and `shopify:collection:view` DOM events (#251)
+- [fix] `robots.txt` follows Hydrogen 2026.10's guidance: blocks `/buy/`, `/api/` and `/__shopify`, disallows cart, account and search pages under every market prefix too (never `/*/cart`), drops the `/search/` exception and is served as `text/plain` with a one-day cache (#249)
+- [fix] Sync Hydrogen 2026.10.3's bundled agent skills into `.agents/skills/` and `.claude/skills/`, and rename `createShopifyRouteTemplates` to `defineShopifyRouteTemplates` (#250)
+- [fix] `/sitemap-weaverse.xml` answers `503` with `Retry-After` and `no-store` when Weaverse custom pages fail to load, so crawlers keep the last good sitemap instead of caching a partial one. Upgrade `@weaverse/hydrogen` to 6.6.0, whose `fetchCustomPages` rejects instead of returning a partial list (#248)
 - [fix] Scrollytelling steps line up their text: the paragraph spans the text column instead of a narrower box pushed to the left, the button keeps its own width instead of stretching across the column, and new steps start left-aligned with a larger heading (5xl on desktop) and paragraph. The preset button shows its label (#246)
 - [feat] New "Recently viewed" section: the products a shopper viewed before, most recent first, without the product on screen. Product pages remember up to 12 products in the browser's storage, and the new `/api/recently-viewed` route returns their cards in the shopper's market. The section hides itself on the storefront until there is a product to show (#246)
 - [feat] New "Complete the look" section for product pages: a row of the products that go with the current one, from Shopify's complementary recommendations (set per product in the Search & Discovery app). The product route streams them like related products; the section hides itself on the storefront when a product has none and shows a setup hint in Studio (#246)
