@@ -2,6 +2,20 @@
 
 PR: [#177](https://github.com/Weaverse/pilot/pull/177)
 
+## 2026-11-30: static toolchain and storefront CLI
+
+Follow the [shared toolchain contract](https://github.com/Weaverse/weaverse/blob/main/.specs/2026-11-20-sdk-viteplus-checks.md#2026-11-30-vite-18-toolchain-contract).
+Use the matching tsrs in CI; retain `tsc` locally and TypeScript for GraphQL.
+Use the same Vite core for the storefront and Vite+. Keep the npm commands:
+`dev` and `dev:https` use `vp dev` after the Hydrogen skills check; `preview`
+builds with React Router before `vp preview`, while `start` only previews.
+Keep the HTTP `--port 3456` argument patchable and set the Hydrogen HTTPS
+plugin to port 3456 for the registered callback. Verify prewarm and shutdown
+separately from the build. The service worker, complexity limit and npm
+install policy are unchanged. The installed Hydrogen release disables
+`shopify hydrogen build`; a successful React Router build does not verify
+a consumer that still invokes that command.
+
 ## Outcome
 
 Pilot runs its static checks through Vite+ (Oxlint and Oxfmt) instead of Biome, Ultracite and `@weaverse/biome`, and its direct dependencies, devDependencies, overrides, Node engine range and GitHub Actions pins are current stable releases. Storefront behavior, Hydrogen commands and Weaverse contracts stay the same.
