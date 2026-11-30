@@ -45,9 +45,9 @@ export const themeSchema: WeaverseThemeSchema = {
   },
   // Settings groups listed in the Studio Page Outline, by group name.
   outline: {
-    header: ["Scrolling announcements", "Header"],
-    footer: ["Footer"],
-    "popups-and-newsletter": ["Newsletter Popup"],
+    header: [announcementSettings.group, headerSettings.group],
+    footer: [footerSettings.group],
+    "popups-and-newsletter": [newsletterSettings.group],
   },
   settings: [
     generalSettings,
