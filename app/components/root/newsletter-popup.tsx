@@ -150,7 +150,7 @@ export function NewsletterPopup() {
         >
           <ShopifyInboxOverlayGuard />
           <div
-            {...getThemeElementProps("Newsletter Popup")}
+            {...getThemeElementProps(newsletterSettings.group)}
             className={cn(
               "relative w-full overflow-hidden rounded-lg bg-white",
               isModal

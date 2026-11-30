@@ -25,6 +25,7 @@ import { Logo } from "./logo";
 import { DesktopMenu } from "./menu/desktop-menu";
 import { MobileMenu } from "./menu/mobile-menu";
 import { PredictiveSearchButton } from "./predictive-search";
+import { headerSettings } from "~/weaverse/settings/header";
 
 const variants = cva("", {
   variants: {
@@ -228,7 +229,7 @@ export function Header() {
 
   return (
     <header
-      {...getThemeElementProps("Header")}
+      {...getThemeElementProps(headerSettings.group)}
       className={cn(
         "z-10 w-full",
         "transition-all duration-300 ease-in-out",

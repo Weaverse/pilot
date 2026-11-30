@@ -8,6 +8,7 @@ import { ShopifyInboxOverlayGuard } from "~/components/shopify-inbox";
 import { useShopMenu } from "~/hooks/use-shop-menu";
 import type { SingleMenuItem } from "~/types/menu";
 import { cn } from "~/utils/cn";
+import { headerSettings } from "~/weaverse/settings/header";
 
 export function MobileMenu() {
   const { headerMenu } = useShopMenu();
@@ -34,7 +35,7 @@ export function MobileMenu() {
         />
         <Dialog.Content
           // The open drawer renders the Header settings over the page.
-          {...getThemeElementProps("Header")}
+          {...getThemeElementProps(headerSettings.group)}
           onCloseAutoFocus={(e) => e.preventDefault()}
           className={cn([
             "fixed inset-0 z-10 h-screen bg-(--color-header-bg) pt-4 pb-2 text-(--color-header-text)",
