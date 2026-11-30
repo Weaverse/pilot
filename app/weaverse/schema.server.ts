@@ -43,6 +43,12 @@ export const themeSchema: WeaverseThemeSchema = {
     // excludeFilenamePrefixes: ["thumb_v"],
     excludeProductFiles: true,
   },
+  // Settings groups listed in the Studio Page Outline, by group name.
+  outline: {
+    header: [announcementSettings.group, headerSettings.group],
+    footer: [footerSettings.group],
+    "popups-and-newsletter": [newsletterSettings.group],
+  },
   settings: [
     generalSettings,
     typographySettings,

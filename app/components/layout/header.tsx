@@ -1,3 +1,4 @@
+import { getThemeElementProps } from "@weaverse/schema";
 import { useThemeSettings } from "@weaverse/hydrogen/react-router";
 import { cva } from "class-variance-authority";
 import { useEffect, useRef, useState } from "react";
@@ -24,6 +25,7 @@ import { Logo } from "./logo";
 import { DesktopMenu } from "./menu/desktop-menu";
 import { MobileMenu } from "./menu/mobile-menu";
 import { PredictiveSearchButton } from "./predictive-search";
+import { headerSettings } from "~/weaverse/settings/header";
 
 const variants = cva("", {
   variants: {
@@ -227,6 +229,7 @@ export function Header() {
 
   return (
     <header
+      {...getThemeElementProps(headerSettings.group)}
       className={cn(
         "z-10 w-full",
         "transition-all duration-300 ease-in-out",

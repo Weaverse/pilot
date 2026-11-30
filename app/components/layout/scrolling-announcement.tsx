@@ -1,7 +1,9 @@
+import { getThemeElementProps } from "@weaverse/schema";
 import { useThemeSettings } from "@weaverse/hydrogen/react-router";
 import { useEffect } from "react";
 import { useLegacyThemeText } from "~/hooks/use-legacy-theme-text";
 import type { ThemeSettings } from "~/types/weaverse";
+import { announcementSettings } from "~/weaverse/settings/announcements";
 
 const MAX_DURATION = 20;
 
@@ -58,6 +60,7 @@ export function ScrollingAnnouncement() {
 
   return (
     <div
+      {...getThemeElementProps(announcementSettings.group)}
       id="announcement-bar"
       className="relative flex items-center overflow-hidden text-center whitespace-nowrap"
       style={

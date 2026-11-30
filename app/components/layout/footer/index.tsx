@@ -1,3 +1,4 @@
+import { getThemeElementProps } from "@weaverse/schema";
 import { ShopifyImage } from "~/components/shopify-image";
 import {
   useThemeSettings,
@@ -14,6 +15,7 @@ import { NewsletterForm } from "./newsletter-form";
 import { PaymentMethods } from "./payment-methods";
 import { SocialLinks } from "./social-links";
 import { StoreInfo } from "./store-info";
+import { footerSettings } from "~/weaverse/settings/footer";
 
 const footerVariants = cva("", {
   variants: {
@@ -61,6 +63,7 @@ export function Footer() {
 
   return (
     <footer
+      {...getThemeElementProps(footerSettings.group)}
       className={cn(
         "w-full bg-(--color-footer-bg) pt-9 text-(--color-footer-text) lg:pt-16",
         footerVariants({ padding: footerWidth }),
