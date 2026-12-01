@@ -102,7 +102,7 @@ Pilot is designed to be developed *with* an agent:
 ## Commands
 
 ```bash
-npm run dev          # dev server on http://localhost:3456 (vite dev)
+npm run dev          # dev server on http://localhost:3456 (vp dev)
 npm run dev:https    # HTTPS dev server for Customer Account login
 npm run build        # production build (react-router build)
 npm run preview      # build, then preview the production bundle

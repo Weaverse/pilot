@@ -91,7 +91,10 @@ export default defineConfig(({ isSsrBuild }) => ({
   plugins: [
     // Customer Account OAuth needs an HTTPS origin; `npm run dev:https`
     // serves https://local.tryhydrogen.dev with local certificates.
-    localHttps({ enabled: process.env.npm_lifecycle_event === "dev:https" }),
+    localHttps({
+      enabled: process.env.npm_lifecycle_event === "dev:https",
+      port: 3456,
+    }),
     ...oxygen(),
     reactRouter(),
     tailwindcss(),

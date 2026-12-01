@@ -34,9 +34,9 @@
     "build:icons": "node ./other/build-icons.mjs",
     "predev": "node ./other/build-icons.mjs",
     "add-icon": "node ./other/add-icon.mjs",
-    "dev": "hydrogen skills check --mode=warn && vite dev --port 3456",
-    "preview": "react-router build && vite preview --port 3456",
-    "start": "vite preview --port 3456",
+    "dev": "hydrogen skills check --mode=warn && vp dev --port 3456",
+    "preview": "react-router build && vp preview --port 3456",
+    "start": "vp preview --port 3456",
     "typecheck": "react-router typegen && tsc --noEmit && hydrogen gql check --fail-on-warn",
     "typecheck:ci": "react-router typegen && tsrs --noEmit && hydrogen gql check --fail-on-warn",
     "weaverse:manifest": "node ./other/generate-component-manifest.mjs",
@@ -49,7 +49,7 @@
     "check:fix": "vp check --fix app other public tests env.d.ts package.json playwright.unit.config.ts react-router.config.ts server.ts tsconfig.json virtual-modules.d.ts vite.config.ts",
     "format": "vp fmt --write app other public tests env.d.ts package.json playwright.unit.config.ts react-router.config.ts server.ts tsconfig.json virtual-modules.d.ts vite.config.ts",
     "format:check": "vp fmt --check app other public tests env.d.ts package.json playwright.unit.config.ts react-router.config.ts server.ts tsconfig.json virtual-modules.d.ts vite.config.ts",
-    "dev:https": "hydrogen skills check --mode=warn && vite dev --port 3456",
+    "dev:https": "hydrogen skills check --mode=warn && vp dev --port 3456",
     "deploy": "shopify hydrogen deploy --assets-dir dist/client --worker-dir dist/server"
   },
   "dependencies": {
@@ -105,10 +105,10 @@
     "eslint-plugin-sonarjs": "4.2.2",
     "gql.tada": "1.11.5",
     "tailwindcss": "4.3.5",
-    "tsrs": "7.1.0-beta.tsrs2",
+    "tsrs": "7.1.0-beta.tsrs4",
     "typescript": "6.0.3",
-    "vite": "8.3.8",
-    "vite-plus": "1.7.0"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+    "vite-plus": "1.8.0"
   },
   "overrides": {
     "body-parser": "1.20.9",
