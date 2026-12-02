@@ -3,7 +3,6 @@ import {
   parseCollectionParams,
   serializeCollectionParams,
 } from "@shopify/hydrogen";
-import { parseCategoryFilters } from "../../app/components/product-grid/collection-browse";
 import { getPaginationVariables } from "../../app/utils/pagination";
 import { getLegacyBrowseRedirect } from "../../app/routes/collections/utils";
 
@@ -79,9 +78,7 @@ test("category filters round-trip through the URL", () => {
     reverse: false,
   });
 
-  // Hydrogen 2026.10.2 writes `filter.p.category` but doesn't read it back.
-  expect(parseCollectionParams(params).filters).toEqual([]);
-  expect(parseCategoryFilters(params)).toEqual([category]);
+  expect(parseCollectionParams(params).filters).toEqual([category]);
 
   const legacyTarget = legacy(
     `/collections/all?filter.category=${encodeURIComponent(
@@ -89,8 +86,8 @@ test("category filters round-trip through the URL", () => {
     )}`,
   );
   expect(
-    parseCategoryFilters(
+    parseCollectionParams(
       new URL(legacyTarget as string, "https://shop.test").searchParams,
-    ),
+    ).filters,
   ).toEqual([category]);
 });
