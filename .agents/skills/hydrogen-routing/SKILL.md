@@ -8,7 +8,7 @@ description: >
   or localized path prefixes from defineShopifyI18n.
 metadata:
   source: "@shopify/hydrogen"
-  version: "2026.10.3"
+  version: "2026.10.4"
   hash: "sha256:2a7bcd2e19c64c4f02cf8d9a67f1871489c6cf69b03000638133160c0a1aacf5"
 ---
 

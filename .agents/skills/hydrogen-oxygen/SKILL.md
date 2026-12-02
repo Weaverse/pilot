@@ -7,7 +7,7 @@ description: >
   behavior.
 metadata:
   source: "@shopify/hydrogen"
-  version: "2026.10.3"
+  version: "2026.10.4"
   hash: "sha256:530fef2d3e893bac0d9d2a2e554d7ccb2c9ae8a989019c9af5bde98fc954ed4e"
 ---
 
