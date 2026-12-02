@@ -7,7 +7,7 @@ import {
   useThemeSettings,
   withWeaverse,
 } from "@weaverse/hydrogen/react-router";
-import { type CSSProperties, useEffect } from "react";
+import { type CSSProperties, useEffect, useRef } from "react";
 import type { LinksFunction, LoaderFunctionArgs, MetaArgs } from "react-router";
 import {
   data as routeData,
@@ -26,7 +26,7 @@ import { useLegacyThemeText } from "~/hooks/use-legacy-theme-text";
 import type { ThemeSettings } from "~/types/weaverse";
 import { getSeoMeta, type SeoConfig } from "~/utils/seo-meta";
 import { loadCriticalData, loadDeferredData } from "./.server/root";
-import { CartProvider } from "./components/cart/cart-store";
+import { CartProvider, useCartActions } from "./components/cart/cart-store";
 import { IconSprite } from "./components/icon-sprite";
 import { Footer } from "./components/layout/footer";
 import { Header } from "./components/layout/header";
@@ -137,6 +137,25 @@ export function ErrorBoundary({ error }: { error: Error }) {
   );
 }
 
+/**
+ * Moves the cart to the page's market when it changes without the market
+ * selector, such as on browser back/forward. `GET /api/cart` resets the
+ * cart's buyer country to the requesting page's market (Hydrogen 2026.10.4),
+ * so a refresh is enough. The selector moves the cart itself.
+ */
+function CartMarketSync({ pathPrefix }: { pathPrefix: string }) {
+  const { refresh } = useCartActions();
+  const previous = useRef(pathPrefix);
+  useEffect(() => {
+    if (previous.current === pathPrefix) {
+      return;
+    }
+    previous.current = pathPrefix;
+    refresh();
+  }, [pathPrefix, refresh]);
+  return null;
+}
+
 export const Layout = withWeaverse(function RootLayout({
   children,
 }: {
@@ -212,9 +231,10 @@ export const Layout = withWeaverse(function RootLayout({
          * so the bus exists before any route publishes, and so
          * `window.Shopify` is created by plain assignment before the header
          * lazy-loads account.js (which would otherwise define it as
-         * non-configurable). It starts once with its first props; the
-         * `syncShopifyMarket` effect above follows client-side market
-         * switches.
+         * non-configurable). It starts once with its first props, while
+         * Pilot switches markets without a page load (see "Markets" in
+         * AGENTS.md): the `syncShopifyMarket` effect above moves
+         * `window.Shopify` and `CartMarketSync` moves the cart.
          */}
         {data ? (
           <ShopifyScripts
@@ -283,6 +303,7 @@ export const Layout = withWeaverse(function RootLayout({
             <CustomAnalytics />
             <PageView />
             <CartAnalytics />
+            <CartMarketSync pathPrefix={locale.pathPrefix} />
             <TooltipProvider disableHoverableContent>
               <div
                 className="flex min-h-screen flex-col"

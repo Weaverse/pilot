@@ -49,7 +49,9 @@ export function parseGid(gid: string | undefined): {
  * `<ShopifyScripts>` writes the market (country, currency, locale, routes
  * root) into `window.Shopify` once, from its first props. Without this,
  * Shopify's analytics and web components keep reporting the market the
- * visitor landed on. Mirrors the fields of Hydrogen's bootstrap script.
+ * visitor landed on. Mirrors every market-bound field of Hydrogen's bootstrap
+ * script; `tests/unit/shopify-market-sync.test.ts` compares the result with a
+ * fresh page load of the target market.
  */
 export function syncShopifyMarket({
   country,

@@ -14,6 +14,9 @@ import { syncShopifyMarket } from "~/utils/shopify";
  * Without JavaScript the form posts to the same endpoint, which moves the cart
  * and redirects to `redirectTo`.
  *
+ * Switching without a page load is deliberate (Hydrogen assumes one locale per
+ * page load): see "Markets" in AGENTS.md for what is kept in sync and how.
+ *
  * The submit control is a plain button, never a `Popover.Close`: closing the
  * popover unmounts this form synchronously during the click, so the browser
  * drops the submission. `onSwitch` closes it once the submission has started.
