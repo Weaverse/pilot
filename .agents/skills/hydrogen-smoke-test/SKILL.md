@@ -7,7 +7,7 @@ description: >
   robots.txt, Shop Pay, or framework middleware integration.
 metadata:
   source: "@shopify/hydrogen"
-  version: "2026.10.3"
+  version: "2026.10.4"
   hash: "sha256:0601cad53e78a1ba95890b8149807d66e24a245a2905ac533daad131a918e3c3"
 ---
 

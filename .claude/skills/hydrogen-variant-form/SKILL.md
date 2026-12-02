@@ -7,8 +7,8 @@ description: >
   Framework agnostic.
 metadata:
   source: "@shopify/hydrogen"
-  version: "2026.10.3"
-  hash: "sha256:608678078b7aed9b4685c4e623fd914aeac18b1e47a4acb7637203026842b319"
+  version: "2026.10.4"
+  hash: "sha256:c2e56a22f73544eb2d48676723db29dbe0b2fb2a7cdaab07e9978700873eba39"
 ---
 
 # Product Form Primitive
@@ -105,6 +105,8 @@ Returns `{ name: "add-to-cart", type: "submit" }` for the add-to-cart submit but
 ## Route Placement
 
 When creating a product detail page, use the app's existing route convention when present; otherwise create `/products/{handle}`. Keep variant selection in query params on that product route.
+
+Wrap the product page content in `<ProductView product={product} context="page">` so Shopify receives the product view event. See the product and collection view elements section of `hydrogen-analytics`.
 
 ## Framework References
 

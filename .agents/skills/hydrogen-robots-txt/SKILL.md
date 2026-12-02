@@ -7,8 +7,8 @@ description: >
   sort/filter, and Hydrogen endpoint URLs.
 metadata:
   source: "@shopify/hydrogen"
-  version: "2026.10.3"
-  hash: "sha256:5463a19add44158852ab4c23505760baf8e70c23ee1ffbb0f8e6411a41047740"
+  version: "2026.10.4"
+  hash: "sha256:3f4b8d59e0175f5c5f4cb2b4c675b59ff52783388068c5a253d179e60c03b1b9"
 ---
 
 # Hydrogen robots.txt
@@ -59,7 +59,7 @@ AdsBot gets its own short list because it ignores the `*` group and needs to rea
 ## Adjust To The App
 
 - **Keep reachable:** `/.well-known/` (the UCP business profile and Apple Pay domain verification), and every product, collection, page, blog, and article route.
-- **Path-prefixed markets:** when routes carry a locale prefix such as `/en-ca/`, repeat the page rules for each prefix the app serves (`Disallow: /en-ca/cart`, `Disallow: /en-ca/account`, `Disallow: /en-ca/search`). AJAX cart URLs accept a locale prefix too. Don't write `/*/cart` or `/*/search`: `*` matches across slashes, so `/*/cart` also blocks `/products/cart-organizer`. The collection rules can use `/*/collections/*sort_by*` and `/*/collections/*filter*&*filter*`, because the query parameter in the pattern keeps them from matching product pages.
+- **Path-prefixed markets:** when routes carry a locale prefix such as `/en-ca/`, repeat the page rules for each prefix the app serves (`Disallow: /en-ca/cart`, `Disallow: /en-ca/account`, `Disallow: /en-ca/search`). Add `Disallow: /en-ca/api/` as well: inside `LocaleProvider`, the browser requests registered handlers under the prefix, such as `/en-ca/api/cart`. AJAX cart URLs accept a locale prefix too. Don't write `/*/cart` or `/*/search`: `*` matches across slashes, so `/*/cart` also blocks `/products/cart-organizer`. The collection rules can use `/*/collections/*sort_by*` and `/*/collections/*filter*&*filter*`, because the query parameter in the pattern keeps them from matching product pages.
 - **Custom route templates:** when `routeTemplates` moves a Shopify route, such as collections at `/c/:handle`, rewrite the matching rules to the app's pathnames. Add a rule only for a path the app actually serves.
 - **Other listings:** if the app serves blog tag URLs that combine tags with `+` (`/blogs/news/tag1+tag2`), add `Disallow: /blogs/*+*`, `/blogs/*%2B*`, and `/blogs/*%2b*`.
 - **Sitemap:** add `Sitemap: <origin>/sitemap.xml` only when the app serves a sitemap. The URL must be absolute, so build it from the request origin. A `Sitemap:` line that points at a 404 shows up as an error in search consoles.

@@ -26,35 +26,27 @@ test("builds its market list without a client fetch", async () => {
   expect(source).toContain("SUPPORTED_LOCALES");
 });
 
-test("switches market with a client-side navigation", async () => {
+test("switches market with a full page load", async () => {
   const form = await readFile(new URL("market-form.tsx", SELECTOR_DIR), "utf8");
 
-  // Hydrated, the switch navigates in the router (Weaverse builds a fresh page
-  // instance per URL) while the cart moves to the new market, then refreshes
-  // the cart store. A full reload re-downloaded and re-hydrated the app.
-  expect(form).toContain("onSubmit={handleSubmit}");
-  expect(form).toContain("event.preventDefault()");
-  expect(form).toContain("navigate(redirectTo)");
-  expect(form).toContain("fetch(CART_BUYER_IDENTITY_PATH");
-  expect(form).toContain("refresh()");
-  // `ShopifyScripts` reads the market once; analytics must follow the switch.
-  expect(form).toContain("syncShopifyMarket(locale)");
-  // Without JavaScript the native post moves the cart and redirects. The
-  // endpoint's behavior is asserted in `cart-market.test.ts`.
+  // Hydrogen keeps one locale per page load: `ShopifyScripts`, analytics and
+  // consent start once with the document's market. The native post moves the
+  // cart and redirects; the endpoint's behavior is asserted in
+  // `cart-market.test.ts`.
+  expect(form).not.toContain("onSubmit");
+  expect(form).not.toContain("navigate(");
   expect(form).toMatch(/method="post"\s+action=\{CART_BUYER_IDENTITY_PATH\}/);
   expect(form).toContain('name="redirectTo"');
   expect(form).toContain('name="countryCode" value={locale.country}');
 });
 
-test("the submit control outlives the popover that holds it", async () => {
+test("the submit control is never a popover close", async () => {
   const form = await readFile(new URL("market-form.tsx", SELECTOR_DIR), "utf8");
 
   // `Popover.Close` unmounts this form synchronously during the click, so the
-  // browser discards the submission and the market never changes. The
-  // selector closes its popover through `onSwitch` once the submit started.
+  // browser discards the submission and the market never changes.
   expect(form).not.toContain("react-popover");
   expect(form).toContain('type="submit"');
-  expect(form).toContain("onSwitch?.()");
 });
 
 test("groups every market by country", () => {

@@ -45,7 +45,6 @@ export function FooterCountrySelector() {
                   const locale = group.locales[0];
                   return (
                     <MarketForm
-                      onSwitch={() => setOpen(false)}
                       key={locale.pathPrefix}
                       locale={locale}
                       redirectTo={getRedirectUrl(locale)}
@@ -113,7 +112,6 @@ export function FooterCountrySelector() {
                               />
                             ) : null}
                             <MarketForm
-                              onSwitch={() => setOpen(false)}
                               locale={locale}
                               redirectTo={getRedirectUrl(locale)}
                               label={`Select ${locale.label} in ${locale.languageLabel}`}

@@ -47,9 +47,15 @@ const variants = cva("paragraph", {
   },
 });
 
+// Rich text arrives wrapped in block elements. Inside a `<p>` the HTML parser
+// closes the paragraph early, so the DOM stops matching React's tree and
+// hydration fails (Weaverse/pilot#279).
+const BLOCK_CONTENT =
+  /<(?:p|div|ul|ol|h[1-6]|blockquote|pre|table|figure|hr)\b/i;
+
 function Paragraph(props: ParagraphProps) {
   const {
-    as: Tag = "p",
+    as = "p",
     width,
     content,
     textSize,
@@ -58,6 +64,7 @@ function Paragraph(props: ParagraphProps) {
     className,
     ...rest
   } = props;
+  const Tag = as === "p" && BLOCK_CONTENT.test(content ?? "") ? "div" : as;
   return (
     <ScrollReveal
       as={Tag}

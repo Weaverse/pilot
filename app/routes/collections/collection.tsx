@@ -10,10 +10,7 @@ import { redirect, useLoaderData } from "react-router";
 import invariant from "tiny-invariant";
 import { redirectIfHandleIsLocalized } from "~/.server/redirect";
 import { seoPayload } from "~/.server/seo";
-import {
-  CollectionBrowseProvider,
-  parseCategoryFilters,
-} from "~/components/product-grid/collection-browse";
+import { CollectionBrowseProvider } from "~/components/product-grid/collection-browse";
 import {
   CollectionView,
   collectionProductsCount,
@@ -48,11 +45,7 @@ export async function loader({ params, request, context }: LoaderFunctionArgs) {
   // Liquid-compatible `filter.p.*`/`filter.v.*` and `sort_by` params,
   // the format Hydrogen's collection store writes.
   const browse = parseCollectionParams(url.searchParams);
-  const { sortKey, reverse } = browse;
-  const filters = [
-    ...browse.filters,
-    ...parseCategoryFilters(url.searchParams),
-  ];
+  const { sortKey, reverse, filters } = browse;
 
   const { CUSTOM_COLLECTION_BANNER_METAFIELD = "" } = env;
   const [bannerNamespace = "", bannerKey = ""] =
