@@ -129,7 +129,7 @@ Decisions from the #207 spike:
 - Handler paths are exact and unprefixed, so the market comes from the `Referer`.
 - Invalid gift card codes return no `userErrors`.
 - Passing the market as `locale` keeps the provider language on the wire: `weaverse.storefront` is the same client as `context.storefront`.
-- The mini-oxygen `compatibilityDate` override isn't needed.
+- The mini-oxygen `compatibilityDate` override wasn't needed while MiniOxygen took the date from Hydrogen. Since MiniOxygen 4.4 uses its bundled runtime's date (`2026-07-30`), `vite.config.ts` pins `2026-10-01` so deployments keep Hydrogen 2026.10's date ([#273](https://github.com/Weaverse/pilot/issues/273)).
 
 Main files: `package.json`, `package-lock.json`, `server.ts`, `env.d.ts`, `vite.config.ts`, `react-router.config.ts`, `tsconfig.json`, `.gitignore`, `.env.example`, `codegen.ts` (deleted), `*.generated.d.ts` (deleted), `app/root.tsx`, `app/entry.server.tsx`, `app/routes.ts`, `app/.server/*`, `app/lib/*` (new), `app/graphql/*`, `app/routes/**`, `app/sections/**` (imports and loaders), `app/components/{cart,product,product-media,layout,root,customer}/**`, `app/components/image.tsx`, `app/utils/{cache,seo,locale}.ts`, `app/weaverse/*`, `tests/**`, `AGENTS.md`, `README.md`, `.weaverse/docs/*`.
 
