@@ -32,7 +32,15 @@ function ssrStubClientOnlyModules(): Plugin {
 // the Shopify CLI uses. Local dev caps the date to what the runtime supports.
 const OXYGEN_COMPATIBILITY_DATE = "2026-10-01";
 const oxygenPlugins = oxygen();
-(oxygenPlugins[0] as OxygenPlugin).api?.registerPluginOptions({
+const oxygenMain = oxygenPlugins.find(
+  (plugin): plugin is OxygenPlugin => plugin.name === "oxygen:main",
+);
+if (!oxygenMain?.api?.registerPluginOptions) {
+  throw new Error(
+    "@shopify/mini-oxygen no longer exposes registerPluginOptions; pin the Oxygen compatibility date another way.",
+  );
+}
+oxygenMain.api.registerPluginOptions({
   compatibilityDate: OXYGEN_COMPATIBILITY_DATE,
 });
 
