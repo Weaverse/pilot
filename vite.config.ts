@@ -44,7 +44,7 @@ oxygenMain.api.registerPluginOptions({
   compatibilityDate: OXYGEN_COMPATIBILITY_DATE,
 });
 
-export default defineConfig(({ isSsrBuild }) => ({
+export default defineConfig(() => ({
   fmt: {
     ignorePatterns: [
       ".weaverse/**",
@@ -124,22 +124,38 @@ export default defineConfig(({ isSsrBuild }) => ({
   },
   build: {
     assetsInlineLimit: 0,
-    ...(!isSsrBuild && {
-      rollupOptions: {
-        output: {
-          manualChunks(id: string) {
-            // Do NOT force react-player into a manual chunk: it is
-            // lazy()-imported only by the hero-video section. Co-locating it
-            // with an eager dep (swiper, used by the homepage slideshow) drags
-            // its media stack (hls/mux/vimeo) onto every page and defeats the
-            // lazy boundary. Let Rollup split it with its dynamic import.
-            if (id.includes("swiper")) return "vendor-media";
-            if (id.includes("react-share")) return "vendor-social";
-            if (id.includes("@radix-ui")) return "vendor-radix";
+  },
+  // With the Vite Environment API (`v8_viteEnvironmentApi`), this config is
+  // resolved once for both builds, so `isSsrBuild` can't tell them apart:
+  // per-build options live under each environment.
+  environments: {
+    ssr: {
+      build: {
+        // The Oxygen Worker entry. MiniOxygen's `build.ssr` default doesn't
+        // apply under the Environment API, and React Router would otherwise
+        // bundle its bare server build, which workerd refuses to start.
+        rollupOptions: { input: "./server.ts" },
+      },
+    },
+    client: {
+      build: {
+        rollupOptions: {
+          output: {
+            // Client only: the Worker build inlines everything into one file.
+            manualChunks(id: string) {
+              // Do NOT force react-player into a manual chunk: it is
+              // lazy()-imported only by the hero-video section. Co-locating it
+              // with an eager dep (swiper, used by the homepage slideshow) drags
+              // its media stack (hls/mux/vimeo) onto every page and defeats the
+              // lazy boundary. Let Rollup split it with its dynamic import.
+              if (id.includes("swiper")) return "vendor-media";
+              if (id.includes("react-share")) return "vendor-social";
+              if (id.includes("@radix-ui")) return "vendor-radix";
+            },
           },
         },
       },
-    }),
+    },
   },
   server: {
     hmr: process.env.HMR !== "false",
