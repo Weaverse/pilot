@@ -50,14 +50,14 @@ export async function loader(args: LoaderFunctionArgs) {
   };
 }
 
-export const meta = ({ loaderData, matches }: MetaArgs<typeof loader>) => {
+export const meta = ({ data, matches }: MetaArgs<typeof loader>) => {
   // INDEX (real homepage) keeps the code-defined SEO — no Weaverse override.
   // CUSTOM pages served by this route append theirs from Weaverse. Either way
   // the matched payloads carry the market's canonical + hreflang alternates.
   const routeSeo = seoMetaFromMatches(matches);
-  return loaderData?.seo
+  return data?.seo
     ? routeSeo
-    : withWeaverseSeo(routeSeo, getWeaverseSeoMeta(loaderData?.weaverseData));
+    : withWeaverseSeo(routeSeo, getWeaverseSeoMeta(data?.weaverseData));
 };
 export default function Homepage() {
   return <WeaverseContent />;
