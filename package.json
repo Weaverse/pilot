@@ -112,6 +112,7 @@
   },
   "overrides": {
     "body-parser": "1.20.9",
+    "cross-spawn": "7.1.2",
     "eslint-plugin-sonarjs": {
       "minimatch": "11.0.9"
     },
