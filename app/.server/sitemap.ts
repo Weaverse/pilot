@@ -2,6 +2,7 @@ import { gql } from "@shopify/hydrogen";
 import type { Storefront } from "~/.server/storefront";
 import { CACHE_DEFAULT } from "~/utils/cache";
 import { unwrapStorefront } from "~/utils/storefront";
+import { getRequestUrl } from "~/utils/request-url";
 
 /**
  * Local port of classic Hydrogen's `getSitemapIndex` / `getSitemap` (removed in
@@ -45,7 +46,7 @@ export async function getSitemapIndex({
   let data = unwrapStorefront(
     await storefront.graphql(SITEMAP_INDEX_QUERY, { cache: CACHE_DEFAULT }),
   );
-  let baseUrl = new URL(request.url).origin;
+  let baseUrl = getRequestUrl(request).origin;
   let body =
     SITEMAP_INDEX_PREFIX +
     SITEMAP_TYPES.map((type) => {
@@ -100,7 +101,7 @@ export async function getSitemap({
   if (!items) {
     throw new Response("Not found", { status: 404 });
   }
-  let baseUrl = new URL(request.url).origin;
+  let baseUrl = getRequestUrl(request).origin;
   let body = "";
   if (items.length) {
     body =

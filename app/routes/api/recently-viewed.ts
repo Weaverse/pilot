@@ -4,6 +4,7 @@ import { data } from "react-router";
 import { PRODUCT_CARD_FRAGMENT } from "~/graphql/fragments";
 import { CACHE_SHORT } from "~/utils/cache";
 import { unwrapStorefront } from "~/utils/storefront";
+import { getRequestUrl } from "~/utils/request-url";
 
 const MAX_IDS = 12;
 
@@ -12,7 +13,7 @@ const MAX_IDS = 12;
  * (prefixed) request path. `?ids=` is a comma-separated list of product GIDs.
  */
 export async function loader({ request, context }: LoaderFunctionArgs) {
-  let ids = (new URL(request.url).searchParams.get("ids") ?? "")
+  let ids = (getRequestUrl(request).searchParams.get("ids") ?? "")
     .split(",")
     .filter((id) => id.startsWith("gid://shopify/Product/"))
     .slice(0, MAX_IDS);

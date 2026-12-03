@@ -3,40 +3,10 @@ import {
   localizePath,
   resolveLocaleFromRequest,
 } from "~/utils/locale";
+import { parseSingleFetchPathname } from "~/utils/request-url";
 
 /** Looks a redirect up in Shopify; `null` when none matches. */
 type LookupRedirect = (request: Request) => Promise<Response | null>;
-
-const SINGLE_FETCH_DATA_SUFFIX = ".data";
-const SINGLE_FETCH_ROOT_SEGMENT = "_root.data";
-const SINGLE_FETCH_TRAILING_SLASH_SEGMENT = "_.data";
-
-/**
- * The document path behind a React Router single-fetch request, and whether
- * the request was one (a client-side navigation).
- *
- * `/collections/all.data` → `/collections/all`, `/_root.data` → `/`, and
- * `/collections/_.data` → `/collections/` (a trailing-slash URL).
- */
-function parseSingleFetchPathname(pathname: string) {
-  if (!pathname.endsWith(SINGLE_FETCH_DATA_SUFFIX)) {
-    return { pathname, isSoftNavigation: false };
-  }
-  if (pathname.endsWith(`/${SINGLE_FETCH_TRAILING_SLASH_SEGMENT}`)) {
-    return {
-      pathname: pathname.slice(0, -SINGLE_FETCH_TRAILING_SLASH_SEGMENT.length),
-      isSoftNavigation: true,
-    };
-  }
-  if (pathname.endsWith(`/${SINGLE_FETCH_ROOT_SEGMENT}`)) {
-    const prefix = pathname.slice(0, -SINGLE_FETCH_ROOT_SEGMENT.length);
-    return { pathname: prefix || "/", isSoftNavigation: true };
-  }
-  return {
-    pathname: pathname.slice(0, -SINGLE_FETCH_DATA_SUFFIX.length),
-    isSoftNavigation: true,
-  };
-}
 
 /**
  * Resolves a Shopify URL redirect for a request that the app answered with 404,
@@ -62,6 +32,7 @@ export async function marketAwareRedirect(
   lookup: LookupRedirect,
 ): Promise<Response | null> {
   const locale = resolveLocaleFromRequest(request);
+  // The raw URL: whether it carries `.data` decides how the redirect is sent.
   const url = new URL(request.url);
   const { pathname, isSoftNavigation } = parseSingleFetchPathname(url.pathname);
   const neutralPath = delocalizePath(pathname);

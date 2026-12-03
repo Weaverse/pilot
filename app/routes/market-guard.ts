@@ -1,5 +1,6 @@
 import type { LoaderFunctionArgs } from "react-router";
 import { isUnsupportedMarketPath } from "~/utils/locale";
+import { getRequestUrl } from "~/utils/request-url";
 
 /**
  * Wraps every `:locale?` route. A market-shaped prefix Pilot does not sell in
@@ -12,7 +13,7 @@ import { isUnsupportedMarketPath } from "~/utils/locale";
  * footer, for documents and client navigations (`.data`) alike.
  */
 export function loader({ request }: LoaderFunctionArgs) {
-  if (isUnsupportedMarketPath(new URL(request.url).pathname)) {
+  if (isUnsupportedMarketPath(getRequestUrl(request).pathname)) {
     throw new Response("page", { status: 404 });
   }
   return null;

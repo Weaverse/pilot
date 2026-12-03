@@ -13,6 +13,7 @@ import {
   providerLocaleFor,
   resolveLocale,
 } from "~/utils/locale";
+import { getRequestUrl } from "~/utils/request-url";
 
 // The bare client types default their per-call options to `{}`, which drops
 // `cache` from `graphql()`. Every Pilot query passes one, so carry it here.
@@ -42,7 +43,7 @@ const UNPREFIXED_HANDLER_PATH = /^\/(api\/|account\/(login|logout|refresh)$)/;
  * missing or foreign `Referer` falls back to the default market.
  */
 export function resolveRequestLocale(request: Request): Locale {
-  const url = new URL(request.url);
+  const url = getRequestUrl(request);
   if (!UNPREFIXED_HANDLER_PATH.test(url.pathname)) {
     return resolveLocale(url.pathname);
   }

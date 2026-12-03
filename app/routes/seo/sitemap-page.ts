@@ -4,6 +4,7 @@ import { getSitemap } from "~/.server/sitemap";
 import { CACHE_DEFAULT } from "~/utils/cache";
 import { DEFAULT_LOCALE } from "~/utils/locale";
 import { unwrapStorefront } from "~/utils/storefront";
+import { getRequestUrl } from "~/utils/request-url";
 
 // Match Shopify's sitemap pagination size so page numbers in the sitemap
 // index (`sitemap/articles/1.xml`, `.../2.xml`, ...) stay consistent.
@@ -81,7 +82,7 @@ async function articlesSitemap({
     throw new Response("Not found", { status: 404 });
   }
 
-  const baseUrl = new URL(request.url).origin;
+  const baseUrl = getRequestUrl(request).origin;
   const endIndex = page * ARTICLES_PER_SITEMAP_PAGE;
   const nodes: ArticleSitemapNode[] = [];
   const blogHandles: string[] = [];

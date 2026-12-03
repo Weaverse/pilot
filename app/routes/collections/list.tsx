@@ -7,6 +7,7 @@ import { getPaginationVariables } from "~/utils/pagination";
 import { seoMetaFromMatches } from "~/utils/seo";
 import { unwrapStorefront } from "~/utils/storefront";
 import { WeaverseContent } from "~/weaverse";
+import { getRequestUrl } from "~/utils/request-url";
 
 export const headers = routeHeaders;
 
@@ -31,7 +32,7 @@ export const loader = async (args: RouteLoaderArgs) => {
 
   const seo = seoPayload.listCollections({
     collections,
-    url: request.url,
+    url: getRequestUrl(request).href,
   });
 
   return {

@@ -28,6 +28,7 @@ import {
   localizePath,
   resolveLocale,
 } from "~/utils/locale";
+import { getRequestUrl } from "~/utils/request-url";
 
 const CUSTOMER_ACCOUNT_HANDLER_PATH =
   /^\/account\/(login|authorize|refresh|logout|signed-out)$/;
@@ -334,14 +335,11 @@ export function createCustomerAccount({
    * Router route `/account/login` client-side into the account catch-all
    * instead of reaching the handler.
    *
-   * `return_to` drops React Router's single-fetch `.data` suffix and `/_root`
-   * segment and a trailing slash, so it round-trips as a real page path.
+   * `return_to` is the page path, without React Router's single-fetch details
+   * or a trailing slash, so it round-trips as a real page path.
    */
   function loginRedirect() {
-    const path = new URL(request.url).pathname
-      .replace(/\.data$/, "")
-      .replace(/\/_root$/, "/")
-      .replace(/(.+)\/$/, "$1");
+    const path = getRequestUrl(request).pathname.replace(/(.+)\/$/, "$1");
     // Returning to a handler path (reached via a client-side `<Link>` that
     // should have been a plain `<a>`) would start another sign-in.
     const returnTo = CUSTOMER_ACCOUNT_HANDLER_PATH.test(delocalizePath(path))
@@ -436,7 +434,7 @@ export function createCustomerAccount({
       rememberSignedOutMarket(session, market);
       // The handler only accepts a same-origin POST; the cart cookie names
       // the cart to detach.
-      const origin = new URL(request.url).origin;
+      const origin = getRequestUrl(request).origin;
       const headers = new Headers({ Origin: origin });
       const cookie = request.headers.get("Cookie");
       if (cookie) headers.set("Cookie", cookie);

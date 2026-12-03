@@ -9,6 +9,7 @@ import { resolveLocaleFromRequest } from "~/utils/locale";
 import { seoMetaFromMatches } from "~/utils/seo";
 import { unwrapStorefront } from "~/utils/storefront";
 import { WeaverseContent } from "~/weaverse";
+import { getRequestUrl } from "~/utils/request-url";
 
 export const headers = routeHeaders;
 
@@ -54,7 +55,7 @@ export const loader = async (args: LoaderFunctionArgs) => {
     };
   });
 
-  const seo = seoPayload.blog({ blog, url: request.url });
+  const seo = seoPayload.blog({ blog, url: getRequestUrl(request).href });
 
   return data({ blog, articles, seo, weaverseData });
 };

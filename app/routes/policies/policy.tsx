@@ -8,6 +8,7 @@ import Link from "~/components/link";
 import { Section } from "~/components/section";
 import { CACHE_DEFAULT, routeHeaders } from "~/utils/cache";
 import { unwrapStorefront } from "~/utils/storefront";
+import { getRequestUrl } from "~/utils/request-url";
 
 export const headers = routeHeaders;
 
@@ -39,7 +40,7 @@ export async function loader({ request, params, context }: LoaderFunctionArgs) {
     throw new Response(null, { status: 404 });
   }
 
-  const seo = seoPayload.policy({ policy, url: request.url });
+  const seo = seoPayload.policy({ policy, url: getRequestUrl(request).href });
 
   return { policy, seo };
 }

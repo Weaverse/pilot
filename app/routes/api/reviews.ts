@@ -7,6 +7,7 @@ import type {
 } from "~/types/judgeme";
 import { parseBadgeHtml, parseJudgemeWidgetHTML } from "~/utils/judgeme";
 import { constructURL, formDataToObject } from "~/utils/misc";
+import { getRequestUrl } from "~/utils/request-url";
 
 const JUDGEME_PRODUCT_API = "https://judge.me/api/v1/products/-1";
 const JUDGEME_BADGE_API = "https://api.judge.me/api/v1/widgets/preview_badge";
@@ -24,7 +25,7 @@ export const loader: LoaderFunction = async ({ request, context, params }) => {
   try {
     const { weaverse, env } = context;
     const { fetchWithCache } = weaverse;
-    const url = new URL(request.url);
+    const url = getRequestUrl(request);
     const { searchParams } = url;
     const { productHandle } = params;
 

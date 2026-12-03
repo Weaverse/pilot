@@ -4,6 +4,7 @@ import { redirect, redirectDocument } from "react-router";
 import { localizedPathForRequest } from "~/utils/locale";
 import { safeRedirectPath } from "~/utils/safe-redirect";
 import { unwrapStorefront } from "~/utils/storefront";
+import { getRequestUrl } from "~/utils/request-url";
 
 /**
  * Automatically applies a discount found on the url
@@ -22,7 +23,7 @@ export async function loader({ request, context, params }: LoaderFunctionArgs) {
   // N.B. This route will probably be removed in the future.
   const { code } = params;
 
-  const url = new URL(request.url);
+  const url = getRequestUrl(request);
   const searchParams = new URLSearchParams(url.search);
   const redirectParam =
     searchParams.get("redirect") || searchParams.get("return_to");

@@ -4,6 +4,7 @@ import {
   type ShopifyLanguageCode,
 } from "@shopify/hydrogen";
 import type { CurrencyCode } from "@shopify/hydrogen/storefront-api-types";
+import { getRequestUrl } from "~/utils/request-url";
 
 // The enums Hydrogen's request context accepts, from the Storefront API schema
 // it ships with.
@@ -477,7 +478,7 @@ export function resolveLocale(path: string): Locale {
 
 /** The market for a request URL. */
 export function resolveLocaleFromRequest(request: Request): Locale {
-  return resolveLocale(new URL(request.url).pathname);
+  return resolveLocale(getRequestUrl(request).pathname);
 }
 
 /**

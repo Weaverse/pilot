@@ -1,5 +1,6 @@
 import type { MiddlewareFunction } from "react-router";
 import { isUnsupportedMarketPath } from "~/utils/locale";
+import { getRequestUrl } from "~/utils/request-url";
 
 /**
  * Wraps the `:locale?` resource routes (APIs, sitemaps, redirects). A request
@@ -12,7 +13,7 @@ function guardMarket(
   { request }: { request: Request },
   next: () => Promise<Response>,
 ) {
-  if (isUnsupportedMarketPath(new URL(request.url).pathname)) {
+  if (isUnsupportedMarketPath(getRequestUrl(request).pathname)) {
     throw new Response(null, { status: 404 });
   }
   return next();

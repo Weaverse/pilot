@@ -27,6 +27,7 @@ import {
   getComplementaryProducts,
   getRecommendedProducts,
 } from "./recommended-product";
+import { getRequestUrl } from "~/utils/request-url";
 
 export const headers = routeHeaders;
 
@@ -61,7 +62,7 @@ export async function loader({ params, request, context }: LoaderFunctionArgs) {
     shop,
     product,
     weaverseData,
-    seo: seoPayload.product({ product, url: request.url }),
+    seo: seoPayload.product({ product, url: getRequestUrl(request).href }),
     recommended,
     complementary,
     selectedOptions,

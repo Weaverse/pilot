@@ -4,9 +4,10 @@ import { CACHE_DEFAULT } from "~/utils/cache";
 import { SUPPORTED_LOCALES } from "~/utils/locale";
 import { parseGid } from "~/utils/shopify";
 import { unwrapStorefront } from "~/utils/storefront";
+import { getRequestUrl } from "~/utils/request-url";
 
 export async function loader({ request, context }: LoaderFunctionArgs) {
-  const url = new URL(request.url);
+  const url = getRequestUrl(request);
   const { shop } = unwrapStorefront(
     await context.storefront.graphql(ROBOTS_QUERY, { cache: CACHE_DEFAULT }),
   );
