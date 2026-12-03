@@ -98,8 +98,8 @@ export async function loader(args: LoaderFunctionArgs) {
 
 export const headers = rootHeaders;
 
-export const meta = ({ data }: MetaArgs<typeof loader>) => {
-  return getSeoMeta(data?.seo as SeoConfig);
+export const meta = ({ loaderData }: MetaArgs<typeof loader>) => {
+  return getSeoMeta(loaderData?.seo as SeoConfig);
 };
 
 function App() {
