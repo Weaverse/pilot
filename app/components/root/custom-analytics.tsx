@@ -113,6 +113,26 @@ export function isAnalyticsAllowed(
   }
 }
 
+/**
+ * The Google Tag Manager container ID (`GTM-XXXXXXX`) from
+ * `PUBLIC_GOOGLE_GTM_ID`, or `undefined`. Pilot loads a GTM container only: a
+ * GA4 measurement ID (`G-…`) goes in a Google tag inside the container.
+ * Anything else is reported instead of loading a container that sends nothing.
+ */
+export function getGtmContainerId(id: string | undefined): string | undefined {
+  let value = id?.trim();
+  if (!value) {
+    return undefined;
+  }
+  if (/^GTM-[A-Z0-9]+$/.test(value)) {
+    return value;
+  }
+  console.warn(
+    `PUBLIC_GOOGLE_GTM_ID must be a Google Tag Manager container ID (GTM-XXXXXXX), got "${value}". Add GA4 measurement IDs (G-…) as a Google tag in the container.`,
+  );
+  return undefined;
+}
+
 export function CustomAnalytics() {
   let rootData = useRouteLoaderData<RootLoader>("root");
   let id = rootData?.googleGtmID;
@@ -125,7 +145,8 @@ export function CustomAnalytics() {
   }, []);
 
   useEffect(() => {
-    if (!id) {
+    let containerId = getGtmContainerId(id);
+    if (!containerId) {
       return;
     }
 
@@ -151,12 +172,10 @@ export function CustomAnalytics() {
 
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-      window.dataLayer.push(["js", new Date()]);
-      window.dataLayer.push(["config", id]);
 
       const script = document.createElement("script");
       script.async = true;
-      script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(id)}`;
+      script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(containerId)}`;
       document.head.appendChild(script);
     }
 
