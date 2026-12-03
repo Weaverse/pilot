@@ -13,8 +13,8 @@ import { CUSTOMER_ORDER_QUERY, type OrderFragment } from "./order-query";
 import { OrderSummary } from "./order-summary";
 import { getRequestUrl } from "~/utils/request-url";
 
-export const meta: MetaFunction<typeof loader> = ({ data }) => {
-  return [{ title: `Order ${data?.order?.name}` }];
+export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
+  return [{ title: `Order ${loaderData?.order?.name}` }];
 };
 
 export async function loader({ request, context, params }: LoaderFunctionArgs) {
