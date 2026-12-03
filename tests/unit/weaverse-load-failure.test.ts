@@ -267,7 +267,7 @@ async function documentHeaders(thrown: unknown): Promise<{
       id: "root",
       path: "/",
       loader: () => ({}),
-      ErrorBoundary: () => null,
+      hasErrorBoundary: true,
       children: [
         {
           id: "page",

@@ -125,8 +125,8 @@ export default defineConfig(() => ({
   build: {
     assetsInlineLimit: 0,
   },
-  // React Router 8 always builds with the Vite Environment API, which resolves
-  // this config once for both builds, so `isSsrBuild` can't tell them apart:
+  // With the Vite Environment API (`v8_viteEnvironmentApi`), this config is
+  // resolved once for both builds, so `isSsrBuild` can't tell them apart:
   // per-build options live under each environment.
   environments: {
     ssr: {

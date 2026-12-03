@@ -12,8 +12,8 @@ import { OrderLineItem } from "./order-line-item";
 import { CUSTOMER_ORDER_QUERY, type OrderFragment } from "./order-query";
 import { OrderSummary } from "./order-summary";
 
-export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
-  return [{ title: `Order ${loaderData?.order?.name}` }];
+export const meta: MetaFunction<typeof loader> = ({ data }) => {
+  return [{ title: `Order ${data?.order?.name}` }];
 };
 
 export async function loader({ request, context, params }: LoaderFunctionArgs) {

@@ -1,7 +1,7 @@
 import { getSeoMeta, type SeoConfig } from "~/utils/seo-meta";
 import type { MetaDescriptor } from "react-router";
 
-type SeoMatch = { loaderData?: unknown };
+type SeoMatch = { data?: unknown };
 
 /** A `<link rel="canonical">` descriptor, as `getSeoMeta` emits it. */
 function isCanonical(descriptor: MetaDescriptor): boolean {
@@ -26,9 +26,7 @@ function isCanonical(descriptor: MetaDescriptor): boolean {
 export function seoMetaFromMatches(matches: SeoMatch[]): MetaDescriptor[] {
   return getSeoMeta(
     ...matches
-      .map(
-        (match) => (match.loaderData as { seo?: SeoConfig } | undefined)?.seo,
-      )
+      .map((match) => (match.data as { seo?: SeoConfig } | undefined)?.seo)
       .filter(Boolean),
   );
 }
