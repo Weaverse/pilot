@@ -22,6 +22,7 @@ import { unwrapStorefront } from "~/utils/storefront";
 import { WeaverseContent } from "~/weaverse";
 import { COLLECTION_QUERY } from "./collection-query";
 import { getLegacyBrowseRedirect, parseAsCurrency } from "./utils";
+import { getRequestUrl } from "~/utils/request-url";
 
 export const meta = ({ matches }: MetaArgs<typeof loader>) => {
   return seoMetaFromMatches(matches);
@@ -37,7 +38,7 @@ export async function loader({ params, request, context }: LoaderFunctionArgs) {
 
   invariant(collectionHandle, "Missing collectionHandle param");
 
-  const url = new URL(request.url);
+  const url = getRequestUrl(request);
   const legacyRedirect = getLegacyBrowseRedirect(url);
   if (legacyRedirect) {
     throw redirect(legacyRedirect, 301);
@@ -94,7 +95,10 @@ export async function loader({ params, request, context }: LoaderFunctionArgs) {
     data: collection,
   });
 
-  const seo = seoPayload.collection({ collection, url: request.url });
+  const seo = seoPayload.collection({
+    collection,
+    url: getRequestUrl(request).href,
+  });
   const allFilterValues = collection.products.filters.flatMap(
     (filter) => filter.values,
   );

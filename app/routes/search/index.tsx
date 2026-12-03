@@ -22,12 +22,13 @@ import { ProductsTab } from "./products-tab";
 import { SearchTabs } from "./search-tabs";
 import { TabNoResults } from "./tab-no-results";
 import type { SearchCounts, SearchType } from "./types";
+import { getRequestUrl } from "~/utils/request-url";
 
 export async function loader({
   request,
   context: { storefront },
 }: LoaderFunctionArgs) {
-  const { searchParams } = new URL(request.url);
+  const { searchParams } = getRequestUrl(request);
   const searchTerm = searchParams.get("q") || "";
 
   let products: SearchPageQuery["products"] = {
@@ -77,7 +78,7 @@ export async function loader({
 
   return data({
     seo: seoPayload.collection({
-      url: request.url,
+      url: getRequestUrl(request).href,
       collection: {
         id: "search",
         title: "Search",

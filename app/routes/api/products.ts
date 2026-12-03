@@ -6,6 +6,7 @@ import invariant from "tiny-invariant";
 import { PRODUCT_CARD_FRAGMENT } from "~/graphql/fragments";
 import { CACHE_LONG } from "~/utils/cache";
 import { unwrapStorefront } from "~/utils/storefront";
+import { getRequestUrl } from "~/utils/request-url";
 
 /**
  * Fetch a given set of products from the storefront API
@@ -20,7 +21,7 @@ export async function loader({
   request,
   context: { storefront },
 }: LoaderFunctionArgs) {
-  const url = new URL(request.url);
+  const url = getRequestUrl(request);
   const searchParams = new URLSearchParams(url.search);
   const query = searchParams.get("query") ?? "";
   const sortKey =

@@ -9,6 +9,7 @@ import { resolveLocaleFromRequest } from "~/utils/locale";
 import { seoMetaFromMatches } from "~/utils/seo";
 import { unwrapStorefront } from "~/utils/storefront";
 import { WeaverseContent } from "~/weaverse";
+import { getRequestUrl } from "~/utils/request-url";
 
 export const headers = routeHeaders;
 
@@ -70,7 +71,7 @@ export async function loader(args: RouteLoaderArgs) {
     day: "numeric",
   }).format(new Date(article?.publishedAt));
 
-  const seo = seoPayload.article({ article, url: request.url });
+  const seo = seoPayload.article({ article, url: getRequestUrl(request).href });
 
   return {
     article,

@@ -11,6 +11,7 @@ import { localizedPathForRequest } from "~/utils/locale";
 import { OrderLineItem } from "./order-line-item";
 import { CUSTOMER_ORDER_QUERY, type OrderFragment } from "./order-query";
 import { OrderSummary } from "./order-summary";
+import { getRequestUrl } from "~/utils/request-url";
 
 export const meta: MetaFunction<typeof loader> = ({ data }) => {
   return [{ title: `Order ${data?.order?.name}` }];
@@ -21,7 +22,7 @@ export async function loader({ request, context, params }: LoaderFunctionArgs) {
     return redirect(localizedPathForRequest(request, "/account"));
   }
 
-  const queryParams = new URL(request.url).searchParams;
+  const queryParams = getRequestUrl(request).searchParams;
   const orderToken = queryParams.get("key");
 
   try {

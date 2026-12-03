@@ -8,6 +8,7 @@ import { CACHE_DEFAULT, routeHeaders } from "~/utils/cache";
 import { seoMetaFromMatches } from "~/utils/seo";
 import { unwrapStorefront } from "~/utils/storefront";
 import { WeaverseContent } from "~/weaverse";
+import { getRequestUrl } from "~/utils/request-url";
 
 export const headers = routeHeaders;
 
@@ -42,7 +43,7 @@ export async function loader({ request, params, context }: RouteLoaderArgs) {
     data: page,
   });
 
-  const seo = seoPayload.page({ page, url: request.url });
+  const seo = seoPayload.page({ page, url: getRequestUrl(request).href });
   return { page, seo, weaverseData };
 }
 

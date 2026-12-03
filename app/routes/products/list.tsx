@@ -17,6 +17,7 @@ import { getPaginationVariables } from "~/utils/pagination";
 import { seoMetaFromMatches } from "~/utils/seo";
 import { unwrapStorefront } from "~/utils/storefront";
 import { WeaverseContent } from "~/weaverse";
+import { getRequestUrl } from "~/utils/request-url";
 
 export const headers = routeHeaders;
 
@@ -24,7 +25,7 @@ export async function loader({
   request,
   context: { storefront, weaverse },
 }: LoaderFunctionArgs) {
-  const url = new URL(request.url);
+  const url = getRequestUrl(request);
   const legacyRedirect = getLegacyBrowseRedirect(url);
   if (legacyRedirect) {
     throw redirect(legacyRedirect, 301);
@@ -49,7 +50,7 @@ export async function loader({
   invariant(data, "No data returned from Shopify API");
 
   const seo = seoPayload.collection({
-    url: request.url,
+    url: getRequestUrl(request).href,
     collection: {
       id: "all-products",
       title: "All Products",

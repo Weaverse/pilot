@@ -1,5 +1,6 @@
 import type { LoaderFunctionArgs } from "react-router";
 import { getSitemapIndex } from "~/.server/sitemap";
+import { getRequestUrl } from "~/utils/request-url";
 
 export async function loader({
   request,
@@ -12,7 +13,7 @@ export async function loader({
 
   // Add Weaverse custom pages sitemap to the index
   const sitemapXml = await response.text();
-  const url = new URL(request.url);
+  const url = getRequestUrl(request);
   const weaverseSitemapUrl = `${url.protocol}//${url.host}/sitemap-weaverse.xml`;
 
   // Insert Weaverse sitemap before closing sitemapindex tag

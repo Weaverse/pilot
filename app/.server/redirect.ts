@@ -1,4 +1,5 @@
 import { redirect } from "react-router";
+import { getRequestUrl } from "~/utils/request-url";
 
 export function redirectIfHandleIsLocalized(
   request: Request,
@@ -7,7 +8,7 @@ export function redirectIfHandleIsLocalized(
     data: { handle: string } & unknown;
   }>
 ) {
-  const url = new URL(request.url);
+  const url = getRequestUrl(request);
   let shouldRedirect = false;
 
   for (const { handle, data } of localizedResources) {

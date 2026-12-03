@@ -3,6 +3,7 @@ import { redirect } from "react-router";
 import { cartHandlers, syncCartCountry } from "~/.server/cart";
 import { appendForwardedAttribution } from "~/utils/checkout-attribution";
 import { localizePath, resolveLocale } from "~/utils/locale";
+import { getRequestUrl } from "~/utils/request-url";
 
 /**
  * The checkout button's target. Moves the cart into the shopper's market
@@ -11,7 +12,7 @@ import { localizePath, resolveLocale } from "~/utils/locale";
  */
 export async function loader({ context, request }: LoaderFunctionArgs) {
   const { storefront, customerAccount } = context;
-  const requestUrl = new URL(request.url);
+  const requestUrl = getRequestUrl(request);
   const synced = await syncCartCountry(request, storefront, {
     customerAccessToken: await customerAccount
       .getCartCustomerAccessToken()

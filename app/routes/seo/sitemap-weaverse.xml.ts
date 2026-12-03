@@ -1,4 +1,5 @@
 import type { LoaderFunctionArgs } from "react-router";
+import { getRequestUrl } from "~/utils/request-url";
 
 function escapeXml(str: string): string {
   return str
@@ -11,7 +12,7 @@ function escapeXml(str: string): string {
 
 export async function loader({ request, context }: LoaderFunctionArgs) {
   const { weaverse } = context;
-  const url = new URL(request.url);
+  const url = getRequestUrl(request);
   const baseUrl = `${url.protocol}//${url.host}`;
 
   let entries: Awaited<ReturnType<typeof weaverse.fetchCustomPages>>;

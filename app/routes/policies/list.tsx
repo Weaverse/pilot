@@ -10,6 +10,7 @@ import { Section } from "~/components/section";
 import { CACHE_DEFAULT, routeHeaders } from "~/utils/cache";
 import { seoMetaFromMatches } from "~/utils/seo";
 import { unwrapStorefront } from "~/utils/storefront";
+import { getRequestUrl } from "~/utils/request-url";
 
 export const headers = routeHeaders;
 
@@ -39,7 +40,7 @@ export async function loader({
   const seo = seoPayload.policies({
     policies,
     shop: { name },
-    url: request.url,
+    url: getRequestUrl(request).href,
   });
 
   return {

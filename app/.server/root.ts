@@ -20,6 +20,7 @@ import {
 } from "~/weaverse/load-failure";
 import { seoPayload } from "./seo";
 import { localizedThemePayload } from "./translations";
+import { getRequestUrl } from "~/utils/request-url";
 
 /**
  * Load data necessary for rendering content above the fold. This is the critical data
@@ -34,7 +35,10 @@ export async function loadCriticalData({
     context.weaverse.loadThemeSettings(),
   ]);
 
-  const seo = seoPayload.root({ shop: layout.shop, url: request.url });
+  const seo = seoPayload.root({
+    shop: layout.shop,
+    url: getRequestUrl(request).href,
+  });
 
   const { storefront, env } = context;
   return {

@@ -1,3 +1,5 @@
+import { getRequestUrl } from "~/utils/request-url";
+
 /**
  * Local port of classic Hydrogen's `getPaginationVariables` (`@shopify/hydrogen@2026.4`, MIT).
  * Hydrogen 2026.10 no longer exports it. Reads the `after`/`before` cursor params
@@ -17,7 +19,7 @@ export function getPaginationVariables(
   }
 
   const { pageBy, namespace = "" } = options;
-  const searchParams = new URLSearchParams(new URL(request.url).search);
+  const searchParams = new URLSearchParams(getRequestUrl(request).search);
   const prefix = namespace ? `${namespace}_` : "";
   const before = searchParams.get(`${prefix}before`);
 

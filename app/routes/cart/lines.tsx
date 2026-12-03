@@ -2,6 +2,7 @@ import { cartQueries, createCartCookie } from "@shopify/hydrogen";
 import type { LoaderFunctionArgs } from "react-router";
 import { redirect } from "react-router";
 import { appendForwardedAttribution } from "~/utils/checkout-attribution";
+import { getRequestUrl } from "~/utils/request-url";
 
 /**
  * Automatically creates a new cart based on the URL and redirects straight to checkout.
@@ -41,7 +42,7 @@ export async function loader({ request, context, params }: LoaderFunctionArgs) {
     };
   });
 
-  const url = new URL(request.url);
+  const url = getRequestUrl(request);
   const discount = url.searchParams.get("discount");
 
   //! create a cart
