@@ -5,6 +5,7 @@ import { useLocation } from "react-router";
 import { create } from "zustand";
 import { CartMain } from "~/components/cart/cart-main";
 import { Icon } from "~/components/icon";
+import { CartView } from "~/components/root/analytics-views";
 import Link from "~/components/link";
 import { ShopifyInboxOverlayGuard } from "~/components/shopify-inbox";
 import { Spinner } from "~/components/spinner";
@@ -181,6 +182,7 @@ export function CartDrawer() {
           </div>
         </Dialog.Content>
       </Dialog.Portal>
+      <CartView cart={cart} ready={isOpen && cartReady} />
     </Dialog.Root>
   );
 }

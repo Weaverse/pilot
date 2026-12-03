@@ -16,17 +16,27 @@ import type { CartData } from "~/components/cart/cart-store";
  *
  * They replace classic Hydrogen's `<Analytics.ProductView>`,
  * `<Analytics.CollectionView>`, `<Analytics.SearchView>` and
- * `<Analytics.CartView>`: render one in a route and it publishes once per URL.
- * Every consumer (Shopify, GTM) receives them through a bus destination,
- * gated by consent.
+ * `<Analytics.CartView>`. Every consumer (Shopify, GTM) receives them through
+ * a bus destination, gated by consent.
  */
-function usePublishOnLocation(publish: () => void, ready = true) {
-  const { pathname, search } = useLocation();
-  // Publish once per URL, not on every `publish` identity change.
+
+/**
+ * Publishes once per `key`: again when the key changes, not on every render
+ * or `publish` identity change. Page and cart views key on the URL; product,
+ * collection and search views key on what they describe, so variant, filter,
+ * sort and pagination changes don't count as new views (Hydrogen's analytics
+ * guidance).
+ */
+function usePublishOnChange(key: string, publish: () => void, ready = true) {
   // oxlint-disable-next-line react/exhaustive-deps
   useEffect(() => {
     if (ready) publish();
-  }, [pathname, search, ready]);
+  }, [key, ready]);
+}
+
+function useLocationKey() {
+  const { pathname, search } = useLocation();
+  return pathname + search;
 }
 
 function getBus() {
@@ -85,10 +95,14 @@ export function ProductView({
   products: ProductPayload[];
   standardEvent: ProductViewEventPayload;
 }) {
-  usePublishOnLocation(() => {
-    getBus()?.publish(AnalyticsEvent.PRODUCT_VIEWED, { products });
-    dispatchStandardEvent("ProductViewEvent", standardEvent);
-  }, products.length > 0);
+  usePublishOnChange(
+    standardEvent.product.id,
+    () => {
+      getBus()?.publish(AnalyticsEvent.PRODUCT_VIEWED, { products });
+      dispatchStandardEvent("ProductViewEvent", standardEvent);
+    },
+    products.length > 0,
+  );
   return null;
 }
 
@@ -128,7 +142,7 @@ export function CollectionView({
   collection,
   productsCount,
 }: Pick<CollectionViewPayload, "collection"> & { productsCount: number }) {
-  usePublishOnLocation(() => {
+  usePublishOnChange(collection.handle, () => {
     getBus()?.publish(AnalyticsEvent.COLLECTION_VIEWED, { collection });
     dispatchStandardEvent("CollectionViewEvent", {
       collection: { ...collection, productsCount },
@@ -141,11 +155,14 @@ export function SearchView({
   searchTerm,
   searchResults,
 }: Pick<SearchViewPayload, "searchTerm" | "searchResults">) {
-  usePublishOnLocation(() =>
-    getBus()?.publish(AnalyticsEvent.SEARCH_VIEWED, {
-      searchTerm,
-      searchResults,
-    }),
+  usePublishOnChange(
+    searchTerm,
+    () =>
+      getBus()?.publish(AnalyticsEvent.SEARCH_VIEWED, {
+        searchTerm,
+        searchResults,
+      }),
+    searchTerm.trim() !== "",
   );
   return null;
 }
@@ -191,9 +208,11 @@ export function toAnalyticsCart(cart: CartData | null): AnalyticsCart | null {
 }
 
 /**
- * Publishes `cart_viewed` once per visit, when the cart store has loaded
- * (`ready`). An empty cart publishes `cart: null`, as classic Hydrogen's
- * `<Analytics.CartView>` did for every resolved cart.
+ * Publishes `cart_viewed` when the cart is shown and the cart store has
+ * loaded (`ready`): once per visit on the cart page, and on each opening of
+ * the drawer, whose `ready` turns false when it closes. An empty cart
+ * publishes `cart: null`, as classic Hydrogen's `<Analytics.CartView>` did
+ * for every resolved cart.
  */
 export function CartView({
   cart,
@@ -202,7 +221,9 @@ export function CartView({
   cart: CartData | null;
   ready: boolean;
 }) {
-  usePublishOnLocation(
+  const locationKey = useLocationKey();
+  usePublishOnChange(
+    locationKey,
     () =>
       getBus()?.publish(AnalyticsEvent.CART_VIEWED, {
         cart: toAnalyticsCart(cart),
@@ -214,7 +235,10 @@ export function CartView({
 
 /** Publishes `page_viewed` on load and on every pathname/search change. */
 export function PageView() {
-  usePublishOnLocation(() => getBus()?.publish(AnalyticsEvent.PAGE_VIEWED));
+  const locationKey = useLocationKey();
+  usePublishOnChange(locationKey, () =>
+    getBus()?.publish(AnalyticsEvent.PAGE_VIEWED),
+  );
   return null;
 }
 
