@@ -11,6 +11,9 @@ import {
 // in `server.ts`, before React Router sees the request.
 export default [
   route("robots.txt", "routes/seo/robots.ts"),
+  route("agents.md", "routes/seo/agents-md.ts"),
+  route("llms.txt", "routes/seo/agents-md.ts", { id: "llms-txt" }),
+  route("llms-full.txt", "routes/seo/agents-md.ts", { id: "llms-full-txt" }),
   route("manifest.webmanifest", "routes/pwa/manifest.webmanifest.ts"),
   // Resource routes (no page) under the market prefix. Their requests skip
   // the page guard's loader, so this layout guards them with middleware.
