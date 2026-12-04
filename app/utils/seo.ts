@@ -77,9 +77,16 @@ export function withWeaverseSeo(
     : weaverseSeo;
   let pageKeys = new Set(pageSeo.map(descriptorKey).filter(Boolean));
 
+  // A Weaverse image replaces the route's, so the route's `og:image:*`
+  // details (size, alt) would describe the wrong image.
+  let replacesImage = pageKeys.has("meta:og:image");
+
   return [
     ...routeSeo.filter((tag) => {
       let key = descriptorKey(tag);
+      if (replacesImage && key?.startsWith("meta:og:image:")) {
+        return false;
+      }
       return !(key && pageKeys.has(key));
     }),
     ...pageSeo,

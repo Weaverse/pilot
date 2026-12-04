@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 import type { MetaDescriptor } from "react-router";
+import { getWeaverseSeoMeta } from "@weaverse/hydrogen/react-router";
 import { getSeoMeta } from "../../app/utils/seo-meta";
+import { withWeaverseSeo } from "../../app/utils/seo";
 
 const ROOT = {
   title: "Shop",
@@ -48,4 +50,17 @@ test("a product page shares its own image as og:type product", () => {
   expect(content(tags, "og:type")).toEqual(["product"]);
   expect(content(tags, "og:image")).toEqual(["https://cdn.test/hat.png"]);
   expect(content(tags, "twitter:image")).toEqual(["https://cdn.test/hat.png"]);
+});
+
+test("a Weaverse share image drops the route image's details", () => {
+  const tags = withWeaverseSeo(
+    getSeoMeta(ROOT),
+    getWeaverseSeoMeta({
+      page: { seo: { openGraph: { image: "https://cdn.test/studio.png" } } },
+    } as never),
+  );
+
+  expect(content(tags, "og:image")).toEqual(["https://cdn.test/studio.png"]);
+  expect(content(tags, "og:image:width")).toEqual([]);
+  expect(content(tags, "og:image:alt")).toEqual([]);
 });
