@@ -3,9 +3,10 @@ import type { Thing, WithContext } from "schema-dts";
 
 /**
  * Local port of classic Hydrogen's `getSeoMeta` and `SeoConfig` (removed in
- * Hydrogen 2026.10). Emits the exact same meta descriptors, in the same order,
- * with the same JSON-LD and canonical/hreflang links, so SEO output is
- * unchanged from `main`.
+ * Hydrogen 2026.10), with the same JSON-LD and canonical/hreflang links. On
+ * top of classic it emits a complete Open Graph / Twitter card set: `og:image`
+ * (classic only had `og:image:url`), `og:type`, `og:site_name`,
+ * `twitter:card` and `twitter:image`.
  */
 
 type Maybe<T> = T | null;
@@ -47,6 +48,10 @@ export interface SeoConfig {
   title?: Maybe<string>;
   /** Template with a `%s` placeholder for the title. */
   titleTemplate?: Maybe<string> | null;
+  /** `og:type`. */
+  type?: "website" | "product" | "article";
+  /** `og:site_name`. */
+  siteName?: Maybe<string>;
   /** A string becomes `og:image`; objects become `og:<type>:*` tags. */
   media?:
     | Maybe<string>
@@ -128,6 +133,10 @@ function ensureArray<T>(value: T | T[]): T[] {
   return Array.isArray(value) ? value : [value];
 }
 
+function mediaUrl(media: Partial<SeoMedia> | Maybe<string> | undefined) {
+  return typeof media === "string" ? media : media?.url;
+}
+
 function renderTitle(template: SeoConfig["titleTemplate"], title: unknown) {
   if (!title) {
     return;
@@ -147,6 +156,8 @@ function inferMimeType(url: Maybe<string> | undefined) {
       return "image/png";
     case "gif":
       return "image/gif";
+    case "webp":
+      return "image/webp";
     case "swf":
       return "application/x-shockwave-flash";
     case "mp3":
@@ -178,6 +189,11 @@ export function getSeoMeta(
         delete current[key];
       }
     }
+    // Media without a URL (a collection with no image) must not replace an
+    // earlier config's image, such as the root's shop-level fallback.
+    if (current.media && !ensureArray(current.media).some(mediaUrl)) {
+      delete current.media;
+    }
     let { jsonLd } = current;
     if (!jsonLd) {
       return { ...acc, ...current };
@@ -193,6 +209,7 @@ export function getSeoMeta(
   }, {});
 
   let tags: MetaDescriptor[] = [];
+  let twitterImage: string | undefined;
   for (let key of Object.keys(seo)) {
     switch (key) {
       case "title": {
@@ -245,15 +262,27 @@ export function getSeoMeta(
         );
         break;
       }
+      case "type": {
+        tags.push({ property: "og:type", content: seo.type });
+        break;
+      }
+      case "siteName": {
+        tags.push({ property: "og:site_name", content: seo.siteName });
+        break;
+      }
       case "media": {
         for (let media of ensureArray(seo.media)) {
           if (typeof media === "string") {
             tags.push({ property: "og:image", content: media });
+            twitterImage ??= media;
           }
-          if (media && typeof media === "object") {
+          if (typeof media === "object" && media?.url) {
             let type = media.type || "image";
+            tags.push({ property: `og:${type}`, content: media.url });
+            if (type === "image") {
+              twitterImage ??= media.url;
+            }
             let normalized: Record<string, unknown> = {
-              url: media.url,
               secure_url: media.url,
               type: inferMimeType(media.url),
               width: media.width,
@@ -335,6 +364,14 @@ export function getSeoMeta(
       default:
         break;
     }
+  }
+  if (twitterImage) {
+    tags.push(
+      { property: "twitter:card", content: "summary_large_image" },
+      { property: "twitter:image", content: twitterImage },
+    );
+  } else if (seo.title) {
+    tags.push({ property: "twitter:card", content: "summary" });
   }
   return tags;
 }

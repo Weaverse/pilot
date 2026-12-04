@@ -32,3 +32,8 @@ test("should_never_use_a_wildcard_prefix_for_page_rules", () => {
   expect(ROBOTS).not.toMatch(/^Disallow: \/\*\/(cart|account|search)/m);
   expect(ROBOTS).not.toMatch(/Disallow: \/\.well-known\/?$/m);
 });
+
+test("should_let_crawlers_read_store_policies", () => {
+  // Agents and search engines read published policies (shipping, refunds).
+  expect(ROBOTS).not.toMatch(/^Disallow: .*\/policies/m);
+});

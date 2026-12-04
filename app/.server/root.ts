@@ -405,6 +405,17 @@ const SHOP_FRAGMENT = gql(`
       logo {
         image {
           url
+          width
+          height
+          altText
+        }
+      }
+      coverImage {
+        image {
+          url
+          width
+          height
+          altText
         }
       }
     }
