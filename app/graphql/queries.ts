@@ -29,6 +29,8 @@ export const PRODUCT_QUERY = gql(
         id
         url
         altText
+        width
+        height
       }
       priceRange {
         minVariantPrice {
