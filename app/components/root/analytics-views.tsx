@@ -3,9 +3,14 @@ import {
   AnalyticsEvent,
   type CollectionViewPayload,
   type ProductPayload,
+  type ProductViewProduct,
   type SearchViewPayload,
 } from "@shopify/hydrogen";
-import { useCartAnalytics } from "@shopify/hydrogen/react";
+import {
+  CollectionView as ShopifyCollectionView,
+  ProductView as ShopifyProductView,
+  useCartAnalytics,
+} from "@shopify/hydrogen/react";
 import { useEffect } from "react";
 import { useLocation } from "react-router";
 import type { CartData } from "~/components/cart/cart-store";
@@ -17,7 +22,10 @@ import type { CartData } from "~/components/cart/cart-store";
  * They replace classic Hydrogen's `<Analytics.ProductView>`,
  * `<Analytics.CollectionView>`, `<Analytics.SearchView>` and
  * `<Analytics.CartView>`. Every consumer (Shopify, GTM) receives them through
- * a bus destination, gated by consent.
+ * a bus destination, gated by consent. The product and collection views also
+ * render Hydrogen's `<ProductView>`/`<CollectionView>` elements for Shopify's
+ * Standard Events (`shopify:product:view`, `shopify:collection:view`), a
+ * separate transport that apps listen to on `document`.
  */
 
 /**
@@ -44,66 +52,23 @@ function getBus() {
 }
 
 /**
- * Shopify's Standard Events module, the one Hydrogen's `<ShopifyScripts>`
- * imports for `shopify:page:view`. Apps listen for these DOM events on
- * `document`, not for analytics bus events, so the route views dispatch both.
+ * Publishes `product_viewed` to the bus once per product (not per variant),
+ * and renders Hydrogen's `<ProductView context="page">`, which sends
+ * Shopify's `shopify:product:view` Standard Event.
  */
-const STANDARD_EVENTS_URL =
-  "https://cdn.shopify.com/storefront/standard-events.js";
-
-type StandardEventName = "ProductViewEvent" | "CollectionViewEvent";
-type StandardEventsModule = Partial<
-  Record<StandardEventName, new (payload: object) => Event>
->;
-
-let standardEvents: Promise<StandardEventsModule | undefined> | undefined;
-
-function dispatchStandardEvent(name: StandardEventName, payload: object) {
-  standardEvents ??= import(/* @vite-ignore */ STANDARD_EVENTS_URL).catch(
-    () => undefined,
-  );
-  void standardEvents.then((events) => {
-    const StandardEvent = events?.[name];
-    if (StandardEvent) document.dispatchEvent(new StandardEvent(payload));
-  });
-}
-
-type SelectedOptions = { name: string; value: string }[];
-
-/** `shopify:product:view` payload (Standard Events' `ProductViewPayload`). */
-export type ProductViewEventPayload = {
-  context: "page";
-  selectedOptions: SelectedOptions;
-  product: {
-    id: string;
-    title: string;
-    handle: string;
-    selectedVariant: {
-      id: string;
-      title: string;
-      availableForSale: boolean;
-      price: { amount: string; currencyCode: string };
-      selectedOptions: SelectedOptions;
-    } | null;
-  };
-};
-
 export function ProductView({
   products,
-  standardEvent,
+  product,
 }: {
   products: ProductPayload[];
-  standardEvent: ProductViewEventPayload;
+  product: ProductViewProduct;
 }) {
   usePublishOnChange(
-    standardEvent.product.id,
-    () => {
-      getBus()?.publish(AnalyticsEvent.PRODUCT_VIEWED, { products });
-      dispatchStandardEvent("ProductViewEvent", standardEvent);
-    },
+    product.id,
+    () => getBus()?.publish(AnalyticsEvent.PRODUCT_VIEWED, { products }),
     products.length > 0,
   );
-  return null;
+  return <ShopifyProductView product={product} context="page" />;
 }
 
 /**
@@ -138,17 +103,24 @@ export function collectionProductsCount(
     .reduce((sum, value) => sum + value.count, 0);
 }
 
+/**
+ * Publishes `collection_viewed` to the bus once per collection (not on
+ * filter, sort or pagination), and renders Hydrogen's `<CollectionView>`,
+ * which sends Shopify's `shopify:collection:view` Standard Event.
+ */
 export function CollectionView({
   collection,
   productsCount,
 }: Pick<CollectionViewPayload, "collection"> & { productsCount: number }) {
-  usePublishOnChange(collection.handle, () => {
-    getBus()?.publish(AnalyticsEvent.COLLECTION_VIEWED, { collection });
-    dispatchStandardEvent("CollectionViewEvent", {
-      collection: { ...collection, productsCount },
-    });
-  });
-  return null;
+  usePublishOnChange(collection.handle, () =>
+    getBus()?.publish(AnalyticsEvent.COLLECTION_VIEWED, { collection }),
+  );
+  return (
+    <ShopifyCollectionView
+      collection={collection}
+      productsCount={productsCount}
+    />
+  );
 }
 
 export function SearchView({

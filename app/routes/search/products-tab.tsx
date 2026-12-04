@@ -46,6 +46,7 @@ export function ProductsTab({
             </PreviousLink>
           )}
           <ProductsLoadedOnScroll
+            viewContext="search"
             nodes={nodes}
             inView={inView}
             nextPageUrl={nextPageUrl}

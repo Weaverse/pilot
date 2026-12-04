@@ -1,7 +1,10 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router";
 import type { ProductCardFragment } from "~/graphql/fragments";
-import { ProductCard } from "~/components/product-card";
+import {
+  ProductCard,
+  type ProductCardViewContext,
+} from "~/components/product-card";
 import { useProductGridStore } from "./store";
 
 interface ProductsLoadedOnScrollProps {
@@ -13,6 +16,7 @@ interface ProductsLoadedOnScrollProps {
   minCardWidth: number;
   gapX: number;
   gapY: number;
+  viewContext: Extract<ProductCardViewContext, "collection" | "search">;
 }
 
 export function ProductsLoadedOnScroll({
@@ -24,6 +28,7 @@ export function ProductsLoadedOnScroll({
   minCardWidth,
   gapX,
   gapY,
+  viewContext,
 }: ProductsLoadedOnScrollProps) {
   const navigate = useNavigate();
   let setDisplayedCount = useProductGridStore((s) => s.setDisplayedCount);
@@ -58,6 +63,7 @@ export function ProductsLoadedOnScroll({
           key={product.id}
           product={product}
           aboveTheFold={index < 4}
+          viewContext={viewContext}
         />
       ))}
     </div>
