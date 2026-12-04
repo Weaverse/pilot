@@ -179,8 +179,6 @@ export default defineConfig(() => ({
         "react-dom",
         "react-dom/server",
         "react-router",
-        "react-router > cookie",
-        "react-router > set-cookie-parser",
         "@radix-ui/react-primitive",
         "classnames",
         "react-share",

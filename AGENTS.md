@@ -37,12 +37,12 @@ CI fails when the committed manifest is stale.
 
 ## Project Overview
 
-This is **Pilot**, a Shopify Hydrogen theme powered by Weaverse - a visual page builder for Hydrogen storefronts. The project is built with React 19, TypeScript, React Router 7, Tailwind CSS v4, and Vite+ static checks. It runs on the Node.js ranges declared in `package.json`.
+This is **Pilot**, a Shopify Hydrogen theme powered by Weaverse - a visual page builder for Hydrogen storefronts. The project is built with React 19, TypeScript, React Router 8, Tailwind CSS v4, and Vite+ static checks. It runs on the Node.js ranges declared in `package.json`.
 
 ## Architecture Overview
 
 ### Route Structure
-Routes are defined in `app/routes.ts` using React Router v7's programmatic routing. All routes support internationalization via the `:locale?` prefix:
+Routes are defined in `app/routes.ts` using React Router 8's programmatic routing. All routes support internationalization via the `:locale?` prefix:
 - Homepage: `routes/home.tsx`
 - Products: `routes/products/product.tsx` (`:productHandle`)
 - Collections: `routes/collections/collection.tsx` (`:collectionHandle`)
