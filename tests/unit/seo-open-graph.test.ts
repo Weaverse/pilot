@@ -63,4 +63,5 @@ test("a Weaverse share image drops the route image's details", () => {
   expect(content(tags, "og:image")).toEqual(["https://cdn.test/studio.png"]);
   expect(content(tags, "og:image:width")).toEqual([]);
   expect(content(tags, "og:image:alt")).toEqual([]);
+  expect(content(tags, "twitter:image")).toEqual([]);
 });
