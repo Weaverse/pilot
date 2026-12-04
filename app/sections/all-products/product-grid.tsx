@@ -61,6 +61,7 @@ function AllProductsGrid(props: AllProductsGridProps) {
               </PreviousLink>
             )}
             <ProductsLoadedOnScroll
+              viewContext="collection"
               nodes={nodes}
               inView={isInfiniteScroll && inView}
               nextPageUrl={nextPageUrl}

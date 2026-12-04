@@ -1,5 +1,6 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import * as VisuallyHidden from "@radix-ui/react-visually-hidden";
+import { ProductView } from "@shopify/hydrogen/react";
 import {
   IMAGES_PLACEHOLDERS,
   useThemeSettings,
@@ -56,6 +57,10 @@ export function QuickShop({ data, panelType = "modal" }: QuickShopProps) {
       }}
     >
       <QuickShopContent product={product} panelType={panelType} />
+      {/* Sends `shopify:product:view` each time the quick view opens: Radix
+          mounts the content on open, and isn't a native `<dialog>`, so the
+          element sends on connect instead of the `dialog` trigger. */}
+      <ProductView product={product} context="dialog" trigger="connect" />
     </ProductProvider>
   );
 }

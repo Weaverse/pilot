@@ -1,3 +1,4 @@
+import { ProductView } from "@shopify/hydrogen/react";
 import type { MoneyV2 } from "@shopify/hydrogen/storefront-api-types";
 import {
   IMAGES_PLACEHOLDERS,
@@ -32,14 +33,19 @@ import { calculateAspectRatio } from "~/utils/image";
 import { ProductCardOptions } from "./product-card-options";
 import { QuickShopTrigger } from "./quick-shop";
 
+/** Where a card shows, for its `shopify:product:view` Standard Event. */
+export type ProductCardViewContext = "collection" | "search" | "recommendation";
+
 export function ProductCard({
   product,
   className,
   aboveTheFold,
+  viewContext = "recommendation",
 }: {
   product: ProductCardFragment;
   className?: string;
   aboveTheFold?: boolean;
+  viewContext?: ProductCardViewContext;
 }) {
   let {
     pcardBackgroundColor,
@@ -126,9 +132,14 @@ export function ProductCard({
     };
   }
 
+  // Hydrogen's view element is the card root: it sends `shopify:product:view`
+  // once, when half of the card is visible. It needs a box (`block`) to be
+  // measured.
   return (
-    <div
-      className={clsx("rounded-md", className)}
+    <ProductView
+      product={product}
+      context={viewContext}
+      className={clsx("block rounded-md", className)}
       style={
         {
           backgroundColor: pcardBackgroundColor,
@@ -300,6 +311,6 @@ export function ProductCard({
           )}
         />
       </div>
-    </div>
+    </ProductView>
   );
 }

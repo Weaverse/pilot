@@ -112,6 +112,7 @@ function ProductGrid(props: ProductGridProps) {
                 </PreviousLink>
               )}
               <ProductsLoadedOnScroll
+                viewContext="collection"
                 nodes={nodes}
                 inView={isInfiniteScroll && inView}
                 nextPageUrl={nextPageUrl}
