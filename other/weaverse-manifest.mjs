@@ -89,7 +89,7 @@ export async function loadRegisteredComponents() {
 export async function buildManifest(options = {}) {
   const [{ generateComponentManifest }, { default: pkg }, components] =
     await Promise.all([
-      import("@weaverse/schema/manifest"),
+      import("@weaverse/hydrogen/manifest"),
       import("../package.json", { with: { type: "json" } }),
       loadRegisteredComponents(),
     ]);
