@@ -1,5 +1,7 @@
-import { getThemeElementProps } from "@weaverse/schema";
-import { useThemeSettings } from "@weaverse/hydrogen/react-router";
+import {
+  getThemeElementProps,
+  useThemeSettings,
+} from "@weaverse/hydrogen/react-router";
 import { useEffect } from "react";
 import { useLegacyThemeText } from "~/hooks/use-legacy-theme-text";
 import type { ThemeSettings } from "~/types/weaverse";

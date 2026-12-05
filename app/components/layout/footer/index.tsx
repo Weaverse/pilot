@@ -1,6 +1,6 @@
-import { getThemeElementProps } from "@weaverse/schema";
 import { ShopifyImage } from "~/components/shopify-image";
 import {
+  getThemeElementProps,
   useThemeSettings,
   useTranslation,
 } from "@weaverse/hydrogen/react-router";

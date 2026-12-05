@@ -1,6 +1,7 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import * as VisuallyHidden from "@radix-ui/react-visually-hidden";
 import {
+  getThemeElementProps,
   useStudioSelection,
   useThemeSettings,
 } from "@weaverse/hydrogen/react-router";
@@ -16,7 +17,6 @@ import type { ThemeSettings } from "~/types/weaverse";
 import { newsletterSettings } from "~/weaverse/settings/newsletter";
 import { cn } from "~/utils/cn";
 import { delocalizePath } from "~/utils/locale";
-import { getThemeElementProps } from "@weaverse/schema";
 
 const POPUP_SEEN_KEY = "newsletter-popup-dismissed";
 
