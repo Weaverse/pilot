@@ -1,6 +1,6 @@
 import * as Collapsible from "@radix-ui/react-collapsible";
 import * as Dialog from "@radix-ui/react-dialog";
-import { getThemeElementProps } from "@weaverse/schema";
+import { getThemeElementProps } from "@weaverse/hydrogen/react-router";
 import { Icon } from "~/components/icon";
 import Link from "~/components/link";
 import { ScrollArea } from "~/components/scroll-area";

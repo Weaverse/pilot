@@ -1,5 +1,7 @@
-import { getThemeElementProps } from "@weaverse/schema";
-import { useThemeSettings } from "@weaverse/hydrogen/react-router";
+import {
+  getThemeElementProps,
+  useThemeSettings,
+} from "@weaverse/hydrogen/react-router";
 import { cva } from "class-variance-authority";
 import { useEffect, useRef, useState } from "react";
 import {
