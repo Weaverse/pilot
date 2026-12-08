@@ -10,20 +10,18 @@ import { loadComponent, renderInApp } from "../support/render-app";
  * Live design-mode edits must be visible in Studio before they are published.
  *
  * The SDK resolves a key as `designOverrides ?? merchantOverrides ??
- * staticContent`, so a live edit outranks everything persisted. Pilot's legacy
- * fallback reads a pre-migration theme setting for migrated keys, and if it
- * answers before consulting `t()` the merchant edits a string in the
- * Translation Manager and the storefront preview does not change — the theme
- * silently ignores the feature it was migrated onto.
+ * staticContent`, so a live edit outranks everything persisted. A component
+ * that reads its copy from anywhere but `t()` would not update in the preview.
  *
  * These render the shipped components rather than re-implementing the
- * precedence rule: the defect was that a component never reached the rule.
+ * precedence rule. The theme settings still carry values saved under the old
+ * setting names, which must never render.
  */
 
-/** A storefront whose merchant edited both strings before the migration. */
-const EDITED_LEGACY_SETTINGS = {
-  topbarText: "<p>PERSISTED LEGACY ANNOUNCEMENT</p>",
-  pcardQuickShopButtonText: "PERSISTED LEGACY LABEL",
+/** A storefront with both strings still saved in the old theme settings. */
+const OLD_SETTINGS = {
+  topbarText: "<p>OLD SETTING ANNOUNCEMENT</p>",
+  pcardQuickShopButtonText: "OLD SETTING LABEL",
   // The quick-shop trigger only renders its label in `text` mode.
   pcardQuickShopButtonType: "text",
   pcardEnableQuickShop: true,
@@ -36,7 +34,7 @@ const STATIC_CONTENT = {
 
 const ROOT_DATA = {
   weaverseTheme: {
-    theme: EDITED_LEGACY_SETTINGS,
+    theme: OLD_SETTINGS,
     staticContent: STATIC_CONTENT,
     merchantOverrides: null,
   },
@@ -62,7 +60,7 @@ function withLiveEdits(
   });
 }
 
-test("a live announcement edit is previewed over an edited legacy setting", async () => {
+test("a live announcement edit is previewed", async () => {
   const { ScrollingAnnouncement } = await loadComponent<{
     ScrollingAnnouncement: () => ReactElement;
   }>("components/layout/scrolling-announcement.tsx");
@@ -75,10 +73,10 @@ test("a live announcement edit is previewed over an edited legacy setting", asyn
   );
 
   expect(html).toContain("LIVE STUDIO EDIT");
-  expect(html).not.toContain("PERSISTED LEGACY ANNOUNCEMENT");
+  expect(html).not.toContain("OLD SETTING ANNOUNCEMENT");
 });
 
-test("a live quick-shop edit is previewed over an edited legacy setting", async () => {
+test("a live quick-shop edit is previewed", async () => {
   const { QuickShopTrigger } = await loadComponent<{
     QuickShopTrigger: (props: Record<string, unknown>) => ReactElement;
   }>("components/product-card/quick-shop.tsx");
@@ -94,10 +92,10 @@ test("a live quick-shop edit is previewed over an edited legacy setting", async 
   );
 
   expect(html).toContain("LIVE STUDIO EDIT");
-  expect(html).not.toContain("PERSISTED LEGACY LABEL");
+  expect(html).not.toContain("OLD SETTING LABEL");
 });
 
-test("without a live edit the merchant's legacy copy still renders", async () => {
+test("without a live edit the theme's copy renders, not the old setting", async () => {
   const { QuickShopTrigger } = await loadComponent<{
     QuickShopTrigger: (props: Record<string, unknown>) => ReactElement;
   }>("components/product-card/quick-shop.tsx");
@@ -112,15 +110,13 @@ test("without a live edit the merchant's legacy copy still renders", async () =>
     ),
   );
 
-  expect(html).toContain("PERSISTED LEGACY LABEL");
-  expect(html).not.toContain("BUNDLED LABEL");
+  expect(html).toContain("BUNDLED LABEL");
+  expect(html).not.toContain("OLD SETTING LABEL");
 });
 
 test("clearing a string in Studio previews as cleared", async () => {
   // Deleting the text is an edit like any other: the merchant is looking at
-  // the preview to decide whether the bar should go. Treating the empty value
-  // as "no edit" republishes their pre-migration announcement underneath the
-  // cursor, so the only way to see the result is to publish and reload.
+  // the preview to decide whether the bar should go.
   const { ScrollingAnnouncement } = await loadComponent<{
     ScrollingAnnouncement: () => ReactElement;
   }>("components/layout/scrolling-announcement.tsx");
@@ -132,7 +128,8 @@ test("clearing a string in Studio previews as cleared", async () => {
     ),
   );
 
-  expect(html).not.toContain("PERSISTED LEGACY ANNOUNCEMENT");
+  expect(html).not.toContain("BUNDLED ANNOUNCEMENT");
+  expect(html).not.toContain("OLD SETTING ANNOUNCEMENT");
 });
 
 test("a badge renders the market's copy, never a hardcoded literal", async () => {

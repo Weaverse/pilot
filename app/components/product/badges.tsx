@@ -1,11 +1,13 @@
 import type { MoneyV2 } from "@shopify/hydrogen/storefront-api-types";
-import { useThemeSettings } from "@weaverse/hydrogen/react-router";
+import {
+  useThemeSettings,
+  useTranslation,
+} from "@weaverse/hydrogen/react-router";
 import clsx from "clsx";
 import { colord } from "colord";
 import { useMoney } from "~/components/money";
 import type { ProductVariantFragment } from "~/graphql/fragments";
 import type { ProductQuery } from "~/graphql/queries";
-import { useLegacyThemeText } from "~/hooks/use-legacy-theme-text";
 import type { ThemeSettings } from "~/types/weaverse";
 import { cn } from "~/utils/cn";
 
@@ -54,11 +56,11 @@ export function NewBadge({
   newBadgeDaysOld: number;
   className?: string;
 }) {
-  const themeText = useLegacyThemeText();
+  const { t } = useTranslation();
   if (isNewArrival(publishedAt, newBadgeDaysOld)) {
     return (
       <Badge
-        text={themeText("badge.new")}
+        text={t("badge.new")}
         backgroundColor={newBadgeColor}
         badgeStyle={badgeStyle}
         className={clsx("new-badge", className)}
@@ -77,10 +79,10 @@ export function BestSellerBadge({
   bestSellerBadgeColor: string;
   className?: string;
 }) {
-  const themeText = useLegacyThemeText();
+  const { t } = useTranslation();
   return (
     <Badge
-      text={themeText("badge.bestSeller")}
+      text={t("badge.bestSeller")}
       backgroundColor={bestSellerBadgeColor}
       badgeStyle={badgeStyle}
       className={clsx("best-seller-badge", className)}
@@ -97,10 +99,10 @@ export function SoldOutBadge({
   soldOutBadgeColor: string;
   className?: string;
 }) {
-  const themeText = useLegacyThemeText();
+  const { t } = useTranslation();
   return (
     <Badge
-      text={themeText("badge.soldOut")}
+      text={t("badge.soldOut")}
       backgroundColor={soldOutBadgeColor}
       badgeStyle={badgeStyle}
       className={clsx("sold-out-badge", className)}
@@ -117,10 +119,10 @@ export function BundleBadge({
   bundleBadgeColor: string;
   className?: string;
 }) {
-  const themeText = useLegacyThemeText();
+  const { t } = useTranslation();
   return (
     <Badge
-      text={themeText("badge.bundle")}
+      text={t("badge.bundle")}
       backgroundColor={bundleBadgeColor}
       badgeStyle={badgeStyle}
       className={clsx("bundle-badge", className)}
@@ -141,10 +143,10 @@ export function SaleBadge({
   saleBadgeColor: string;
   className?: string;
 }) {
-  const themeText = useLegacyThemeText();
+  const { t } = useTranslation();
   let { amount, percentage } = calculateDiscount(price, compareAtPrice);
   let discountAmount = useMoney({ amount, currencyCode: price.currencyCode });
-  let text = themeText("badge.sale")
+  let text = t("badge.sale")
     .replace("[amount]", discountAmount.withoutTrailingZeros)
     .replace("[percentage]", percentage);
 

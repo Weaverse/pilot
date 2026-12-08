@@ -4,6 +4,7 @@ import { ProductView } from "@shopify/hydrogen/react";
 import {
   IMAGES_PLACEHOLDERS,
   useThemeSettings,
+  useTranslation,
 } from "@weaverse/hydrogen/react-router";
 import clsx from "clsx";
 import { useEffect, useState } from "react";
@@ -25,7 +26,6 @@ import { VariantSelector } from "~/components/product/variant-selector";
 import { ProductMedia } from "~/components/product-media";
 import { ShopifyInboxOverlayGuard } from "~/components/shopify-inbox";
 import { Skeleton } from "~/components/skeleton";
-import { useLegacyThemeText } from "~/hooks/use-legacy-theme-text";
 import { usePrefixPathWithLocale } from "~/hooks/use-prefix-path-with-locale";
 import type { ProductVariantFragment } from "~/graphql/fragments";
 import type { loader as productApiLoader } from "~/routes/api/product";
@@ -205,11 +205,8 @@ export function QuickShopTrigger({
   buttonType = "icon",
   panelType = "modal",
 }: QuickShopTriggerProps) {
-  // Merchant-configurable CTA copy. The reader resolves the same
-  // `pcardQuickShopButtonText` a caller would forward, so taking it as a prop
-  // would only reintroduce a path that bypasses live and published edits.
-  const themeText = useLegacyThemeText();
-  const label = themeText("product.quickShop");
+  const { t } = useTranslation();
+  const label = t("product.quickShop");
   const [open, setOpen] = useState(false);
   const { load, data } = useFetcher<typeof productApiLoader>();
   // The market lives in the URL, and an absolute `/api/...` carries none of
