@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026.12.8
+
+- [breaking] Upgrade React Router to 8.5.3. In forks, route `meta` functions and `matches` read `loaderData` instead of the removed `data`, the `v8_*` future flags are gone from `react-router.config.ts`, and Node.js 22 needs 22.22 or newer (`^22.22.0 || ^24.11.0`) (#284, #293)
+- [breaking] The Oxygen Worker is built with the Vite Environment API. Forks with a customized `vite.config.ts` need the SSR build input set to `./server.ts` under `environments.ssr`, and client-only build options such as `manualChunks` under `environments.client` (#276)
+- [breaking] `PUBLIC_GOOGLE_GTM_ID` only accepts Google Tag Manager container IDs (`GTM-…`). A GA4 ID (`G-…`) loaded before but sent no data; it is now ignored with a warning. Add GA4 as a Google tag inside the container (#286)
+- [feat] The Studio Page Outline lists the Header, Scrolling announcements, Footer and Newsletter Popup settings. Selecting one opens its settings and highlights the element, clicking the element in the preview selects its settings, and the newsletter popup opens in the preview while it is selected (#227)
+- [feat] `/agents.md`, `/llms.txt` and `/llms-full.txt` serve instructions for AI agents, from Shopify's generated file or the Storefront API (#287)
+- [feat] Product cards and quick shop send Shopify's `shopify:product:view` Standard Event. Product and collection pages use Hydrogen's `<ProductView>` and `<CollectionView>`, and `ProductCard` has a new `viewContext` prop (#289)
+- [fix] Pages send complete Open Graph and Twitter tags: `og:image` with its size and alt text, `og:type`, `og:site_name` and `twitter:image`. Pages without an image fall back to the shop's brand image (#287)
+- [fix] `robots.txt` no longer blocks policy pages (#287)
+- [fix] Redirects, canonical links and `og:url` no longer pick up React Router's `.data` suffix on client-side navigations. Loaders and actions read the page URL through `getRequestUrl` (`app/utils/request-url.ts`) instead of `request.url` (#283)
+- [fix] Product, collection and search views are published once per product, collection and search term, not on every variant, sort or filter change. The cart drawer publishes `cart_viewed` each time it opens (#286)
+- [fix] Switching markets is a full page load, as Hydrogen expects: the market selector moves the cart to the new market and returns to the same page there (#274)
+- [fix] Paragraphs whose rich text contains block elements render as a `<div>`, which fixes the hydration error on the home page (#274)
+- [fix] Upgrade `@shopify/hydrogen` to 2026.10.4, which reads category filters back from the URL, and remove Pilot's own workaround (`parseCategoryFilters`, `useActiveFilters`, `useToggleCategoryFilter`). Upgrade `@shopify/mini-oxygen` to 4.4.0 and pin the Oxygen compatibility date to `2026-10-01` in `vite.config.ts` (#274)
+- [fix] Upgrade `@weaverse/hydrogen` to 6.8.0. The manifest generator and `getThemeElementProps` are imported from it, so `@weaverse/schema` is no longer a direct dependency (#287, #294, #295)
+- [fix] Use Vite+ 1.8.0 for `npm run dev`, `npm run preview` and `npm start` (#272)
+- [fix] Override `cross-spawn` (7.1.2, critical) and `minimatch` (11.0.10, low) past their security advisories. Both are only used by development tooling (#280)
+
 ## 2026.11.29
 
 - [fix] The Shop Pay button follows the theme border radius instead of its built-in 12px corners (#270)
