@@ -2,7 +2,7 @@
 
 <div align="center">
 
-A lightning-fast, fully-customizable Shopify storefront built with **Hydrogen**, **React Router 7**, and **Weaverse**.
+A lightning-fast, fully-customizable Shopify storefront built with **Hydrogen**, **React Router 8**, and **Weaverse**.
 
 📚 [Docs](https://weaverse.io/docs) · 🚀 [Live demo](https://pilot.weaverse.dev) · 🎨 [Customize in Weaverse Studio](https://studio.weaverse.io/demo?theme=pilot) · 🗣 [Slack community](https://join.slack.com/t/weaversecommunity/shared_invite/zt-235bv7d80-velzJU8CpZIHWdrzFwAdXg) · 🐞 [Report a bug](https://github.com/weaverse/pilot/issues)
 
@@ -10,7 +10,7 @@ A lightning-fast, fully-customizable Shopify storefront built with **Hydrogen**,
 
 ![Weaverse + Hydrogen + Shopify](https://cdn.shopify.com/s/files/1/0838/0052/3057/files/weaverse-x-hydrogen-x-shopify.png?v=1755245801)
 
-Pilot pairs a hand-tuned Hydrogen storefront (SSR, streaming, edge-ready) with **Weaverse Studio**, so developers keep full control of the code while merchants edit every page visually — no redeploys. It ships with the routes, sections, and integrations a real store needs on day one.
+[Weaverse](https://weaverse.io) is the headless CMS and visual page builder for Shopify Hydrogen. Pilot pairs a hand-tuned Hydrogen storefront (SSR, streaming, edge-ready) with **Weaverse Studio**, so developers keep full control of the code while merchants edit every page visually — no redeploys. It ships with the routes, sections, and integrations a real store needs on day one.
 
 ---
 
@@ -83,7 +83,7 @@ Pilot is designed to be developed *with* an agent:
 
 **Stack**
 - [Shopify Hydrogen](https://hydrogen.shopify.dev/) on Oxygen, with the Shopify CLI
-- [React Router 7](https://reactrouter.com/) — routing, SSR, and data loading
+- [React Router 8](https://reactrouter.com/) — routing, SSR, and data loading
 - [TailwindCSS v4](https://tailwindcss.com/) + [Radix UI](https://www.radix-ui.com/) + [class-variance-authority](https://cva.style/)
 - TypeScript (strict) with typed `gql()` documents (no codegen)
 - Vite+ with Oxlint/Oxfmt for linting and formatting
@@ -323,7 +323,7 @@ These **Shopify (Plus)** brands run on Weaverse/Pilot in production:
 ## References
 
 - [Weaverse docs](https://weaverse.io/docs) · [Weaverse MCP](https://weaverse.io/docs/developer-tools/weaverse-mcp)
-- [Hydrogen](https://shopify.dev/custom-storefronts/hydrogen) · [React Router 7](https://reactrouter.com/)
+- [Hydrogen](https://shopify.dev/custom-storefronts/hydrogen) · [React Router 8](https://reactrouter.com/)
 - [Tailwind CSS v4](https://tailwindcss.com/) · [Radix UI](https://www.radix-ui.com/) · [Vite+](https://viteplus.dev/)
 
 Contributions welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under [MIT](LICENSE.md).
