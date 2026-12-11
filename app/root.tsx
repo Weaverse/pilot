@@ -5,6 +5,7 @@ import { ShopifyScripts } from "@shopify/hydrogen/react";
 import type { WeaverseImage } from "@weaverse/hydrogen/react-router";
 import {
   useThemeSettings,
+  useTranslation,
   withWeaverse,
 } from "@weaverse/hydrogen/react-router";
 import { type CSSProperties, useEffect } from "react";
@@ -22,7 +23,6 @@ import {
   useRouteError,
   useRouteLoaderData,
 } from "react-router";
-import { useLegacyThemeText } from "~/hooks/use-legacy-theme-text";
 import type { ThemeSettings } from "~/types/weaverse";
 import { getSeoMeta, type SeoConfig } from "~/utils/seo-meta";
 import { loadCriticalData, loadDeferredData } from "./.server/root";
@@ -147,12 +147,10 @@ export const Layout = withWeaverse(function RootLayout({
   const publicEnv = data?.publicEnv;
   const locale = data?.selectedLocale ?? DEFAULT_LOCALE;
   // Announcement copy is theme content, not a theme setting: it is translated
-  // per language in the Translation Manager. It must be read through the same
-  // legacy-aware reader `ScrollingAnnouncement` uses — a raw `t()` ignores a
-  // merchant's pre-migration `topbarText`, so the reserved height and the bar
-  // that renders into it would disagree and the header would jump on hydration.
-  const themeText = useLegacyThemeText();
-  const topbarText = themeText("announcement.topbarText");
+  // per language in the Translation Manager. `ScrollingAnnouncement` reads the
+  // same key, so the height reserved here matches the bar that renders.
+  const { t } = useTranslation();
+  const topbarText = t("announcement.topbarText");
   const {
     topbarHeight,
     pwaEnabled,

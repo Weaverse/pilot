@@ -68,11 +68,8 @@ function deepMerge(base: Translations, overrides: Translations): Translations {
  * bundle layered on top.
  *
  * This is `staticContent`, not `merchantOverrides`. The SDK resolves a key as
- * `override ?? staticValue`, and `merchantOverrides` is also the provenance
- * signal {@link legacyThemeText} reads to decide whether a merchant has
- * published a string. Passing theme-shipped copy as an override tells every
- * consumer the merchant published demo text they have never seen, which
- * discards their saved pre-migration copy in every non-English market.
+ * `override ?? staticValue`, so theme-shipped copy passed as an override would
+ * replace the text the merchant published.
  *
  * English is the source language, so a market with no bundle keeps `source`
  * unchanged; a partial bundle falls back to English key by key.
@@ -97,7 +94,7 @@ export function resolveThemeContent(
  * key as `override ?? staticValue`, so the split decides provenance:
  * `staticContent` is theme-owned copy for the active market, `merchantOverrides`
  * is only what the merchant published. Collapsing the two makes bundled demo
- * text look merchant-published and discards saved pre-migration copy.
+ * text look merchant-published.
  */
 export function localizedThemePayload<
   T extends {

@@ -1,9 +1,9 @@
 import {
   getThemeElementProps,
   useThemeSettings,
+  useTranslation,
 } from "@weaverse/hydrogen/react-router";
 import { useEffect } from "react";
-import { useLegacyThemeText } from "~/hooks/use-legacy-theme-text";
 import type { ThemeSettings } from "~/types/weaverse";
 import { announcementSettings } from "~/weaverse/settings/announcements";
 
@@ -27,7 +27,7 @@ export function hasVisibleAnnouncement(
 
 export function ScrollingAnnouncement() {
   const themeSettings = useThemeSettings<ThemeSettings>();
-  const themeText = useLegacyThemeText();
+  const { t } = useTranslation();
   const {
     topbarHeight,
     topbarTextColor,
@@ -35,7 +35,7 @@ export function ScrollingAnnouncement() {
     topbarScrollingGap,
     topbarScrollingSpeed,
   } = themeSettings;
-  const topbarText = themeText("announcement.topbarText");
+  const topbarText = t("announcement.topbarText");
 
   function updateStyles() {
     if (hasVisibleAnnouncement(topbarText)) {

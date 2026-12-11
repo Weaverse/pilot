@@ -151,11 +151,9 @@ export const productCardsSettings = {
       condition: (theme) => theme.pcardEnableQuickShop === true,
     },
     {
-      type: "text",
+      type: "translation-key",
       label: "Quick shop button text",
-      name: "pcardQuickShopButtonText",
-      defaultValue: "Quick shop",
-      placeholder: "Quick shop",
+      name: "product.quickShop",
       condition: (theme) => {
         return (
           theme.pcardEnableQuickShop === true &&

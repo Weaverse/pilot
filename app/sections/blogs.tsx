@@ -17,14 +17,11 @@ import { formatDate } from "~/utils/misc";
 interface BlogsProps
   extends
     Omit<ArticleCardProps, "article" | "blogHandle" | "loading">,
-    SectionProps {
-  layout: "blog" | "default";
-}
+    SectionProps {}
 
 export default function Blogs(props: BlogsProps) {
   const {
     ref,
-    layout,
     showExcerpt,
     showAuthor,
     showDate,

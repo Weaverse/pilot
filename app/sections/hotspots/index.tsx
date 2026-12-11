@@ -8,7 +8,6 @@ import Heading, {
   headingInputs,
 } from "~/components/heading";
 import { Image } from "~/components/image";
-import Paragraph from "~/components/paragraph";
 import { ScrollReveal } from "~/components/scroll-reveal";
 import type { SectionProps } from "~/components/section";
 import { Section } from "~/components/section";
@@ -17,7 +16,6 @@ import { calculateAspectRatio } from "~/utils/image";
 
 interface HotspotsProps
   extends Omit<SectionProps, "content">, Omit<HeadingProps, "as" | "ref"> {
-  description?: string;
   headingTagName?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
   image: string;
   aspectRatio: ImageAspectRatio;
@@ -36,7 +34,6 @@ function Hotspots(props: HotspotsProps) {
     alignment,
     minSize,
     maxSize,
-    description,
     image,
     aspectRatio,
     children,
@@ -64,9 +61,6 @@ function Hotspots(props: HotspotsProps) {
           letterSpacing={letterSpacing}
           alignment={alignment}
         />
-      )}
-      {description && (
-        <Paragraph as="p" content={description} alignment="center" />
       )}
       <div
         className="relative"

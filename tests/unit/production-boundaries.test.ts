@@ -21,7 +21,7 @@ import { loadAppModule } from "../support/render-app";
 
 /** Theme payload as the Weaverse API returns it: bundle absent, overrides raw. */
 const WEAVERSE_THEME = {
-  theme: { topbarText: "<p>MERCHANT LEGACY</p>" },
+  theme: {},
   staticContent: { footer: { copyright: "EN COPYRIGHT" } },
   merchantOverrides: { footer: { copyright: "PUBLISHED COPYRIGHT" } },
 };
@@ -76,9 +76,9 @@ function rootContext(language: string, country: string) {
 
 test("the root loader localizes the theme payload it sends to the client", async () => {
   // `localizedThemePayload` merges the market bundle into `staticContent` and
-  // leaves `merchantOverrides` untouched, which is what tells the legacy
-  // fallback whether a saved setting is still the merchant's intent. Returning
-  // the API payload verbatim republishes demo copy over saved copy.
+  // leaves `merchantOverrides` untouched, because published text outranks the
+  // bundle. Returning the API payload verbatim would show English in every
+  // market.
   const context = rootContext("DE", "DE");
   const loaded = await loadCriticalData({
     request: new Request("https://shop.test/de-de/"),
