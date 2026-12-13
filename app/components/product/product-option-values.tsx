@@ -14,25 +14,13 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/tooltip";
 import { cn } from "~/utils/cn";
 import { localizePath, resolveLocale } from "~/utils/locale";
 import { isLightColor, isValidColor } from "~/utils/misc";
-
-/*
- * Configure how different product option types are rendered by adding the option name to the appropriate array:
- * - OPTIONS_AS_SWATCH: Renders as color swatches (circular buttons with image/color)
- * - OPTIONS_AS_BUTTON: Renders as rectangular buttons
- * - OPTIONS_AS_IMAGE: Renders as image thumbnails
- * - OPTIONS_AS_DROPDOWN: Renders as a dropdown select menu
- *
- * If an option name is not found in any of these arrays, it will render with the default UI (underlined links).
- */
-export const OPTIONS_AS_SWATCH: string[] = [
-  "Color",
-  "Colors",
-  "Colour",
-  "Colours",
-];
-const OPTIONS_AS_BUTTON: string[] = ["Size"];
-const OPTIONS_AS_IMAGE: string[] = [];
-const OPTIONS_AS_DROPDOWN: string[] = [];
+import {
+  isOptionIn,
+  OPTIONS_AS_BUTTON,
+  OPTIONS_AS_DROPDOWN,
+  OPTIONS_AS_IMAGE,
+  OPTIONS_AS_SWATCH,
+} from "~/utils/product";
 
 type ProductOptionState = ProductFormOptions<ProductFormData>[number];
 type OptionValueState = ProductOptionState["values"][number];
@@ -75,7 +63,7 @@ export function ProductOptionValues({
     );
   }
 
-  if (OPTIONS_AS_DROPDOWN.includes(optionName)) {
+  if (isOptionIn(OPTIONS_AS_DROPDOWN, optionName)) {
     const selectedValue = values.find((v) => v.selected)?.name;
     return (
       <Select.Root
@@ -139,7 +127,7 @@ export function ProductOptionValues({
     <div
       className={cn(
         "flex flex-wrap gap-3",
-        OPTIONS_AS_SWATCH.includes(optionName) && "pt-0.5",
+        isOptionIn(OPTIONS_AS_SWATCH, optionName) && "pt-0.5",
       )}
     >
       {values.map((value) => {
@@ -260,7 +248,7 @@ function getOptionValueAppearance(
 ): { className: string; label?: string; children: ReactNode } {
   const { name, selected, available, exists, swatch } = value;
 
-  if (OPTIONS_AS_SWATCH.includes(optionName)) {
+  if (isOptionIn(OPTIONS_AS_SWATCH, optionName)) {
     const swatchColor = swatch?.color || name;
     return {
       label: name,
@@ -294,7 +282,7 @@ function getOptionValueAppearance(
     };
   }
 
-  if (OPTIONS_AS_BUTTON.includes(optionName)) {
+  if (isOptionIn(OPTIONS_AS_BUTTON, optionName)) {
     return {
       className: cn(
         "border-line-subtle rounded-md border px-4 py-2.5 text-center transition-colors",
@@ -311,7 +299,7 @@ function getOptionValueAppearance(
     };
   }
 
-  if (OPTIONS_AS_IMAGE.includes(optionName)) {
+  if (isOptionIn(OPTIONS_AS_IMAGE, optionName)) {
     const image = product.options
       .find((o) => o.name === optionName)
       ?.optionValues.find((v) => v.name === name)

@@ -2,7 +2,6 @@ import { useThemeSettings } from "@weaverse/hydrogen/react-router";
 import clsx from "clsx";
 import { Button } from "~/components/button";
 import { Link } from "~/components/link";
-import { OPTIONS_AS_SWATCH } from "~/components/product/product-option-values";
 import { RevealUnderline } from "~/components/reveal-underline";
 import { ShopifyImage } from "~/components/shopify-image";
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/tooltip";
@@ -13,6 +12,7 @@ import type {
 import type { ThemeSettings } from "~/types/weaverse";
 import { cn } from "~/utils/cn";
 import { isLightColor, isValidColor } from "~/utils/misc";
+import { isOptionIn, isSameOption, OPTIONS_AS_SWATCH } from "~/utils/product";
 
 export function ProductCardOptions({
   product,
@@ -29,7 +29,7 @@ export function ProductCardOptions({
     useThemeSettings<ThemeSettings>();
   const { handle, options } = product;
   const { optionValues } =
-    options.find(({ name }) => name === pcardOptionToShow) || {};
+    options.find(({ name }) => isSameOption(name, pcardOptionToShow)) || {};
   const restCount = optionValues?.length - pcardMaxOptionValues;
 
   if (!(pcardShowOptionValues && optionValues?.length)) {
@@ -38,11 +38,11 @@ export function ProductCardOptions({
 
   let selectedValue = "";
   if (selectedVariant) {
-    selectedValue = selectedVariant.selectedOptions?.find(
-      ({ name }) => name === pcardOptionToShow,
+    selectedValue = selectedVariant.selectedOptions?.find(({ name }) =>
+      isSameOption(name, pcardOptionToShow),
     )?.value;
   }
-  const asSwatch = OPTIONS_AS_SWATCH.includes(pcardOptionToShow);
+  const asSwatch = isOptionIn(OPTIONS_AS_SWATCH, pcardOptionToShow);
 
   return (
     <div className={cn("flex flex-wrap items-center gap-1 pt-1", className)}>

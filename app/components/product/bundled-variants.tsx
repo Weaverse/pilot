@@ -4,6 +4,7 @@ import type {
 } from "@shopify/hydrogen/storefront-api-types";
 import { Image } from "~/components/image";
 import Link from "~/components/link";
+import { isDefaultVariant } from "~/utils/product";
 
 export function BundledVariants({
   variants,
@@ -29,7 +30,10 @@ export function BundledVariants({
               <div className="flex flex-col pl-3">
                 <span className="underline-offset-4 hover:underline">
                   {bundledVariant.product.title}
-                  {bundledVariant.title !== "Default Title"
+                  {!isDefaultVariant(
+                    bundledVariant.selectedOptions,
+                    bundledVariant.title,
+                  )
                     ? `- ${bundledVariant.title}`
                     : null}
                 </span>
