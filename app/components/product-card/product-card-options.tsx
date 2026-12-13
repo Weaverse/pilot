@@ -28,8 +28,8 @@ export function ProductCardOptions({
   const { pcardShowOptionValues, pcardOptionToShow, pcardMaxOptionValues } =
     useThemeSettings<ThemeSettings>();
   const { handle, options } = product;
-  const { optionValues } =
-    options.find(({ name }) => isSameOption(name, pcardOptionToShow)) || {};
+  const option = findOption(options, pcardOptionToShow);
+  const { optionValues } = option || {};
   const restCount = optionValues?.length - pcardMaxOptionValues;
 
   if (!(pcardShowOptionValues && optionValues?.length)) {
@@ -38,8 +38,8 @@ export function ProductCardOptions({
 
   let selectedValue = "";
   if (selectedVariant) {
-    selectedValue = selectedVariant.selectedOptions?.find(({ name }) =>
-      isSameOption(name, pcardOptionToShow),
+    selectedValue = selectedVariant.selectedOptions?.find(
+      ({ name }) => name === option?.name,
     )?.value;
   }
   const asSwatch = isOptionIn(OPTIONS_AS_SWATCH, pcardOptionToShow);
@@ -115,5 +115,16 @@ export function ProductCardOptions({
         </Link>
       )}
     </div>
+  );
+}
+
+/**
+ * The option the "Option to show" setting names: an exact match first, then the
+ * same option under a translated name (`Color` finds `Farbe`).
+ */
+function findOption<T extends { name: string }>(options: T[], name: string) {
+  return (
+    options.find((option) => option.name === name) ||
+    options.find((option) => isSameOption(option.name, name))
   );
 }

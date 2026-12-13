@@ -71,37 +71,34 @@ export function isDefaultVariantTitle(title: string | null | undefined) {
 }
 
 /**
- * Whether an option is the one Shopify adds to a product without options:
- * `Title: Default Title`. Shopify translates its name, its value and the
- * variant title per market (`Titel: Default Title` on a German storefront),
- * so any one of them still reading the English placeholder is enough.
+ * Whether an option value or a variant title is Shopify's placeholder. Shopify
+ * translates the option name, its value and the variant title per market
+ * (`Titel: Default Title` on a German storefront), so the name is no evidence:
+ * a real option can be called `Title` (`Title: Paperback`). The value or the
+ * variant title has to read `Default Title`; either one is enough.
  */
-function isDefaultTitleOption(
-  name: string,
-  value: string,
-  variantTitle?: string | null,
-) {
-  return (
-    normalizeName(name) === "title" ||
-    isDefaultVariantTitle(value) ||
-    isDefaultVariantTitle(variantTitle)
-  );
+function isPlaceholder(value?: string | null, variantTitle?: string | null) {
+  return isDefaultVariantTitle(value) || isDefaultVariantTitle(variantTitle);
 }
 
 /**
- * Whether a product has only Shopify's placeholder variant. A real option with
- * a single value (`Size: One size`) still counts as an option.
+ * Whether a product has only the variant Shopify adds to a product without
+ * options: one option with the one value `Default Title`. `variantTitle` is the
+ * title of that variant (`selectedOrFirstAvailableVariant.title`), used when the
+ * value is translated. A real option with a single value (`Size: One size`)
+ * still counts as an option.
  */
 export function hasOnlyDefaultVariant(
   productOptions: { name: string; optionValues: { name: string }[] }[] = [],
+  variantTitle?: string | null,
 ) {
   if (productOptions.length !== 1) {
     return false;
   }
-  const [option] = productOptions;
+  const [{ optionValues }] = productOptions;
   return (
-    option.optionValues.length === 1 &&
-    isDefaultTitleOption(option.name, option.optionValues[0].name)
+    optionValues.length === 1 &&
+    isPlaceholder(optionValues[0].name, variantTitle)
   );
 }
 
@@ -113,6 +110,5 @@ export function isDefaultVariant(
   if (selectedOptions?.length !== 1) {
     return isDefaultVariantTitle(title);
   }
-  const [{ name, value }] = selectedOptions;
-  return isDefaultTitleOption(name, value, title);
+  return isPlaceholder(selectedOptions[0].value, title);
 }

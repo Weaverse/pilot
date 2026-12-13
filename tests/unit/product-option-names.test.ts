@@ -18,12 +18,23 @@ test("the placeholder option is found when one side is translated", () => {
   for (const [name, value] of [
     ["Title", "Default Title"],
     ["Titel", "Default Title"],
-    ["Title", "Standardtitel"],
-    [" title ", "DEFAULT TITLE"],
+    [" title ", " DEFAULT TITLE "],
   ]) {
     expect(
       hasOnlyDefaultVariant([{ name, optionValues: [{ name: value }] }]),
     ).toBe(true);
+  }
+  expect(
+    hasOnlyDefaultVariant(
+      [{ name: "Titel", optionValues: [{ name: "Standardtitel" }] }],
+      "Default Title",
+    ),
+  ).toBe(true);
+  for (const [name, value] of [
+    ["Title", "Default Title"],
+    ["Titel", "Default Title"],
+    [" title ", "DEFAULT TITLE"],
+  ]) {
     expect(isDefaultVariant([{ name, value }], value)).toBe(true);
   }
   // Name and value translated, variant title still the English placeholder.
@@ -50,6 +61,16 @@ test("a real option with a single value still renders", () => {
     hasOnlyDefaultVariant([
       { name: "Title", optionValues: [{ name: "A" }, { name: "B" }] },
     ]),
+  ).toBe(false);
+  // A real option named Title.
+  expect(
+    hasOnlyDefaultVariant(
+      [{ name: "Title", optionValues: [{ name: "Hardcover" }] }],
+      "Hardcover",
+    ),
+  ).toBe(false);
+  expect(
+    isDefaultVariant([{ name: "Title", value: "Paperback" }], "Paperback"),
   ).toBe(false);
   expect(
     isDefaultVariant(
