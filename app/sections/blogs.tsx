@@ -150,6 +150,8 @@ export function ArticleCard({
 export const schema = createSchema({
   type: "blogs",
   title: "Blogs",
+  previewImage:
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/blogs.v1.webp?v=1797395912",
   limit: 1,
   enabled: ({ page }) => page.type === "BLOG",
   settings: [

@@ -39,6 +39,8 @@ export default function Page(props: PageProps) {
 export const schema = createSchema({
   type: "page",
   title: "Page",
+  previewImage:
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/page.v1.webp?v=1797395912",
   limit: 1,
   enabled: ({ page }) => page.type === "PAGE",
   settings: [

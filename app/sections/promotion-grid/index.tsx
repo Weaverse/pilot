@@ -66,6 +66,8 @@ export default PromotionGrid;
 export const schema = createSchema({
   type: "promotion-grid",
   title: "Promotion grid",
+  previewImage:
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/promotion-grid.v1.webp?v=1797395912",
   settings: [
     {
       group: "Grid",

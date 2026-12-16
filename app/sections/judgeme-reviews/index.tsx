@@ -121,6 +121,8 @@ export default function JudgemeReviewSection(props: JudgemeReviewSectionProps) {
 export const schema = createSchema({
   type: "judgeme-reviews",
   title: "Judgeme reviews widget",
+  previewImage:
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/judgeme-reviews.v1.webp?v=1797395912",
   childTypes: [
     "heading",
     "paragraph",

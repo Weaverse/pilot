@@ -22,6 +22,8 @@ export default function AllProducts(props: AllProductsProps) {
 export const schema = createSchema({
   type: "all-products",
   title: "All products",
+  previewImage:
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/all-products.v1.webp?v=1797395912",
   limit: 1,
   enabled: ({ page }) => page.type === "ALL_PRODUCTS",
   childTypes: ["heading", "paragraph", "ap--toolbar", "ap--product-grid"],

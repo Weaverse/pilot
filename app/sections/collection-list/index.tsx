@@ -13,6 +13,8 @@ export default CollectionList;
 export const schema = createSchema({
   type: "collection-list",
   title: "Collection list",
+  previewImage:
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/collection-list.v1.webp?v=1797395912",
   limit: 1,
   childTypes: ["subheading", "heading", "paragraph", "collections-items"],
   enabled: ({ page }) => page.type === "COLLECTION_LIST",

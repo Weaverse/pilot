@@ -23,6 +23,8 @@ export default ImageWithText;
 export const schema = createSchema({
   type: "image-with-text",
   title: "Image with text",
+  previewImage:
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/image-with-text.v1.webp?v=1797395912",
   settings: [
     {
       group: "Layout",

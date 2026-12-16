@@ -17,6 +17,8 @@ export default function RelatedProducts(props: RelatedProductsProps) {
 export const schema = createSchema({
   type: "related-products",
   title: "Related products",
+  previewImage:
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/related-products.v1.webp?v=1797395913",
   limit: 1,
   childTypes: ["subheading", "heading", "paragraph", "related-products--items"],
   enabled: ({ page }) => page.type === "PRODUCT",

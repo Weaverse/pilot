@@ -35,6 +35,8 @@ export default Countdown;
 export const schema = createSchema({
   type: "countdown",
   title: "Countdown",
+  previewImage:
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/countdown.v1.webp?v=1797395912",
   settings: [
     {
       group: "Layout",

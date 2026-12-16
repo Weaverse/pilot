@@ -80,6 +80,8 @@ export type OurTeamQuery = StorefrontApi.ResultOf<typeof OUR_TEAM_QUERY>;
 export const schema = createSchema({
   type: "our-team",
   title: "Our team",
+  previewImage:
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/our-team.v1.webp?v=1797395912",
   childTypes: ["heading", "paragraph", "our-team-members"],
   settings: [
     {
