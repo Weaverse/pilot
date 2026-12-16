@@ -49,8 +49,12 @@ export function ProductCardOptions({
       {optionValues
         .slice(0, pcardMaxOptionValues)
         .map(({ name, swatch, firstSelectableVariant }) => {
-          if (asSwatch) {
-            const swatchColor = swatch?.color || name;
+          const swatchColor = swatch?.color || name;
+          // No swatch image and no valid color (a translated `Schwarz`):
+          // show the name instead of an empty circle.
+          const hasSwatch =
+            Boolean(swatch?.image?.previewImage) || isValidColor(swatchColor);
+          if (asSwatch && hasSwatch) {
             return (
               <Tooltip key={name}>
                 <TooltipTrigger>
@@ -76,8 +80,7 @@ export function ProductCardOptions({
                       <span
                         className={clsx(
                           "inline-block h-full w-full rounded-full text-[0px]",
-                          (!isValidColor(swatchColor) ||
-                            isLightColor(swatchColor)) &&
+                          isLightColor(swatchColor) &&
                             "border-line-subtle border",
                         )}
                         style={{ backgroundColor: swatchColor }}

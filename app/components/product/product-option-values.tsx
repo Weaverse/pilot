@@ -248,8 +248,12 @@ function getOptionValueAppearance(
 ): { className: string; label?: string; children: ReactNode } {
   const { name, selected, available, exists, swatch } = value;
 
-  if (isOptionIn(OPTIONS_AS_SWATCH, optionName)) {
-    const swatchColor = swatch?.color || name;
+  const swatchColor = swatch?.color || name;
+  // A value with no swatch image and no valid color (a translated `Schwarz`)
+  // renders as a readable label below, not as an empty circle.
+  const hasSwatch =
+    Boolean(swatch?.image?.previewImage) || isValidColor(swatchColor);
+  if (isOptionIn(OPTIONS_AS_SWATCH, optionName) && hasSwatch) {
     return {
       label: name,
       className: cn(
@@ -271,8 +275,7 @@ function getOptionValueAppearance(
         <span
           className={cn(
             "block h-full w-full rounded-full text-[0px]",
-            (!isValidColor(swatchColor) || isLightColor(swatchColor)) &&
-              "border-line-subtle border",
+            isLightColor(swatchColor) && "border-line-subtle border",
           )}
           style={{ backgroundColor: swatchColor }}
         >
