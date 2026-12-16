@@ -7,6 +7,7 @@ import { useRouteLoaderData } from "react-router";
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/tooltip";
 import type { RootLoader } from "~/root";
 import { cn } from "~/utils/cn";
+import { isValidColor } from "~/utils/misc";
 
 type FilterDisplayAs = "swatch" | "button" | "list-item";
 
@@ -61,20 +62,12 @@ export function FilterItem({
 
   if (displayAs === "button") {
     return (
-      <button
-        type="button"
-        className={cn(
-          "rounded-md border px-3 py-1.5 text-center disabled:cursor-not-allowed",
-          option.count === 0 && "diagonal text-body-subtle",
-          checked
-            ? "border-line bg-body text-background"
-            : "border-line-subtle hover:border-line",
-        )}
-        onClick={() => handleCheckedChange(!checked)}
-        disabled={option.count === 0}
-      >
-        <FilterLabel option={option} showFiltersCount={showFiltersCount} />
-      </button>
+      <ButtonFilterItem
+        option={option}
+        checked={checked}
+        showFiltersCount={showFiltersCount}
+        onCheckedChange={handleCheckedChange}
+      />
     );
   }
 
@@ -118,7 +111,22 @@ function SwatchFilterItem({
 }) {
   let { colors, images } = use(swatchesConfigsPromise);
   let swatchImage = images.find(({ name }) => name === option.label);
-  let swatchColor = colors.find(({ name }) => name === option.label);
+  let swatchColor =
+    colors.find(({ name }) => name === option.label)?.value ||
+    option.label.toLowerCase();
+
+  // No configured image and no valid color (a translated `Schwarz`): show the
+  // label instead of an empty square.
+  if (!(swatchImage?.value || isValidColor(swatchColor))) {
+    return (
+      <ButtonFilterItem
+        option={option}
+        checked={checked}
+        showFiltersCount={showFiltersCount}
+        onCheckedChange={onCheckedChange}
+      />
+    );
+  }
 
   return (
     <Tooltip>
@@ -141,7 +149,7 @@ function SwatchFilterItem({
                 ? `url(${swatchImage?.value})`
                 : undefined,
               backgroundSize: "cover",
-              backgroundColor: swatchColor?.value || option.label.toLowerCase(),
+              backgroundColor: swatchColor,
             }}
           />
         </button>
@@ -150,6 +158,34 @@ function SwatchFilterItem({
         <FilterLabel option={option} showFiltersCount={showFiltersCount} />
       </TooltipContent>
     </Tooltip>
+  );
+}
+function ButtonFilterItem({
+  option,
+  checked,
+  showFiltersCount,
+  onCheckedChange,
+}: {
+  option: Filter["values"][0];
+  checked: boolean;
+  showFiltersCount: boolean;
+  onCheckedChange: (checked: boolean) => void;
+}) {
+  return (
+    <button
+      type="button"
+      className={cn(
+        "rounded-md border px-3 py-1.5 text-center disabled:cursor-not-allowed",
+        option.count === 0 && "diagonal text-body-subtle",
+        checked
+          ? "border-line bg-body text-background"
+          : "border-line-subtle hover:border-line",
+      )}
+      onClick={() => onCheckedChange(!checked)}
+      disabled={option.count === 0}
+    >
+      <FilterLabel option={option} showFiltersCount={showFiltersCount} />
+    </button>
   );
 }
 function FilterLabel({
