@@ -57,7 +57,7 @@ npm run dev            # → http://localhost:3456
 
 ## Requirements
 
-- **Node.js** 22.22+ or 24.11+ (see `engines` in `package.json`)
+- **Node.js** 22.22+, 24.11+ or 26 (see `engines` in `package.json`). On Node 26, npm warns that `@shopify/mini-oxygen` (the local dev runtime) only lists Node 22 and 24; Pilot installs, builds and runs there regardless. Leave `engine-strict` off until it widens that range.
 - **npm** (the repo ships a `package-lock.json`)
 - A **Shopify** store and the [Weaverse app](https://apps.shopify.com/weaverse) to customize visually and get a `WEAVERSE_PROJECT_ID`
 
