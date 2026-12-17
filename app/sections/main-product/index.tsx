@@ -33,7 +33,7 @@ export const schema = createSchema({
   type: "main-product",
   title: "Main product",
   previewImage:
-    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/main-product.v1.webp?v=1797395912",
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/main-product.v2.webp?v=1797482863",
   childTypes: ["mp--media", "mp--info"],
   limit: 1,
   enabled: ({ page }) => page.type === "PRODUCT",

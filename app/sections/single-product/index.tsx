@@ -189,7 +189,7 @@ export const schema = createSchema({
   type: "single-product",
   title: "Single product",
   previewImage:
-    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/single-product.v1.webp?v=1797395912",
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/single-product.v2.webp?v=1797482863",
   settings: [
     {
       group: "Layout",

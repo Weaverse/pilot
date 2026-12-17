@@ -94,7 +94,7 @@ export const schema = createSchema({
   type: "blog-post",
   title: "Blog post",
   previewImage:
-    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/blog-post.v1.webp?v=1797395912",
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/blog-post.v2.webp?v=1797482863",
   limit: 1,
   enabled: ({ page }) => page.type === "ARTICLE",
   settings: [

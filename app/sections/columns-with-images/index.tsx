@@ -15,7 +15,7 @@ export const schema = createSchema({
   type: "columns-with-images",
   title: "Columns with images",
   previewImage:
-    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/columns-with-images.v1.webp?v=1797395912",
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/columns-with-images.v2.webp?v=1797482863",
   settings: sectionSettings,
   childTypes: [
     "columns-with-images--items",

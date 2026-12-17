@@ -15,7 +15,7 @@ export const schema = createSchema({
   type: "video-embed",
   title: "Video embed",
   previewImage:
-    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/video-embed.v1.webp?v=1797395912",
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/video-embed.v2.webp?v=1797482863",
   settings: sectionSettings,
   childTypes: ["heading", "paragraph", "video-embed--item"],
   presets: {

@@ -83,7 +83,7 @@ export const schema = createSchema({
   type: "featured-collections",
   title: "Featured collections",
   previewImage:
-    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/featured-collections.v1.webp?v=1797395912",
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/featured-collections.v2.webp?v=1797482863",
   childTypes: [
     "featured-collections-items",
     "heading",

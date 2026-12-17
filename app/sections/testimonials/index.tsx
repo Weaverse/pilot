@@ -16,7 +16,7 @@ export const schema = createSchema({
   type: "testimonials",
   title: "Testimonials",
   previewImage:
-    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/testimonials.v1.webp?v=1797395912",
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/testimonials.v2.webp?v=1797482863",
   childTypes: ["subheading", "heading", "paragraph", "testimonials-items"],
   settings: sectionSettings,
   presets: {

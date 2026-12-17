@@ -45,7 +45,7 @@ export const schema = createSchema({
   type: "spacer",
   title: "Spacer",
   previewImage:
-    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/spacer.v1.webp?v=1797395913",
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/spacer.v2.webp?v=1797482863",
   enabledOn: {
     groups: ["body"],
   },

@@ -122,7 +122,7 @@ export const schema = createSchema({
   type: "judgeme-reviews",
   title: "Judgeme reviews widget",
   previewImage:
-    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/judgeme-reviews.v1.webp?v=1797395912",
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/judgeme-reviews.v2.webp?v=1797482863",
   childTypes: [
     "heading",
     "paragraph",

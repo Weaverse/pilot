@@ -28,7 +28,7 @@ export const schema = createSchema({
   type: "main-collection",
   title: "Main collection",
   previewImage:
-    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/main-collection.v1.webp?v=1797395912",
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/main-collection.v2.webp?v=1797482863",
   limit: 1,
   enabled: ({ page }) => page.type === "COLLECTION",
   childTypes: ["mc--header", "mc--toolbar", "mc--content"],

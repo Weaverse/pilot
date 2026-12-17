@@ -113,7 +113,7 @@ export const schema = createSchema({
   type: "map",
   title: "Map",
   previewImage:
-    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/map.v1.webp?v=1797395912",
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/map.v2.webp?v=1797482863",
   settings: [
     {
       group: "Layout",
