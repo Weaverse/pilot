@@ -5,6 +5,8 @@ import type { HeroVideoData } from "./types";
 export const schema = createSchema({
   type: "hero-video",
   title: "Hero video",
+  previewImage:
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/hero-video.v2.webp?v=1797482863",
   settings: [
     {
       group: "Video",

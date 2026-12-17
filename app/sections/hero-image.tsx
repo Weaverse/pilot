@@ -78,6 +78,8 @@ export default function HeroImage(props: HeroImageProps & SectionProps) {
 export const schema = createSchema({
   type: "hero-image",
   title: "Hero image",
+  previewImage:
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/hero-image.v2.webp?v=1797482863",
   settings: [
     {
       group: "Layout",

@@ -149,6 +149,8 @@ export const productSelectionInputs: InspectorGroup["inputs"] = [
 export const schema = createSchema({
   type: "featured-products",
   title: "Featured products",
+  previewImage:
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/featured-products.v2.webp?v=1797482863",
   childTypes: ["featured-products-items", "heading", "subheading", "paragraph"],
   settings: [
     { group: "Product selection", inputs: productSelectionInputs },
