@@ -30,6 +30,8 @@ export default function ShoppableVideo(props: ShoppableVideoProps) {
 export const schema = createSchema({
   type: "shoppable-video",
   title: "Shoppable video",
+  previewImage:
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/shoppable-video.v2.webp?v=1797482736",
   settings: [
     {
       group: "Content",

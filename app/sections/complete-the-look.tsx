@@ -60,6 +60,8 @@ export default function CompleteTheLook(props: CompleteTheLookProps) {
 export const schema = createSchema({
   type: "complete-the-look",
   title: "Complete the look",
+  previewImage:
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/complete-the-look.v2.webp?v=1797482736",
   limit: 1,
   enabled: ({ page }) => page.type === "PRODUCT",
   childTypes: ["subheading", "heading", "paragraph"],

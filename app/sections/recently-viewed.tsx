@@ -63,6 +63,8 @@ export default function RecentlyViewed(props: RecentlyViewedProps) {
 export const schema = createSchema({
   type: "recently-viewed",
   title: "Recently viewed",
+  previewImage:
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/recently-viewed.v2.webp?v=1797482736",
   limit: 1,
   childTypes: ["subheading", "heading", "paragraph"],
   settings: [

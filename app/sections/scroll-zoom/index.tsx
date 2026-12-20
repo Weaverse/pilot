@@ -89,6 +89,8 @@ export default function ScrollZoom(props: ScrollZoomProps) {
 export const schema = createSchema({
   type: "scroll-zoom",
   title: "Scroll zoom",
+  previewImage:
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/scroll-zoom.v2.webp?v=1797482736",
   settings: [
     {
       group: "Media",

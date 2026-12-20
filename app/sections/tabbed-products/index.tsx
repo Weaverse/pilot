@@ -29,6 +29,8 @@ export default function TabbedProducts(props: SectionProps) {
 export const schema = createSchema({
   type: "tabbed-products",
   title: "Tabbed products",
+  previewImage:
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/tabbed-products.v2.webp?v=1797482736",
   settings: [{ group: "Layout", inputs: layoutInputs }],
   childTypes: ["heading", "subheading", "paragraph", "tabbed-products--tab"],
   presets: {
