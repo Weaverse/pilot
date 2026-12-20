@@ -2,7 +2,6 @@ import { useThemeSettings } from "@weaverse/hydrogen/react-router";
 import clsx from "clsx";
 import { Button } from "~/components/button";
 import { Link } from "~/components/link";
-import { OPTIONS_AS_SWATCH } from "~/components/product/product-option-values";
 import { RevealUnderline } from "~/components/reveal-underline";
 import { ShopifyImage } from "~/components/shopify-image";
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/tooltip";
@@ -13,6 +12,7 @@ import type {
 import type { ThemeSettings } from "~/types/weaverse";
 import { cn } from "~/utils/cn";
 import { isLightColor, isValidColor } from "~/utils/misc";
+import { isOptionIn, isSameOption, OPTIONS_AS_SWATCH } from "~/utils/product";
 
 export function ProductCardOptions({
   product,
@@ -28,8 +28,8 @@ export function ProductCardOptions({
   const { pcardShowOptionValues, pcardOptionToShow, pcardMaxOptionValues } =
     useThemeSettings<ThemeSettings>();
   const { handle, options } = product;
-  const { optionValues } =
-    options.find(({ name }) => name === pcardOptionToShow) || {};
+  const option = findOption(options, pcardOptionToShow);
+  const { optionValues } = option || {};
   const restCount = optionValues?.length - pcardMaxOptionValues;
 
   if (!(pcardShowOptionValues && optionValues?.length)) {
@@ -39,18 +39,22 @@ export function ProductCardOptions({
   let selectedValue = "";
   if (selectedVariant) {
     selectedValue = selectedVariant.selectedOptions?.find(
-      ({ name }) => name === pcardOptionToShow,
+      ({ name }) => name === option?.name,
     )?.value;
   }
-  const asSwatch = OPTIONS_AS_SWATCH.includes(pcardOptionToShow);
+  const asSwatch = isOptionIn(OPTIONS_AS_SWATCH, pcardOptionToShow);
 
   return (
     <div className={cn("flex flex-wrap items-center gap-1 pt-1", className)}>
       {optionValues
         .slice(0, pcardMaxOptionValues)
         .map(({ name, swatch, firstSelectableVariant }) => {
-          if (asSwatch) {
-            const swatchColor = swatch?.color || name;
+          const swatchColor = swatch?.color || name;
+          // No swatch image and no valid color (a translated `Schwarz`):
+          // show the name instead of an empty circle.
+          const hasSwatch =
+            Boolean(swatch?.image?.previewImage) || isValidColor(swatchColor);
+          if (asSwatch && hasSwatch) {
             return (
               <Tooltip key={name}>
                 <TooltipTrigger>
@@ -76,8 +80,7 @@ export function ProductCardOptions({
                       <span
                         className={clsx(
                           "inline-block h-full w-full rounded-full text-[0px]",
-                          (!isValidColor(swatchColor) ||
-                            isLightColor(swatchColor)) &&
+                          isLightColor(swatchColor) &&
                             "border-line-subtle border",
                         )}
                         style={{ backgroundColor: swatchColor }}
@@ -115,5 +118,16 @@ export function ProductCardOptions({
         </Link>
       )}
     </div>
+  );
+}
+
+/**
+ * The option the "Option to show" setting names: an exact match first, then the
+ * same option under a translated name (`Color` finds `Farbe`).
+ */
+function findOption<T extends { name: string }>(options: T[], name: string) {
+  return (
+    options.find((option) => option.name === name) ||
+    options.find((option) => isSameOption(option.name, name))
   );
 }

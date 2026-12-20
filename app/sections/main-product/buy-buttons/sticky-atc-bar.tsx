@@ -79,7 +79,10 @@ export function StickyATCBar({
     (!isMobile || scrolledPast) &&
     selectedVariant.availableForSale;
 
-  let hasMultipleVariants = !hasOnlyDefaultVariant(product.options);
+  let hasMultipleVariants = !hasOnlyDefaultVariant(
+    product.options,
+    product.selectedOrFirstAvailableVariant?.title,
+  );
 
   let selectedLabel = selectedVariant.selectedOptions
     .map((o) => o.value)

@@ -8,10 +8,10 @@ import { useLoaderData } from "react-router";
 import type { CollectionQuery } from "~/routes/collections/collection-query";
 import { Button } from "~/components/button";
 import { Icon } from "~/components/icon";
-import { OPTIONS_AS_SWATCH } from "~/components/product/product-option-values";
 import { ScrollArea } from "~/components/scroll-area";
 import type { AppliedFilter } from "~/types/others";
 import { cn } from "~/utils/cn";
+import { isOptionIn, OPTIONS_AS_SWATCH } from "~/utils/product";
 import { FilterItem } from "./filter-item";
 import { PriceRangeFilter } from "./price-range-filter";
 
@@ -55,7 +55,7 @@ export function Filters({
       >
         {filters.map((filter: Filter) => {
           const asSwatch =
-            enableSwatches && OPTIONS_AS_SWATCH.includes(filter.label);
+            enableSwatches && isOptionIn(OPTIONS_AS_SWATCH, filter.label);
           const asButton = displayAsButtonFor.includes(filter.label);
 
           return (

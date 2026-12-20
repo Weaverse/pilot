@@ -9,6 +9,7 @@ import { Skeleton } from "~/components/skeleton";
 import type { CartLayoutType } from "~/types/others";
 import { lineDiscountTotal, toMoney } from "~/utils/cart";
 import { calculateAspectRatio } from "~/utils/image";
+import { isDefaultVariant } from "~/utils/product";
 import { CartLineQuantityAdjust } from "./cart-line-qty-adjust";
 import { type CartLineData, useCart, useCartForm } from "./cart-store";
 
@@ -18,16 +19,6 @@ import { type CartLineData, useCart, useCartForm } from "./cart-store";
  */
 export function isOptimisticLine(line: CartLineData) {
   return line.id.startsWith("optimistic:");
-}
-
-function isDefaultVariant(
-  selectedOptions: { name: string; value: string }[] | undefined,
-) {
-  if (selectedOptions?.length !== 1) {
-    return false;
-  }
-  const { name, value } = selectedOptions[0];
-  return name === "Title" && value === "Default Title";
 }
 
 export function CartLineItem({
@@ -89,7 +80,7 @@ export function CartLineItem({
             ) : (
               <h5 className="text-base">{product.title || ""}</h5>
             )}
-            {!isDefaultVariant(selectedOptions) && (
+            {!isDefaultVariant(selectedOptions, title) && (
               <div className="space-y-0.5 text-sm text-gray-500">{title}</div>
             )}
             {sellingPlanName && (
@@ -104,7 +95,10 @@ export function CartLineItem({
                   <li key={child.id}>
                     {child.quantity} × {child.merchandise?.product.title}
                     {child.merchandise &&
-                      !isDefaultVariant(child.merchandise.selectedOptions) &&
+                      !isDefaultVariant(
+                        child.merchandise.selectedOptions,
+                        child.merchandise.title,
+                      ) &&
                       ` – ${child.merchandise.title}`}
                   </li>
                 ))}

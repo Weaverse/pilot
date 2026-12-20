@@ -12,7 +12,13 @@ import { hasOnlyDefaultVariant } from "~/utils/product";
 export function VariantSelector({ product }: { product: ProductFormData }) {
   const { options } = useProduct();
 
-  if (options.length === 0 || hasOnlyDefaultVariant(product.options)) {
+  if (
+    options.length === 0 ||
+    hasOnlyDefaultVariant(
+      product.options,
+      product.selectedOrFirstAvailableVariant?.title,
+    )
+  ) {
     return null;
   }
 
