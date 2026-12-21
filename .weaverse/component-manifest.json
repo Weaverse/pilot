@@ -790,7 +790,7 @@
       "type": "collection-bubbles",
       "title": "Collection bubbles",
       "hasLoader": true,
-      "previewImage": "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/collection-bubbles.v2.webp?v=1797482736",
+      "previewImage": "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/collection-bubbles.v2.webp?v=1797822732",
       "settings": [
         {
           "group": "Collections",
@@ -1719,7 +1719,7 @@
         "message-us-button",
         "spacer"
       ],
-      "previewImage": "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/contact-us.v2.webp?v=1797482736",
+      "previewImage": "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/contact-us.v2.webp?v=1797822896",
       "settings": [
         {
           "group": "Layout",
@@ -10406,7 +10406,7 @@
       "type": "text-marquee",
       "title": "Text marquee",
       "hasLoader": false,
-      "previewImage": "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/text-marquee.v2.webp?v=1797482736",
+      "previewImage": "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/text-marquee.v2.webp?v=1797822817",
       "settings": [
         {
           "group": "Content",

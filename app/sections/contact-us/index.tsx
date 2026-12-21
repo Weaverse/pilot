@@ -15,7 +15,7 @@ export const schema = createSchema({
   type: "contact-us",
   title: "Contact us",
   previewImage:
-    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/contact-us.v2.webp?v=1797482736",
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/contact-us.v2.webp?v=1797822896",
   settings: sectionSettings,
   childTypes: ["subheading", "heading", "paragraph", "message-us-button"],
   presets: {
