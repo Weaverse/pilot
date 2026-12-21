@@ -123,6 +123,8 @@ export async function loader({
 export const schema = createSchema({
   type: "featured-product-hero",
   title: "Featured product hero",
+  previewImage:
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/featured-product-hero.v2.webp?v=1797482736",
   settings: [
     {
       group: "Content",

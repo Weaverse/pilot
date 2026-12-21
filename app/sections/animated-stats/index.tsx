@@ -20,6 +20,8 @@ export default function AnimatedStats(props: SectionProps) {
 export const schema = createSchema({
   type: "animated-stats",
   title: "Animated stats",
+  previewImage:
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/animated-stats.v2.webp?v=1797482736",
   settings: [
     {
       group: "Layout",

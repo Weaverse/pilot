@@ -73,6 +73,8 @@ export default function Scrollytelling(props: ScrollytellingProps) {
 export const schema = createSchema({
   type: "scrollytelling",
   title: "Scrollytelling",
+  previewImage:
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/scrollytelling.v2.webp?v=1797482736",
   settings: [
     {
       group: "Layout",

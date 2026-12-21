@@ -123,6 +123,8 @@ export const loader = featuredCollectionsLoader;
 export const schema = createSchema({
   type: "collection-reveal",
   title: "Collection reveal",
+  previewImage:
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/collection-reveal.v2.webp?v=1797482736",
   settings: [
     {
       group: "Collections",

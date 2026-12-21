@@ -55,6 +55,8 @@ export default function HorizontalLookbook(props: HorizontalLookbookProps) {
 export const schema = createSchema({
   type: "horizontal-lookbook",
   title: "Horizontal lookbook",
+  previewImage:
+    "https://cdn.shopify.com/s/files/1/0728/0410/6547/files/horizontal-lookbook.v2.webp?v=1797482736",
   settings: [
     {
       group: "Content",
