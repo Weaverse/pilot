@@ -13,6 +13,7 @@ import type {
   MenuItemFragment,
 } from "~/types/menu";
 import { CACHE_LONG } from "~/utils/cache";
+import { stripShopLanguageFolder } from "~/utils/locale";
 import { unwrapStorefront } from "~/utils/storefront";
 import {
   isThemeUnavailable,
@@ -143,12 +144,14 @@ async function getLayoutData({ storefront, env }: AppLoadContext) {
         - /collections/all -> /products
     */
   const customPrefixes = { CATALOG: "products" };
+  const { language } = storefront.locale;
 
   const headerMenu = data?.headerMenu
     ? parseMenu(
         data.headerMenu,
         data.shop.primaryDomain.url,
         env,
+        language,
         customPrefixes,
       )
     : undefined;
@@ -158,6 +161,7 @@ async function getLayoutData({ storefront, env }: AppLoadContext) {
         data.footerMenu,
         data.shop.primaryDomain.url,
         env,
+        language,
         customPrefixes,
       )
     : undefined;
@@ -215,13 +219,14 @@ function parseMenu(
   menu: MenuFragment,
   primaryDomain: string,
   env: Env,
+  language: string,
   customPrefixes = {},
 ): EnhancedMenu | null {
   if (!menu?.items) {
     console.warn("Invalid menu passed to parseMenu");
     return null;
   }
-  const parser = parseItem(primaryDomain, env, customPrefixes);
+  const parser = parseItem(primaryDomain, env, language, customPrefixes);
   const parsedMenu = {
     ...menu,
     items: menu.items.map(parser).filter(Boolean),
@@ -233,7 +238,12 @@ function parseMenu(
 /*
   Parse each menu link and adding, isExternal, to and target
 */
-function parseItem(primaryDomain: string, env: Env, customPrefixes = {}) {
+function parseItem(
+  primaryDomain: string,
+  env: Env,
+  language: string,
+  customPrefixes = {},
+) {
   return (
     item: MenuFragment["items"][number] | MenuItemFragment,
   ):
@@ -255,7 +265,13 @@ function parseItem(primaryDomain: string, env: Env, customPrefixes = {}) {
           ...item,
           isExternal: false,
           target: "_self",
-          to: resolveToFromType({ type: item.type, customPrefixes, pathname }),
+          to: resolveToFromType({
+            type: item.type,
+            customPrefixes,
+            // Shopify puts its Online Store language folder in translated
+            // menu URLs (`/zh/collections/...`); Pilot adds its own prefix.
+            pathname: stripShopLanguageFolder(pathname, language),
+          }),
         }
       : // external links
         {
@@ -269,7 +285,7 @@ function parseItem(primaryDomain: string, env: Env, customPrefixes = {}) {
       return {
         ...parsedItem,
         items: item.items
-          .map(parseItem(primaryDomain, env, customPrefixes))
+          .map(parseItem(primaryDomain, env, language, customPrefixes))
           .filter(Boolean),
       } as EnhancedMenu["items"][number];
     }

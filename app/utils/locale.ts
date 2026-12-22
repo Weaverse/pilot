@@ -740,3 +740,20 @@ export function alternateLinks(path: string, origin: string): AlternateLink[] {
     { language: "x-default", url: href(DEFAULT_LOCALE) },
   ];
 }
+
+/**
+ * `pathname` without the Online Store language folder Shopify adds to URLs it
+ * returns for a translated request: a menu item's URL is
+ * `https://shop.example/zh/collections/sale` when the Storefront API is asked
+ * for `ZH_CN`. The folder is the language (`zh`) or the language and region
+ * (`zh-cn`) of `language`, a provider `LanguageCode`.
+ */
+export function stripShopLanguageFolder(pathname: string, language: string) {
+  const code = language.toLowerCase().replace("_", "-");
+  const folders = new Set([code, code.split("-")[0]]);
+  const [, first = "", ...rest] = pathname.split("/");
+  if (!folders.has(first.toLowerCase())) {
+    return pathname;
+  }
+  return `/${rest.join("/")}`;
+}
