@@ -85,11 +85,15 @@ function root({
   };
 }
 
-function home({ shop }: { shop?: Pick<ShopFragment, "name"> }): SeoConfig {
+function home({
+  shop,
+}: {
+  shop?: Pick<ShopFragment, "name" | "description">;
+}): SeoConfig {
   return {
     title: "Home",
     titleTemplate: shop?.name ? `%s | ${shop.name}` : "%s",
-    description: "The best Shopify Hydrogen Theme Customizer",
+    description: truncate(shop?.description ?? ""),
     robots: {
       noIndex: false,
       noFollow: false,
