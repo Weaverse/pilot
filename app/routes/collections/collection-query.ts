@@ -65,6 +65,14 @@ export const COLLECTION_QUERY = gql(
             label
             count
             input
+            swatch {
+              color
+              image {
+                previewImage {
+                  url
+                }
+              }
+            }
           }
         }
         nodes {

@@ -11,7 +11,12 @@ import { Icon } from "~/components/icon";
 import { ScrollArea } from "~/components/scroll-area";
 import type { AppliedFilter } from "~/types/others";
 import { cn } from "~/utils/cn";
-import { isOptionIn, OPTIONS_AS_SWATCH } from "~/utils/product";
+import {
+  getFilterNames,
+  isOptionIn,
+  isOptionInSetting,
+  OPTIONS_AS_SWATCH,
+} from "~/utils/product";
 import { FilterItem } from "./filter-item";
 import { PriceRangeFilter } from "./price-range-filter";
 
@@ -38,9 +43,9 @@ export function Filters({
       appliedFilters: AppliedFilter[];
     }
   >();
-  const appliedFiltersKeys = appliedFilters
-    .map((filter) => filter.label)
-    .join("-");
+  const appliedFiltersKeys = JSON.stringify(
+    appliedFilters.map(({ filter }) => filter),
+  );
   const filters = collection.products.filters as Filter[];
 
   return (
@@ -54,9 +59,13 @@ export function Filters({
         defaultValue={expandFilters ? filters.map((filter) => filter.id) : []}
       >
         {filters.map((filter: Filter) => {
+          const names = getFilterNames(filter);
           const asSwatch =
-            enableSwatches && isOptionIn(OPTIONS_AS_SWATCH, filter.label);
-          const asButton = displayAsButtonFor.includes(filter.label);
+            enableSwatches &&
+            names.some((name) => isOptionIn(OPTIONS_AS_SWATCH, name));
+          const asButton = names.some((name) =>
+            isOptionInSetting(displayAsButtonFor, name),
+          );
 
           return (
             <Accordion.Item
@@ -142,7 +151,8 @@ function FilterValues({
     <>
       {visibleOptions.map((option) => (
         <FilterItem
-          key={option.id}
+          // Not the ID: Shopify can give two translated values the same one.
+          key={option.input as string}
           displayAs={displayAs}
           option={option}
           showFiltersCount={showFiltersCount}

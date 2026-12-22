@@ -67,7 +67,7 @@ function ProductGrid(props: ProductGridProps) {
               const { label } = filter;
               return (
                 <Link
-                  key={label}
+                  key={JSON.stringify(filter.filter)}
                   to={`${pathname}${getFilterRemovalUrl(params, filter.filter)}`}
                   className="border-line-subtle hover:border-line items-center gap-2 border px-2 py-1"
                   variant="custom"
