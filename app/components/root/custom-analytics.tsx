@@ -43,6 +43,8 @@ function addGtmDestination() {
       subscribe(AnalyticsEvent.COLLECTION_VIEWED, (data) => {
         window.dataLayer?.push({
           event: "collection_viewed",
+          // Handles are translated; the ID is the same in every market.
+          collection_id: data.collection?.id,
           collection_handle: data.collection?.handle,
         });
       });
