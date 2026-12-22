@@ -26,6 +26,12 @@ type ShopFragment = {
   brand?: { logo?: BrandImage; coverImage?: BrandImage } | null;
 };
 
+/** The absolute URL of `path` in the market of the page at `url`. */
+function marketUrl(path: string, url: string) {
+  const { origin, pathname } = new URL(url);
+  return origin + localizePath(path, resolveLocale(pathname));
+}
+
 type ProductData = NonNullable<ProductQuery["product"]>;
 
 function root({
@@ -115,7 +121,6 @@ function productJsonLd({
   selectedVariant: ProductData["selectedOrFirstAvailableVariant"];
   url: Request["url"];
 }): SeoConfig["jsonLd"] {
-  const origin = new URL(url).origin;
   const description = truncate(
     productData?.seo?.description ?? productData?.description,
   );
@@ -168,7 +173,7 @@ function productJsonLd({
           "@type": "ListItem",
           position: 1,
           name: "Products",
-          item: `${origin}/products`,
+          item: marketUrl("/products", url),
         },
         {
           "@type": "ListItem",
@@ -246,13 +251,12 @@ function collectionJsonLd({
   url: Request["url"];
   collection: CollectionRequiredFields;
 }): SeoConfig["jsonLd"] {
-  const siteUrl = new URL(url);
   const itemListElement: CollectionPage["mainEntity"] =
     collectionData.products.nodes.map((prod, index) => {
       return {
         "@type": "ListItem",
         position: index + 1,
-        url: `/products/${prod.handle}`,
+        url: marketUrl(`/products/${prod.handle}`, url),
       };
     });
 
@@ -265,7 +269,7 @@ function collectionJsonLd({
           "@type": "ListItem",
           position: 1,
           name: "Collections",
-          item: `${siteUrl.host}/collections`,
+          item: marketUrl("/collections", url),
         },
         {
           "@type": "ListItem",
@@ -282,7 +286,7 @@ function collectionJsonLd({
         collectionData?.seo?.description ?? collectionData?.description ?? "",
       ),
       image: collectionData?.image?.url,
-      url: `/collections/${collectionData.handle}`,
+      url,
       mainEntity: {
         "@type": "ItemList",
         itemListElement,
@@ -330,7 +334,7 @@ function collectionsJsonLd({
       return {
         "@type": "ListItem",
         position: index + 1,
-        url: `/collections/${col.handle}`,
+        url: marketUrl(`/collections/${col.handle}`, url),
       };
     },
   );
@@ -474,7 +478,6 @@ function policies({
   shop?: Pick<ShopFragment, "name">;
   url: Request["url"];
 }): SeoConfig {
-  const origin = new URL(url).origin;
   // Reflect the connected shop in policy SEO; fall back to a generic label only
   // when the shop has no name configured.
   const description = shop?.name
@@ -487,7 +490,7 @@ function policies({
         "@type": "ListItem",
         position: index + 1,
         name: pol.title,
-        item: `${origin}/policies/${pol.handle}`,
+        item: marketUrl(`/policies/${pol.handle}`, url),
       };
     });
   return {
