@@ -1,5 +1,5 @@
 import { createSchema, isBrowser } from "@weaverse/hydrogen/react-router";
-import { useLoaderData, useRouteLoaderData } from "react-router";
+import { useLoaderData, useLocation, useRouteLoaderData } from "react-router";
 import {
   FacebookShareButton,
   PinterestShareButton,
@@ -19,12 +19,12 @@ interface BlogPostProps extends SectionProps {
 export default function BlogPost(props: BlogPostProps) {
   const { showTags, showShareButtons, ...rest } = props;
   const { layout } = useRouteLoaderData<RootLoader>("root");
-  const { article, blog, formattedDate } = useLoaderData<{
+  const { pathname } = useLocation();
+  const { article, formattedDate } = useLoaderData<{
     article: ArticleQuery["blog"]["articleByHandle"];
-    blog: ArticleQuery["blog"];
     formattedDate: string;
   }>();
-  const { title, handle, image, contentHtml, author, tags } = article;
+  const { title, image, contentHtml, author, tags } = article;
   if (article) {
     let domain = layout.shop.primaryDomain.url;
     if (isBrowser) {
@@ -33,8 +33,7 @@ export default function BlogPost(props: BlogPostProps) {
         domain = origin;
       }
     }
-    const { handle: blogHandle } = blog;
-    const articleUrl = `${domain}/blogs/${blogHandle}/${handle}`;
+    const articleUrl = `${domain}${pathname}`;
     return (
       <Section {...rest}>
         {image && (

@@ -3,6 +3,7 @@ import type {
   ProductVariantFragment,
 } from "~/graphql/fragments";
 import type { ProductQuery } from "~/graphql/queries";
+import { isSameOption } from "~/utils/product";
 
 type Product = NonNullable<ProductQuery["product"]>;
 
@@ -88,8 +89,9 @@ export function getVariantGroupedMedia({
   groupByOption,
 }: VariantGroupedMediaParams): VariantGroupedMediaResult {
   // 1. Find the selected option value for the grouping option
-  let selectedOptionValue = selectedVariant.selectedOptions.find(
-    (opt) => opt.name === groupByOption,
+  // (the `Color` setting also finds a translated `Farbe`)
+  let selectedOptionValue = selectedVariant.selectedOptions.find((opt) =>
+    isSameOption(opt.name, groupByOption),
   )?.value;
 
   if (!selectedOptionValue) {
@@ -101,8 +103,8 @@ export function getVariantGroupedMedia({
 
   // 2. Get all known option values from product.options
   let knownOptionValues: string[] = [];
-  let matchingOption = product.options.find(
-    (opt) => opt.name === groupByOption,
+  let matchingOption = product.options.find((opt) =>
+    isSameOption(opt.name, groupByOption),
   );
   if (matchingOption) {
     knownOptionValues = matchingOption.optionValues.map((ov) => ov.name);

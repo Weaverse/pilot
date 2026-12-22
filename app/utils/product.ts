@@ -1,6 +1,9 @@
+import type { ProductFilter } from "@shopify/hydrogen/storefront-api-types";
+
 /*
  * How product options render, by option name. Add a name to a list to change
- * how that option renders; options in no list render as underlined links.
+ * how that option renders; options in no list render as swatches when Shopify has
+ * swatch data for them, else as underlined links.
  * - OPTIONS_AS_SWATCH: color swatches (round buttons with an image or color)
  * - OPTIONS_AS_BUTTON: rectangular buttons
  * - OPTIONS_AS_IMAGE: image thumbnails
@@ -63,6 +66,33 @@ export function isSameOption(a: string, b: string) {
     (isOptionIn(OPTIONS_AS_SWATCH, a) && isOptionIn(OPTIONS_AS_SWATCH, b)) ||
     (isOptionIn(OPTIONS_AS_BUTTON, a) && isOptionIn(OPTIONS_AS_BUTTON, b))
   );
+}
+
+/**
+ * Whether a comma-separated list of option names from a section setting
+ * (`"Size, More filters"`) names `optionName`, also under a translated name
+ * (a `Size` entry matches the `尺寸` filter).
+ */
+export function isOptionInSetting(setting: string, optionName: string) {
+  return setting
+    .split(",")
+    .some((name) => name.trim() && isSameOption(name, optionName));
+}
+
+/**
+ * The names a collection filter goes by: its option name from the values'
+ * `input` (`size`, the same in every language) and its translated label
+ * (`Kích thước`). Filters that aren't options (`More filters`) only have a label.
+ */
+export function getFilterNames(filter: {
+  label: string;
+  values: Array<{ input: unknown }>;
+}): string[] {
+  const input = filter.values[0]?.input;
+  const optionName = input
+    ? (JSON.parse(input as string) as ProductFilter).variantOption?.name
+    : undefined;
+  return optionName ? [optionName, filter.label] : [filter.label];
 }
 
 /** Shopify's placeholder variant title, before any translation. */

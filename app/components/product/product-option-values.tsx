@@ -127,7 +127,7 @@ export function ProductOptionValues({
     <div
       className={cn(
         "flex flex-wrap gap-3",
-        isOptionIn(OPTIONS_AS_SWATCH, optionName) && "pt-0.5",
+        values.some((value) => isSwatch(optionName, value)) && "pt-0.5",
       )}
     >
       {values.map((value) => {
@@ -241,6 +241,23 @@ function OptionValueControl({
   );
 }
 
+/**
+ * Whether a value renders as a swatch. An option in no `OPTIONS_AS_*` list does
+ * when Shopify has a swatch for the value, whatever language its name is in. A
+ * value with no swatch image and no valid color (a translated `Schwarz`)
+ * renders as a readable label, not as an empty circle.
+ */
+function isSwatch(optionName: string, { name, swatch }: OptionValueState) {
+  const hasImage = Boolean(swatch?.image?.previewImage);
+  if (isOptionIn(OPTIONS_AS_SWATCH, optionName)) {
+    return hasImage || isValidColor(swatch?.color || name);
+  }
+  return (
+    (hasImage || Boolean(swatch?.color)) &&
+    !isOptionIn([...OPTIONS_AS_BUTTON, ...OPTIONS_AS_IMAGE], optionName)
+  );
+}
+
 function getOptionValueAppearance(
   product: ProductFormData,
   optionName: string,
@@ -249,11 +266,7 @@ function getOptionValueAppearance(
   const { name, selected, available, exists, swatch } = value;
 
   const swatchColor = swatch?.color || name;
-  // A value with no swatch image and no valid color (a translated `Schwarz`)
-  // renders as a readable label below, not as an empty circle.
-  const hasSwatch =
-    Boolean(swatch?.image?.previewImage) || isValidColor(swatchColor);
-  if (isOptionIn(OPTIONS_AS_SWATCH, optionName) && hasSwatch) {
+  if (isSwatch(optionName, value)) {
     return {
       label: name,
       className: cn(

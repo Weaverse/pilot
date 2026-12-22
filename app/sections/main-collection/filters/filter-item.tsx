@@ -110,14 +110,20 @@ function SwatchFilterItem({
   swatchesConfigsPromise: Promise<{ colors: any[]; images: any[] }>;
 }) {
   let { colors, images } = use(swatchesConfigsPromise);
-  let swatchImage = images.find(({ name }) => name === option.label);
-  let swatchColor =
-    colors.find(({ name }) => name === option.label)?.value ||
-    option.label.toLowerCase();
+  // The store's own swatch metaobjects first, then Shopify's swatch, which
+  // doesn't depend on the (translated) label, then the label as a CSS color.
+  const configuredColor = colors.find(
+    ({ name }) => name === option.label,
+  )?.value;
+  const swatchImage: string | undefined =
+    images.find(({ name }) => name === option.label)?.value ||
+    (configuredColor ? undefined : option.swatch?.image?.previewImage?.url);
+  const swatchColor: string =
+    configuredColor || option.swatch?.color || option.label.toLowerCase();
 
   // No configured image and no valid color (a translated `Schwarz`): show the
   // label instead of an empty square.
-  if (!(swatchImage?.value || isValidColor(swatchColor))) {
+  if (!(swatchImage || isValidColor(swatchColor))) {
     return (
       <ButtonFilterItem
         option={option}
@@ -133,6 +139,8 @@ function SwatchFilterItem({
       <TooltipTrigger>
         <button
           type="button"
+          aria-label={option.label}
+          aria-pressed={checked}
           className={cn(
             "h-10 w-10 overflow-hidden rounded-md disabled:cursor-not-allowed",
             "hover:border-body border",
@@ -145,9 +153,7 @@ function SwatchFilterItem({
           <span
             className="inline-block h-full w-full rounded-sm"
             style={{
-              backgroundImage: swatchImage?.value
-                ? `url(${swatchImage?.value})`
-                : undefined,
+              backgroundImage: swatchImage ? `url(${swatchImage})` : undefined,
               backgroundSize: "cover",
               backgroundColor: swatchColor,
             }}

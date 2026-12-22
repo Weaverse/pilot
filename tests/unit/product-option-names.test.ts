@@ -1,8 +1,10 @@
 import { expect, test } from "@playwright/test";
 import {
+  getFilterNames,
   hasOnlyDefaultVariant,
   isDefaultVariant,
   isOptionIn,
+  isOptionInSetting,
   isSameOption,
   OPTIONS_AS_BUTTON,
   OPTIONS_AS_SWATCH,
@@ -106,4 +108,26 @@ test("the product card's option setting finds the translated option", () => {
   expect(isSameOption("Material", "material")).toBe(true);
   expect(isSameOption("Farbe", "Size")).toBe(false);
   expect(isSameOption("Material", "Color")).toBe(false);
+});
+
+test("a filter setting names translated filter labels", () => {
+  const setting = "Size, More filters";
+  expect(isOptionInSetting(setting, "Size")).toBe(true);
+  expect(isOptionInSetting(setting, "尺寸")).toBe(true);
+  expect(isOptionInSetting(setting, " size ")).toBe(true);
+  expect(isOptionInSetting(setting, "More filters")).toBe(true);
+  expect(isOptionInSetting(setting, "颜色")).toBe(false);
+  expect(isOptionInSetting(setting, "Siz")).toBe(false);
+  expect(isOptionInSetting("", "Size")).toBe(false);
+});
+
+test("a filter goes by its untranslated option name, then its label", () => {
+  const size = {
+    label: "Kích thước",
+    values: [{ input: '{"variantOption":{"name":"size","value":"S"}}' }],
+  };
+  const tags = { label: "More filters", values: [{ input: '{"tag":"new"}' }] };
+  expect(getFilterNames(size)).toEqual(["size", "Kích thước"]);
+  expect(getFilterNames(tags)).toEqual(["More filters"]);
+  expect(getFilterNames({ label: "Price", values: [] })).toEqual(["Price"]);
 });
