@@ -127,6 +127,8 @@ export default function Product() {
     navigate(localizePath(path, resolveLocale(pathname)), {
       replace: true,
       preventScrollReset: true,
+      // The market selector reads it: the loader data may be a variant behind.
+      state: { variantId: result.selectedVariant?.id },
       ...(result.status === "resolved"
         ? { defaultShouldRevalidate: false }
         : {}),
