@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026.12.23
+
+- [breaking] Theme text is read only from translations. Badge, quick shop, footer and announcement bar text saved in the old theme settings no longer shows, and Pilot's default text appears instead, including the demo email, address and copyright. Publish your text in the Translation Manager before deploying: see [the upgrade guide](.guides/theme-upgrades/move-theme-text-to-translation-manager.md). The unused Hotspots `description` and Blogs `layout` props are removed (#298)
+- [breaking] The `OPTIONS_AS_*` lists moved from `app/components/product/product-option-values.tsx` to `app/utils/product.ts`. Forks that added option names need to move them (#302)
+- [feat] Every section has a preview image, so Studio's Add Section picker shows it right away (#306)
+- [feat] "Quick shop button text" in the theme settings is edited as a translation (#298)
+- [fix] Visitors opening the same page in different languages at the same moment no longer get another language's content, and translation edits stay in the Studio preview after selecting another variant. Upgrade `@weaverse/hydrogen` to 6.10.1 (#316)
+- [fix] The collection filter drawer follows the page's filter settings (expand filters, filter counts, swatches, "Display as button for" and max visible items) instead of always using the defaults. Stores that changed these settings will see their mobile drawer change to match the sidebar (#315)
+- [fix] Switching markets keeps the selected variant (#313)
+- [fix] Color swatches, size buttons, product card options and media grouping work on markets where option names are translated, and products without options no longer show a "Default Title" option there (#302, #313)
+- [fix] Options with swatches in Shopify, such as `Material`, show swatches on the product page instead of links. "Display as button for" matches whole filter names, so `Shoe Size` no longer matches `Size` (#313)
+- [fix] Color values without a swatch or a valid CSS color show their name instead of an empty circle (#302)
+- [fix] Menu links drop Shopify's language folder, so footer headings no longer link to pages like `/zh-cn/zh` (#313)
+- [fix] Redirects to translated handles replace only the handle, and structured data and blog share links keep the market prefix (#313)
+- [fix] The `collection_viewed` event sent to Google Tag Manager includes `collection_id`, which is the same in every market (#313)
+- [fix] The homepage uses the store's own description instead of demo text (#312)
+- [fix] `/agents.md`, `/llms.txt` and `/llms-full.txt` serve Shopify's file on Oxygen instead of the shorter built-in one (#301)
+- [fix] `favicon.ico` shows the Pilot icon (#310)
+- [fix] Accept Node.js 26 (`^22.22.0 || ^24.11.0 || ^26.0.0`) (#305)
+- [fix] `CLAUDE.md` is a regular file instead of a symlink, so creating a project on Windows works (#303)
+
 ## 2026.12.8
 
 - [breaking] Upgrade React Router to 8.5.3. In forks, route `meta` functions and `matches` read `loaderData` instead of the removed `data`, the `v8_*` future flags are gone from `react-router.config.ts`, and Node.js 22 needs 22.22 or newer (`^22.22.0 || ^24.11.0`) (#284, #293)
