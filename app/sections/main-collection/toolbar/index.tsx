@@ -2,6 +2,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { getSortByValue } from "@shopify/hydrogen";
 import {
   createSchema,
+  useItemInstance,
   type WeaverseComponentProps,
 } from "@weaverse/hydrogen/react-router";
 import clsx from "clsx";
@@ -27,7 +28,28 @@ const SORT_OPTIONS = [
   { label: "Newest", value: getSortByValue("CREATED", true) },
 ];
 
-function FiltersDrawer({ filterSettings }: { filterSettings?: FiltersProps }) {
+/**
+ * The filters with the settings of the page's Filters section (the desktop
+ * sidebar), or the defaults when the page has none. Mounted when the drawer
+ * opens, so it reads the current settings each time.
+ */
+function DrawerFilters() {
+  const settings = useItemInstance({ type: "mc--filters" })?.data as
+    | FiltersProps
+    | undefined;
+  return (
+    <Filters
+      className="px-4 pb-4"
+      expandFilters={settings?.expandFilters}
+      showFiltersCount={settings?.showFiltersCount}
+      enableSwatches={settings?.enableSwatches}
+      displayAsButtonFor={settings?.displayAsButtonFor}
+      filterItemsLimit={settings?.filterItemsLimit}
+    />
+  );
+}
+
+function FiltersDrawer() {
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>
@@ -74,7 +96,7 @@ function FiltersDrawer({ filterSettings }: { filterSettings?: FiltersProps }) {
               </Dialog.Close>
             </div>
             <ScrollArea className="max-h-[calc(100vh-4.5rem)]" size="sm">
-              <Filters className="px-4 pb-4" {...filterSettings} />
+              <DrawerFilters />
             </ScrollArea>
           </div>
         </Dialog.Content>
