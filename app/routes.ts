@@ -7,8 +7,8 @@ import {
 } from "@react-router/dev/routes";
 
 // Hydrogen's request handlers answer the routes it owns (`/api/cart`, the
-// Storefront API proxy, checkout and cart permalinks, Customer Account OAuth)
-// in `server.ts`, before React Router sees the request.
+// Storefront API proxy, checkout, cart permalinks, discount links, Customer
+// Account OAuth) in `server.ts`, before React Router sees the request.
 export default [
   route("robots.txt", "routes/seo/robots.ts"),
   route("agents.md", "routes/seo/agents-md.ts"),

@@ -1,6 +1,6 @@
 import { reactRouter } from "@react-router/dev/vite";
 import { localHttps } from "@shopify/hydrogen/vite";
-import { type OxygenPlugin, oxygen } from "@shopify/mini-oxygen/vite";
+import { oxygen } from "@shopify/mini-oxygen/vite";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath } from "node:url";
 import type { Plugin } from "vite";
@@ -26,23 +26,9 @@ function ssrStubClientOnlyModules(): Plugin {
   };
 }
 // Oxygen's Workers compatibility date, written to `dist/server/oxygen.json`
-// for deployments. MiniOxygen 4.4 otherwise uses its bundled runtime's date
-// (2026-07-30), which would move production back from Hydrogen 2026.10's date.
-// The plugin has no public option for it; `registerPluginOptions` is the hook
-// the Shopify CLI uses. Local dev caps the date to what the runtime supports.
+// for deployments. MiniOxygen otherwise uses its bundled runtime's date, which
+// can be older than Hydrogen 2026.10's and would move production back.
 const OXYGEN_COMPATIBILITY_DATE = "2026-10-01";
-const oxygenPlugins = oxygen();
-const oxygenMain = oxygenPlugins.find(
-  (plugin): plugin is OxygenPlugin => plugin.name === "oxygen:main",
-);
-if (!oxygenMain?.api?.registerPluginOptions) {
-  throw new Error(
-    "@shopify/mini-oxygen no longer exposes registerPluginOptions; pin the Oxygen compatibility date another way.",
-  );
-}
-oxygenMain.api.registerPluginOptions({
-  compatibilityDate: OXYGEN_COMPATIBILITY_DATE,
-});
 
 export default defineConfig(() => ({
   fmt: {
@@ -114,7 +100,7 @@ export default defineConfig(() => ({
       enabled: process.env.npm_lifecycle_event === "dev:https",
       port: 3456,
     }),
-    ...oxygenPlugins,
+    ...oxygen({ compatibilityDate: OXYGEN_COMPATIBILITY_DATE }),
     reactRouter(),
     tailwindcss(),
     ssrStubClientOnlyModules(),

@@ -64,9 +64,7 @@ let cached:
   | {
       key: string;
       session: ShopCustomerSession;
-      cartHandlers:
-        | ReturnType<typeof createCustomerCartHandlers>
-        | typeof cartHandlers;
+      cartHandlers: ReturnType<typeof createCustomerCartHandlers>;
       hydrogenHandlers: ReturnType<typeof createHydrogenHandlers>;
       handlers: ReturnType<typeof createCustomerAccountHandlers>;
     }
@@ -88,15 +86,7 @@ function getCustomerSession(env: Env) {
       // request that created it.
       fetch: (input, init) => globalThis.fetch(input, init),
     });
-    // ponytail: `@shopify/hydrogen/customer-account` (2026.10.3) has no
-    // `development` build, so under `vite dev` it checks a different cart-sync
-    // brand than the dev core build attaches, and passing `cartServerHandlers`
-    // throws on every request. Dev runs without Hydrogen's cart sync
-    // (`syncCartCountry` still sends the token on later cart changes and at
-    // checkout); drop this once that export gains a `development` condition.
-    const sessionCartHandlers = import.meta.env?.DEV
-      ? undefined
-      : createCustomerCartHandlers(session);
+    const sessionCartHandlers = createCustomerCartHandlers(session);
     const hydrogenHandlers = createHydrogenHandlers(
       session,
       sessionCartHandlers,
@@ -104,7 +94,7 @@ function getCustomerSession(env: Env) {
     cached = {
       key,
       session,
-      cartHandlers: sessionCartHandlers ?? cartHandlers,
+      cartHandlers: sessionCartHandlers,
       hydrogenHandlers,
       handlers: createCustomerAccountHandlers(hydrogenHandlers),
     };
@@ -118,7 +108,7 @@ function getCustomerSession(env: Env) {
  */
 function createHydrogenHandlers(
   customerSession: ShopCustomerSession,
-  cartServerHandlers: ReturnType<typeof createCustomerCartHandlers> | undefined,
+  cartServerHandlers: ReturnType<typeof createCustomerCartHandlers>,
 ) {
   return createCustomerAccountServerHandlers({
     customerSession,
