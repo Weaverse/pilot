@@ -5,6 +5,9 @@ import {
 } from "@shopify/hydrogen";
 import { getPaginationVariables } from "../../app/utils/pagination";
 import { getLegacyBrowseRedirect } from "../../app/routes/collections/utils";
+import { apiRequestsFrom, closeSharedBrowser } from "../support/browser-render";
+
+test.afterAll(closeSharedBrowser);
 
 function legacy(path: string) {
   return getLegacyBrowseRedirect(new URL(path, "https://shop.test"));
@@ -90,4 +93,37 @@ test("category filters round-trip through the URL", () => {
       new URL(legacyTarget as string, "https://shop.test").searchParams,
     ).filters,
   ).toEqual([category]);
+});
+
+/** The search params of each URL the collection store navigates to. */
+async function browse(...click: string[]) {
+  const requests = await apiRequestsFrom({
+    entry: "../tests/support/collection-browse-probe.tsx",
+    exportName: "CollectionBrowseProbe",
+    props: { changes: click.length },
+    pathname: "/collections/shoes",
+    wrapInTranslationProvider: false,
+    click: [...click, "#settled"],
+  });
+  return requests.map((url) =>
+    Object.fromEntries(new URL(url, "https://shop.test").searchParams),
+  );
+}
+
+test("sorting navigates to a param the loader can read", async () => {
+  // Hydrogen's search string already starts with `?`. A second one becomes part
+  // of the first param's name (`?sort_by`), so the loader ignores that param
+  // and the shopper's choice silently does nothing.
+  expect(await browse("#sort")).toEqual([{ sort_by: "price-ascending" }]);
+});
+
+test("a first filter navigates to a param the loader can read", async () => {
+  expect(await browse("#filter")).toEqual([{ "filter.v.availability": "1" }]);
+});
+
+test("a filter keeps the sort the shopper already chose", async () => {
+  expect((await browse("#sort", "#filter-after-sort")).at(-1)).toEqual({
+    "filter.v.availability": "1",
+    sort_by: "price-ascending",
+  });
 });
