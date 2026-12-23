@@ -27,7 +27,8 @@ export function CollectionBrowseProvider({
       data={{ handle, dataSearch }}
       urlSearch={searchParams.toString()}
       onChange={(search) => {
-        navigate({ search: `?${search}` }, { preventScrollReset: true });
+        // `search` already starts with `?`, or is empty when nothing is left.
+        navigate({ search }, { preventScrollReset: true });
       }}
     >
       {children}
