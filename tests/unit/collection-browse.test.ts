@@ -110,11 +110,14 @@ async function browse(...click: string[]) {
   );
 }
 
-test("sorting and filtering navigate to params the loader can read", async () => {
+test("sorting navigates to a param the loader can read", async () => {
   // Hydrogen's search string already starts with `?`. A second one becomes part
   // of the first param's name (`?sort_by`), so the loader ignores that param
   // and the shopper's choice silently does nothing.
   expect(await browse("#sort")).toEqual([{ sort_by: "price-ascending" }]);
+});
+
+test("a first filter navigates to a param the loader can read", async () => {
   expect(await browse("#filter")).toEqual([{ "filter.v.availability": "1" }]);
 });
 
