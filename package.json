@@ -104,10 +104,10 @@
     "eslint-plugin-sonarjs": "4.2.3",
     "gql.tada": "1.11.7",
     "tailwindcss": "4.3.5",
-    "tsrs": "7.1.0-beta.tsrs4",
+    "tsrs": "7.1.0",
     "typescript": "6.0.3",
-    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
-    "vite-plus": "1.8.0"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001",
+    "vite-plus": "1.11.1"
   },
   "overrides": {
     "body-parser": "1.20.9",
