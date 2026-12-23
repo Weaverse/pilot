@@ -12,8 +12,9 @@ import { loadAppModule } from "../support/render-app";
  * The market a cart is created with or moved into, read off the wire.
  *
  * A cart keeps the country it was created in: Shopify does not move it when
- * the shopper switches market, and only `buyerIdentity.countryCode` survives
- * to checkout. So a cart made on `/de-de` in the default market prices and
+ * the shopper switches market, and only the cart's own country survives to
+ * checkout. A new cart takes it from `buyerIdentity.countryCode`, or from the
+ * mutation's `@inContext` country when it names none. So a cart made on `/de-de` in the default market prices and
  * taxes as the default market however correct the surrounding request context
  * looked. That failure is invisible in the app — the redirect still works,
  * the catalogue still reads German — which is why these assert the outbound
