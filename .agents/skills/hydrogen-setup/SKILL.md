@@ -4,8 +4,8 @@ description: >
   End-to-end Hydrogen storefront setup orchestrator. Use whenever scaffolding a Hydrogen storefront from scratch into an existing application.
 metadata:
   source: "@shopify/hydrogen"
-  version: "2026.10.4"
-  hash: "sha256:346ba7e9362bf186f5ca59fb1210415513e6ab1dd47be65871c8078e07692e53"
+  version: "2026.10.5"
+  hash: "sha256:1f0eaf4e74f43c3ff18b62b65ed931d69ba492754aa82cc3c19630cbbf3bbedb"
 ---
 
 # Setting Up Hydrogen

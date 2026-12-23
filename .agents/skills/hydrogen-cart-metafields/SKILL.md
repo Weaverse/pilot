@@ -7,7 +7,7 @@ description: >
   data such as delivery instructions or gift preferences. Framework agnostic.
 metadata:
   source: "@shopify/hydrogen"
-  version: "2026.10.4"
+  version: "2026.10.5"
   hash: "sha256:f836b39b3928aa655d40d8ea0092f55b50e219d3e0ba75e50f975397825dfb44"
 ---
 

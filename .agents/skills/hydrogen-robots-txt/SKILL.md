@@ -7,8 +7,8 @@ description: >
   sort/filter, and Hydrogen endpoint URLs.
 metadata:
   source: "@shopify/hydrogen"
-  version: "2026.10.4"
-  hash: "sha256:3f4b8d59e0175f5c5f4cb2b4c675b59ff52783388068c5a253d179e60c03b1b9"
+  version: "2026.10.5"
+  hash: "sha256:003992158fcada79ecf47173e78496483a1de96fedfa09ef4c194d7950abb49a"
 ---
 
 # Hydrogen robots.txt
@@ -28,6 +28,7 @@ Disallow: /cart
 Disallow: /account
 Disallow: /checkout
 Disallow: /buy/
+Disallow: /discount/
 Disallow: /api/
 Disallow: /__shopify
 Disallow: /search
@@ -48,6 +49,7 @@ Disallow: /search
 | `/cart` | Buyer-specific. The prefix also covers cart permalinks (`/cart/{variantId}:{quantity}`) and AJAX cart URLs (`/cart.js`, `/cart/add.js`). |
 | `/account` | Customer account pages and the login, logout, and OAuth handlers. |
 | `/checkout`, `/buy/` | Checkout redirect and UCP buy permalinks. They redirect into Shopify checkout and aren't content. |
+| `/discount/` | Discount links apply a code to the visitor's cart and redirect. A crawler that follows one creates a cart. |
 | `/api/` | Storefront API proxy, registered handlers such as `/api/cart`, and the agent endpoints `/api/mcp` and `/api/ucp/mcp`. Agents discover those through `/.well-known/ucp`, which stays reachable. |
 | `/__shopify` | The generic Shopify API proxy. |
 | `/search` | Search result pages are thin, unbounded duplicates of catalog pages. |
@@ -59,7 +61,7 @@ AdsBot gets its own short list because it ignores the `*` group and needs to rea
 ## Adjust To The App
 
 - **Keep reachable:** `/.well-known/` (the UCP business profile and Apple Pay domain verification), and every product, collection, page, blog, and article route.
-- **Path-prefixed markets:** when routes carry a locale prefix such as `/en-ca/`, repeat the page rules for each prefix the app serves (`Disallow: /en-ca/cart`, `Disallow: /en-ca/account`, `Disallow: /en-ca/search`). Add `Disallow: /en-ca/api/` as well: inside `LocaleProvider`, the browser requests registered handlers under the prefix, such as `/en-ca/api/cart`. AJAX cart URLs accept a locale prefix too. Don't write `/*/cart` or `/*/search`: `*` matches across slashes, so `/*/cart` also blocks `/products/cart-organizer`. The collection rules can use `/*/collections/*sort_by*` and `/*/collections/*filter*&*filter*`, because the query parameter in the pattern keeps them from matching product pages.
+- **Path-prefixed markets:** when routes carry a locale prefix such as `/en-ca/`, repeat the page rules for each prefix the app serves (`Disallow: /en-ca/cart`, `Disallow: /en-ca/account`, `Disallow: /en-ca/discount/`, `Disallow: /en-ca/search`). Add `Disallow: /en-ca/api/` as well: inside `LocaleProvider`, the browser requests registered handlers under the prefix, such as `/en-ca/api/cart`. AJAX cart URLs accept a locale prefix too. Don't write `/*/cart` or `/*/search`: `*` matches across slashes, so `/*/cart` also blocks `/products/cart-organizer`. The collection rules can use `/*/collections/*sort_by*` and `/*/collections/*filter*&*filter*`, because the query parameter in the pattern keeps them from matching product pages.
 - **Custom route templates:** when `routeTemplates` moves a Shopify route, such as collections at `/c/:handle`, rewrite the matching rules to the app's pathnames. Add a rule only for a path the app actually serves.
 - **Other listings:** if the app serves blog tag URLs that combine tags with `+` (`/blogs/news/tag1+tag2`), add `Disallow: /blogs/*+*`, `/blogs/*%2B*`, and `/blogs/*%2b*`.
 - **Sitemap:** add `Sitemap: <origin>/sitemap.xml` only when the app serves a sitemap. The URL must be absolute, so build it from the request origin. A `Sitemap:` line that points at a 404 shows up as an error in search consoles.
