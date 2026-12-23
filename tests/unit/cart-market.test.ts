@@ -127,18 +127,25 @@ test("a buy-now cart is created on the shopper's market", async () => {
 });
 
 test("an implicitly created discount cart keeps the shopper's market", async () => {
-  // With no cart cookie the discount link creates a cart. It must name the
-  // market, not leave the cart to the default one.
-  const run = (pathPrefix: string) =>
-    runLoader(
-      "routes/others/discount-code.tsx",
-      `https://shop.test${pathPrefix}/discount/SALE?redirect=/collections/all`,
-      { code: "SALE", locale: pathPrefix.slice(1) },
+  // With no cart cookie Hydrogen's discount link creates a cart. The link's
+  // market prefix must reach `@inContext`, which gives the cart its country.
+  const run = async (pathPrefix: string) => {
+    const { result, calls } = await recordStorefrontCalls(
+      () =>
+        serverFetch(
+          new Request(
+            `https://shop.test${pathPrefix}/discount/SALE?redirect=/collections/all`,
+          ),
+        ),
+      respond,
     );
+    expect(result.status).toBe(303);
+    return countries(calls);
+  };
 
   expect({ cn: await run("/zh-cn"), de: await run("/de-de") }).toEqual({
-    cn: ["CartCreate:CN@CN"],
-    de: ["CartCreate:DE@DE"],
+    cn: ["CartCreate:-@CN"],
+    de: ["CartCreate:-@DE"],
   });
 });
 

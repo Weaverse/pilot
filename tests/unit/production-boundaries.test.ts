@@ -288,42 +288,53 @@ test("a refused redirect still carries the cart cookie", async () => {
 });
 
 /**
- * What the discount route reads from the context: the storefront client, for
- * `cartCreate` (no cart cookie) or `cartDiscountCodesUpdate`, and the
- * customer's token for a new cart. `applied` collects the codes sent.
+ * Follows a discount link through the worker, where Hydrogen answers it before
+ * React Router. `applied` collects the codes sent to Shopify; `cartCodes` are
+ * the codes already on the shopper's cart (`null`: no cart yet).
  */
-function discountContext(applied: string[][] = []) {
-  return {
-    storefront: {
-      locale: { country: "DE" },
-      graphql: async (
-        _doc: unknown,
-        {
-          variables,
-        }: {
-          variables: {
-            discountCodes?: string[];
-            input?: { discountCodes?: string[] };
-          };
-        },
-      ) => {
-        applied.push(
-          variables.discountCodes ?? variables.input?.discountCodes ?? [],
-        );
-        const payload = { cart: { id: "gid://shopify/Cart/1" } };
+async function followDiscountLink(
+  requestUrl: string,
+  cartCodes: string[] | null = null,
+) {
+  const cart = { id: CART_ID, checkoutUrl: "https://checkout.test/c/1" };
+  const { result, calls } = await recordStorefrontCalls(
+    () =>
+      serverFetch(
+        new Request(requestUrl, {
+          headers: cartCodes ? { Cookie: "cart=1" } : {},
+        }),
+      ),
+    ({ operation }) => {
+      if (operation === "Cart") {
         return {
-          data: { cartCreate: payload, cartDiscountCodesUpdate: payload },
+          cart: {
+            ...cart,
+            discountCodes: cartCodes?.map((code) => ({
+              code,
+              applicable: true,
+            })),
+          },
         };
-      },
+      }
+      const payload = { cart, userErrors: [], warnings: [] };
+      return { cartCreate: payload, cartDiscountCodesUpdate: payload };
     },
-    customerAccount: { getAccessToken: async () => undefined },
-  };
+  );
+  const applied = calls.flatMap(({ variables }) => {
+    const { discountCodes, input } = variables as {
+      discountCodes?: string[];
+      input?: { discountCodes?: string[] };
+    };
+    const codes = discountCodes ?? input?.discountCodes;
+    return codes ? [codes] : [];
+  });
+  return { response: result, applied };
 }
 
 /**
- * Where a browser lands after the discount route answers.
+ * Where a browser lands after a discount link.
  *
- * Asserting the `Location` string alone is not enough: `/\evil.example` and
+ * Asserting the `Location` path alone is not enough: `/\evil.example` and
  * `/de-de/products` are both "relative-looking", and only resolution against
  * the request URL tells them apart. So this reports the resolved origin next
  * to the header, and the assertions read both.
@@ -331,25 +342,19 @@ function discountContext(applied: string[][] = []) {
 async function discountRedirectFor(
   requestUrl: string,
 ): Promise<{ location: string | null; origin: string | null }> {
-  const { loader } = await loadAppModule<{
-    loader: (args: LoaderFunctionArgs) => Promise<Response>;
-  }>("routes/others/discount-code.tsx");
-
-  const url = new URL(requestUrl);
-  const response = await loader({
-    request: new Request(requestUrl),
-    context: discountContext(),
-    params: { code: "SALE", locale: url.pathname.split("/")[1] || undefined },
-  } as unknown as LoaderFunctionArgs);
-
+  const { response } = await followDiscountLink(requestUrl);
   const location = response.headers.get("Location");
+  if (!location) {
+    return { location: null, origin: null };
+  }
+  const target = new URL(location, requestUrl);
   return {
-    location,
-    origin: location ? new URL(location, requestUrl).origin : null,
+    location: target.pathname + target.search + target.hash,
+    origin: target.origin,
   };
 }
 
-test("the discount route refuses an off-origin redirect target", async () => {
+test("a discount link refuses an off-origin redirect target", async () => {
   // `?redirect=` is public and unauthenticated. `URLSearchParams` decodes
   // `%2F%5C` to `/\`, which a `includes("//")` check reads as a local path
   // while every browser reads the backslash as an authority separator.
@@ -399,7 +404,7 @@ test("a refused discount redirect stays on the shopper's market", async () => {
   ).toBe("/de-de");
 });
 
-test("the discount route keeps a legitimate target, query and hash", async () => {
+test("a discount link keeps a legitimate target, query and hash", async () => {
   const [localized, extraParams, fragment, defaultMarket, ownQuery, both] =
     await Promise.all([
       discountRedirectFor(
@@ -440,19 +445,10 @@ test("the discount route keeps a legitimate target, query and hash", async () =>
   });
 });
 
-test("the discount route still applies the code and sets the cart cookie", async () => {
-  const { loader } = await loadAppModule<{
-    loader: (args: LoaderFunctionArgs) => Promise<Response>;
-  }>("routes/others/discount-code.tsx");
-
-  const applied: string[][] = [];
-  const response = await loader({
-    request: new Request(
-      "https://shop.test/de-de/discount/SALE?redirect=%2F%5Cevil.example",
-    ),
-    context: discountContext(applied),
-    params: { code: "SALE", locale: "de-de" },
-  } as unknown as LoaderFunctionArgs);
+test("a discount link still applies the code and sets the cart cookie", async () => {
+  const { response, applied } = await followDiscountLink(
+    "https://shop.test/de-de/discount/SALE?redirect=%2F%5Cevil.example",
+  );
 
   // A refused target must not cost the shopper the discount or the cart.
   expect({
@@ -463,6 +459,18 @@ test("the discount route still applies the code and sets the cart cookie", async
     applied: [["SALE"]],
     status: 303,
     cookie: true,
+  });
+});
+
+test("a discount link keeps the codes already on the cart", async () => {
+  const { response, applied } = await followDiscountLink(
+    "https://shop.test/discount/SALE",
+    ["WELCOME"],
+  );
+
+  expect({ applied, status: response.status }).toEqual({
+    applied: [["WELCOME", "SALE"]],
+    status: 303,
   });
 });
 

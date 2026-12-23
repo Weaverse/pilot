@@ -78,7 +78,8 @@ export async function loadCriticalData({
  * - `language` is Shopify's provider language (`ZH_TW`, not `ZH`), the same
  *   `LanguageCode` the Storefront API served this page's content in and the
  *   one classic `getShopAnalytics`/consent received. Shopify's scripts
- *   lowercase it into `window.Shopify.locale`, Monorail's content language.
+ *   format it into `window.Shopify.locale` (`zh-TW`), Monorail's content
+ *   language.
  */
 function getShopifyScriptsConfig(
   { storefront, env }: AppLoadContext,

@@ -22,7 +22,6 @@ export default [
       route("sitemap.xml", "routes/seo/sitemap.ts"),
       route("sitemap/:type/:page.xml", "routes/seo/sitemap-page.ts"),
       route("sitemap-weaverse.xml", "routes/seo/sitemap-weaverse.xml.ts"),
-      route("discount/:code", "routes/others/discount-code.tsx"),
       route("cart/checkout", "routes/cart/checkout.tsx"),
       // Redirect legacy article URLs emitted by Hydrogen's default sitemap.
       route("articles/:articleHandle", "routes/blogs/article-redirect.tsx"),
