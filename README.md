@@ -280,7 +280,7 @@ export const components: WeaverseComponent[] = [/* …existing, */ Video];
 
 ## Deployment
 
-- [Shopify Oxygen](https://weaverse.io/docs/deployment/oxygen) (recommended)
+- [Shopify Oxygen](https://weaverse.io/docs/guides/deployment/oxygen) (recommended)
 - [Vercel](https://wvse.cc/deploy-pilot-to-vercel)
 
 > [!NOTE]
