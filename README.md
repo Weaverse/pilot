@@ -309,8 +309,6 @@ These **Shopify (Plus)** brands run on Weaverse/Pilot in production:
 
 - [Huckleberry Roasters](https://www.huckleberryroasters.com/) — award-winning Colorado coffee, ethically sourced since 2011.
 - [Bubble Goods](https://bubblegoods.com/) — 2,000+ healthy foods from independent U.S. makers.
-- [Karma and Luck](https://www.karmaandluck.com) — lifestyle brand rooted in timeless traditions.
-- [Baltzar](https://baltzar.com/) — curated menswear from world-renowned specialists.
 - [iROCKER](https://irockersup.com/) — premium paddle boards and water gear.
 - [Roland (Brazil)](https://store.roland.com.br/) — electronic musical instruments.
 - [Timothy London](https://timothy.london/) — premium British travel goods.
