@@ -154,10 +154,10 @@ export function CartMain({
         <div
           ref={scrollRef}
           className={clsx([
-            "-mx-4 pb-4",
+            "pb-4",
             y > 0 ? "border-line-subtle border-t" : "",
-            layout === "page" && "grow md:translate-y-4",
-            layout === "drawer" && "transition",
+            layout === "page" && "-mx-3 grow md:-mx-4 md:translate-y-4",
+            layout === "drawer" && "-mx-4 transition",
           ])}
         >
           <ScrollArea
@@ -166,9 +166,9 @@ export function CartMain({
           >
             <ul
               className={clsx(
-                "grid px-4",
-                layout === "page" && "gap-9",
-                layout === "drawer" && "gap-5",
+                "grid",
+                layout === "page" && "gap-9 px-3 md:px-4",
+                layout === "drawer" && "gap-5 px-4",
               )}
             >
               {lines.map((line, index) => (
