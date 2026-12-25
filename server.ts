@@ -1,6 +1,7 @@
 import { handleShopifyRedirects, handleShopifyRoutes } from "@shopify/hydrogen";
 import { createRequestHandler, RouterContextProvider } from "react-router";
 import * as serverBuild from "virtual:react-router/server-build";
+import { appProxyHandlers } from "~/.server/app-proxy";
 import { createPilotCartHandlers } from "~/.server/cart";
 import { createAppContext } from "~/.server/context";
 import {
@@ -25,7 +26,7 @@ const handleRequest = createRequestHandler(serverBuild, process.env.NODE_ENV);
  *
  * 1. Build the request context and clients.
  * 2. Let Hydrogen answer the routes it owns (cart, Storefront API proxy,
- *    checkout and cart permalinks, Customer Account OAuth, ...).
+ *    checkout and cart permalinks, Customer Account OAuth, app proxies, ...).
  * 3. Render the app. Unsupported market prefixes render the 404 page
  *    (`routes/market-guard.ts`).
  * 4. Commit the session and apply Shopify's response headers.
@@ -88,6 +89,7 @@ export default {
               cartHandlers,
               predictiveSearchHandlers,
               getCustomerAccountHandlers(env),
+              appProxyHandlers,
             ],
           });
       if (shopifyRoute) {

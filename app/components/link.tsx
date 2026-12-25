@@ -13,6 +13,7 @@ import {
 } from "react-router";
 import { ScrollReveal } from "~/components/scroll-reveal";
 import type { ThemeSettings } from "~/types/weaverse";
+import { isAppProxyPath } from "~/utils/app-proxy";
 import { cn } from "~/utils/cn";
 import { localizePath, resolveLocale } from "~/utils/locale";
 
@@ -171,6 +172,10 @@ export function Link(props: LinkProps) {
     className: cn(variants({ variant }), className),
     target: target !== undefined ? target : isExternal ? "_blank" : undefined,
     ...rest,
+    // An installed app serves the page, not the router.
+    ...(typeof href === "string" && isAppProxyPath(href)
+      ? { reloadDocument: true, prefetch: "none" as const }
+      : undefined),
   };
 
   if (animate) {
