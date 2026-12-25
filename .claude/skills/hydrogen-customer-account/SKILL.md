@@ -7,7 +7,7 @@ description: >
   GraphQL queries.
 metadata:
   source: "@shopify/hydrogen"
-  version: "2026.10.4"
+  version: "2026.10.5"
   hash: "sha256:0e2cd21de9c521086479fdf0f9c3daa41f99aa8af719822a7a39acd0e2078f79"
 ---
 

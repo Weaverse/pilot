@@ -7,7 +7,7 @@ description: >
   Framework agnostic.
 metadata:
   source: "@shopify/hydrogen"
-  version: "2026.10.4"
+  version: "2026.10.5"
   hash: "sha256:c2e56a22f73544eb2d48676723db29dbe0b2fb2a7cdaab07e9978700873eba39"
 ---
 

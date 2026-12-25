@@ -7,8 +7,8 @@ import {
 } from "@react-router/dev/routes";
 
 // Hydrogen's request handlers answer the routes it owns (`/api/cart`, the
-// Storefront API proxy, checkout and cart permalinks, Customer Account OAuth)
-// in `server.ts`, before React Router sees the request.
+// Storefront API proxy, checkout, cart permalinks, discount links, Customer
+// Account OAuth) in `server.ts`, before React Router sees the request.
 export default [
   route("robots.txt", "routes/seo/robots.ts"),
   route("agents.md", "routes/seo/agents-md.ts"),
@@ -22,7 +22,6 @@ export default [
       route("sitemap.xml", "routes/seo/sitemap.ts"),
       route("sitemap/:type/:page.xml", "routes/seo/sitemap-page.ts"),
       route("sitemap-weaverse.xml", "routes/seo/sitemap-weaverse.xml.ts"),
-      route("discount/:code", "routes/others/discount-code.tsx"),
       route("cart/checkout", "routes/cart/checkout.tsx"),
       // Redirect legacy article URLs emitted by Hydrogen's default sitemap.
       route("articles/:articleHandle", "routes/blogs/article-redirect.tsx"),

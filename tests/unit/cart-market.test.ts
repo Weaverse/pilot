@@ -12,8 +12,9 @@ import { loadAppModule } from "../support/render-app";
  * The market a cart is created with or moved into, read off the wire.
  *
  * A cart keeps the country it was created in: Shopify does not move it when
- * the shopper switches market, and only `buyerIdentity.countryCode` survives
- * to checkout. So a cart made on `/de-de` in the default market prices and
+ * the shopper switches market, and only the cart's own country survives to
+ * checkout. A new cart takes it from `buyerIdentity.countryCode`, or from the
+ * mutation's `@inContext` country when it names none. So a cart made on `/de-de` in the default market prices and
  * taxes as the default market however correct the surrounding request context
  * looked. That failure is invisible in the app — the redirect still works,
  * the catalogue still reads German — which is why these assert the outbound
@@ -127,18 +128,25 @@ test("a buy-now cart is created on the shopper's market", async () => {
 });
 
 test("an implicitly created discount cart keeps the shopper's market", async () => {
-  // With no cart cookie the discount link creates a cart. It must name the
-  // market, not leave the cart to the default one.
-  const run = (pathPrefix: string) =>
-    runLoader(
-      "routes/others/discount-code.tsx",
-      `https://shop.test${pathPrefix}/discount/SALE?redirect=/collections/all`,
-      { code: "SALE", locale: pathPrefix.slice(1) },
+  // With no cart cookie Hydrogen's discount link creates a cart. The link's
+  // market prefix must reach `@inContext`, which gives the cart its country.
+  const run = async (pathPrefix: string) => {
+    const { result, calls } = await recordStorefrontCalls(
+      () =>
+        serverFetch(
+          new Request(
+            `https://shop.test${pathPrefix}/discount/SALE?redirect=/collections/all`,
+          ),
+        ),
+      respond,
     );
+    expect(result.status).toBe(303);
+    return countries(calls);
+  };
 
   expect({ cn: await run("/zh-cn"), de: await run("/de-de") }).toEqual({
-    cn: ["CartCreate:CN@CN"],
-    de: ["CartCreate:DE@DE"],
+    cn: ["CartCreate:-@CN"],
+    de: ["CartCreate:-@DE"],
   });
 });
 
