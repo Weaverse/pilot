@@ -12,6 +12,14 @@ const ENABLED = {
   `,
 };
 
+/** The config with the feature off, whatever this theme has enabled. */
+const DISABLED = {
+  "~/utils/app-proxy-config": `
+    export const APP_PROXY_PREFIXES = [];
+    export const APP_PROXY_STORE_FOLDERS = {};
+  `,
+};
+
 /** Sends `path` through `server.ts`; the store answers with `upstream`. */
 async function proxy(
   path: string,
@@ -133,8 +141,8 @@ async function expectNotForwarded() {
     ["/tools/x", ENABLED],
     ["/appstore", ENABLED],
     ["/en-xx/apps/x", ENABLED],
-    ["/apps/x", {}],
-    ["/a/x", {}],
+    ["/apps/x", DISABLED],
+    ["/a/x", DISABLED],
   ] as const) {
     const { response, forwarded } = await proxy(path, { stubs });
     expect(forwarded, path).toEqual([]);
@@ -164,7 +172,7 @@ test("links to app pages load the document", async () => {
   ]) {
     expect(enabled(path), path).toBe(false);
   }
-  expect((await isAppProxyPath({}))("/apps/x")).toBe(false);
+  expect((await isAppProxyPath(DISABLED))("/apps/x")).toBe(false);
 });
 
 test("the theme's link opts app pages out of client-side navigation", async () => {
@@ -178,7 +186,7 @@ test("the theme's link opts app pages out of client-side navigation", async () =
       export const useLocation = () => ({ pathname: "/de-de" });
       export const Link = ({ to, reloadDocument, prefetch }) =>
         createElement("a", {
-          href: to,
+          href: to.pathname ?? to,
           "data-reload": String(Boolean(reloadDocument)),
           "data-prefetch": prefetch,
         });
@@ -188,7 +196,7 @@ test("the theme's link opts app pages out of client-side navigation", async () =
       export const useThemeSettings = () => ({});
     `,
   });
-  const render = (to: string) =>
+  const render = (to: LinkProps["to"]) =>
     renderInApp(
       {},
       createElement(Link, { to, prefetch: "intent", animate: false }, "Open"),
@@ -196,6 +204,9 @@ test("the theme's link opts app pages out of client-side navigation", async () =
 
   expect(await render("/apps/x")).toBe(
     '<a href="/de-de/apps/x" data-reload="true" data-prefetch="none"></a>',
+  );
+  expect(await render({ pathname: "/apps/x", search: "?id=1" })).toBe(
+    '<a href="/apps/x" data-reload="true" data-prefetch="none"></a>',
   );
   expect(await render("/products")).toBe(
     '<a href="/de-de/products" data-reload="false" data-prefetch="intent"></a>',

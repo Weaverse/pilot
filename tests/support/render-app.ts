@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { build, type Plugin } from "esbuild";
 import {
@@ -140,8 +141,9 @@ export async function loadAppModule<T>(
   });
 
   mkdirSync(CACHE_DIR, { recursive: true });
+  // Node caches imports by URL, so stubs with other contents need another file.
   const variant = Object.keys(stubs).length
-    ? `-stubbed-${Object.keys(stubs).join("-")}`
+    ? `-stubbed-${createHash("sha256").update(JSON.stringify(stubs)).digest("hex").slice(0, 12)}`
     : "";
   const compiled = new URL(
     `${`${entry}${variant}`.replace(/[^a-z0-9]/gi, "-")}.mjs`,

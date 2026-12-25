@@ -43,15 +43,15 @@ export function CollectionBrowseProvider({
         // replace whenever the URL has any param, but a page cursor (infinite
         // scroll) or a campaign tag is still the unfiltered listing: replacing
         // that entry would make Back leave the collection.
-        const isFirstChange =
+        const leavesUnfilteredListing =
           !hasFilterOrSort(searchParams) &&
-          hasFilterOrSort(new URLSearchParams(search));
+          new URLSearchParams(search).toString() !== searchParams.toString();
         // `search` already starts with `?`, or is empty when nothing is left.
         navigate(
           { search },
           {
             preventScrollReset: true,
-            replace: strategy === "replace" && !isFirstChange,
+            replace: strategy === "replace" && !leavesUnfilteredListing,
           },
         );
       }}

@@ -1,8 +1,10 @@
 import { useCollection, useCollectionActions } from "@shopify/hydrogen/react";
-import { useEffect, useState } from "react";
+import { type ComponentProps, useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { CollectionBrowseProvider } from "../../app/components/product-grid/collection-browse";
+import { Pagination } from "../../app/components/pagination";
 import { CollectionView } from "../../app/components/root/analytics-views";
+import ProductGrid from "../../app/sections/main-collection/product-grid";
 
 const SHOES = { id: "gid://shopify/Collection/1", handle: "shoes" };
 const HATS = { id: "gid://shopify/Collection/2", handle: "hats" };
@@ -74,6 +76,8 @@ export type BrowseStep =
   | "sort"
   | "filter"
   | "remove-chip"
+  | "double-click-chip"
+  | "filter-on-and-off"
   | "clear-all"
   | "scroll"
   | "back"
@@ -82,9 +86,14 @@ export type BrowseStep =
 
 /**
  * Runs `steps`, one per click on `#next`, and reports as requests:
- * - `/api/history`: the history index, search and store state after each step;
+ * - `/api/history`: the history index, search, store state and number of listed
+ *   products after each step;
  * - `/api/event`: every collection event, on Shopify's Standard Events and on
  *   the analytics bus.
+ *
+ * The filter chips and "Clear all filters" are the real ones of the product
+ * grid section, which reads `JOURNEY_LOADER_DATA`. The probe lists the products
+ * itself, with the real `Pagination`, so no product card has to render.
  *
  * `#next` is enabled once the previous step has settled, so clicking it once
  * more after the last step waits for that step's reports.
@@ -124,17 +133,71 @@ export function CollectionJourneyProbe({
 
 const AVAILABLE = { available: true };
 
-function Journey({
-  steps,
-  onNextCollection,
-}: {
+/** Clicks the grid's link whose text is `text`, as a shopper would. */
+function clickGridLink(text: string) {
+  const link = [...document.querySelectorAll("a")].find(
+    (a) => a.textContent === text,
+  );
+  if (!link) throw new Error(`No "${text}" link in the product grid`);
+  link.click();
+}
+
+/** The first page of two products, or the second one after its cursor. */
+function connectionFor(search: string) {
+  const isSecondPage = search.includes("after=");
+  return {
+    nodes: isSecondPage ? ["c", "d"] : ["a", "b"],
+    pageInfo: {
+      startCursor: isSecondPage ? "c" : "a",
+      endCursor: isSecondPage ? "d" : "b",
+      hasPreviousPage: isSecondPage,
+      hasNextPage: !isSecondPage,
+    },
+  };
+}
+
+interface JourneyProps {
   steps: BrowseStep[];
   onNextCollection: () => void;
+}
+
+function Journey(props: JourneyProps) {
+  const { search } = useLocation();
+  return (
+    <>
+      <Pagination connection={connectionFor(search)}>
+        {({ nodes, nextPageUrl, state }) => (
+          <Steps
+            {...props}
+            products={nodes.length}
+            nextPageUrl={nextPageUrl}
+            nextPageState={state}
+          />
+        )}
+      </Pagination>
+      <ProductGrid
+        {...({} as ComponentProps<typeof ProductGrid>)}
+        loadMoreBehavior="button-click"
+      />
+    </>
+  );
+}
+
+function Steps({
+  steps,
+  onNextCollection,
+  products,
+  nextPageUrl,
+  nextPageState,
+}: JourneyProps & {
+  products: number;
+  nextPageUrl: string;
+  nextPageState: unknown;
 }) {
   const location = useLocation();
   const navigate = useNavigate();
   const { status, filters, sortKey } = useCollection();
-  const { setSortByValue, toggleFilter, reset } = useCollectionActions();
+  const { setSortByValue, toggleFilter } = useCollectionActions();
   const [done, setDone] = useState(0);
   const [reported, setReported] = useState(0);
   const settled = status === "idle";
@@ -149,26 +212,40 @@ function Journey({
         state: [sortKey, ...filters.map((filter) => JSON.stringify(filter))]
           .filter(Boolean)
           .join(" "),
+        products: String(products),
       });
       fetch(`/api/history?${params}`).then(() => setReported(done));
     }, 50);
     return () => clearTimeout(timer);
-  }, [done, reported, settled, sortKey, filters, location]);
+  }, [done, reported, settled, sortKey, filters, location, products]);
 
   function run(step: BrowseStep) {
     const actions: Record<BrowseStep, () => void> = {
       sort: () => setSortByValue("price-ascending"),
       filter: () => toggleFilter(AVAILABLE),
-      "remove-chip": () => toggleFilter(AVAILABLE, { history: "push" }),
-      "clear-all": () => reset({ history: "push" }),
+      "remove-chip": () => clickGridLink("In stock"),
+      "double-click-chip": () => {
+        clickGridLink("In stock");
+        // The browser sends the second click as an event of its own.
+        setTimeout(() => clickGridLink("In stock"));
+      },
+      "filter-on-and-off": () => {
+        toggleFilter(AVAILABLE);
+        toggleFilter(AVAILABLE);
+      },
+      "clear-all": () => clickGridLink("Clear all filters"),
       // What infinite scroll does when the next page comes into view.
-      scroll: () => navigate("?after=abc", { replace: true }),
+      scroll: () =>
+        navigate(nextPageUrl, { replace: true, state: nextPageState }),
       back: () => navigate(-1),
       forward: () => navigate(1),
       "next-collection": onNextCollection,
     };
-    actions[step]();
-    setDone(done + 1);
+    // Outside this click's own event, so React handles each click separately.
+    setTimeout(() => {
+      actions[step]();
+      setDone(done + 1);
+    });
   }
 
   return (

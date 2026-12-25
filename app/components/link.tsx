@@ -165,6 +165,7 @@ export function Link(props: LinkProps) {
   }
 
   const isExternal = checkExternal(href);
+  const path = typeof href === "string" ? href : href.pathname;
   const linkProps = {
     viewTransition: enableViewTransition,
     to: href,
@@ -173,7 +174,7 @@ export function Link(props: LinkProps) {
     target: target !== undefined ? target : isExternal ? "_blank" : undefined,
     ...rest,
     // An installed app serves the page, not the router.
-    ...(typeof href === "string" && isAppProxyPath(href)
+    ...(path && isAppProxyPath(path)
       ? { reloadDocument: true, prefetch: "none" as const }
       : undefined),
   };
