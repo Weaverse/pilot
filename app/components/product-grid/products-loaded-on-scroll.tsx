@@ -56,7 +56,7 @@ export function ProductsLoadedOnScroll({
           columnGap: `${gapX}px`,
         } as React.CSSProperties
       }
-      className="grid w-full grid-cols-[repeat(auto-fill,minmax(var(--min-card-width),1fr))]"
+      className="grid w-full grid-cols-[repeat(auto-fill,minmax(min(var(--min-card-width),100%),1fr))]"
     >
       {nodes.map((product, index) => (
         <ProductCard
