@@ -172,7 +172,7 @@ type ServerEntry = {
   };
 };
 
-let serverEntry: Promise<ServerEntry> | undefined;
+const serverEntries = new Map<string, Promise<ServerEntry>>();
 
 /**
  * The worker's real fetch handler (`server.ts`) and request context, bundled
@@ -182,13 +182,22 @@ let serverEntry: Promise<ServerEntry> | undefined;
  * not exist outside a build. A request that falls through Hydrogen's handlers
  * to the router therefore fails loudly (500) instead of rendering, so a test
  * can only pass on the routes Hydrogen and Pilot answer before the app.
+ *
+ * `stubs` replaces more modules, such as a config file a theme edits.
  */
-function loadServerEntry(): Promise<ServerEntry> {
-  serverEntry ??= loadAppModule<ServerEntry>(
-    "../tests/support/server-entry.ts",
-    { "virtual:react-router/server-build": "export const routes = {};" },
-  );
-  return serverEntry;
+function loadServerEntry(
+  stubs: Record<string, string> = {},
+): Promise<ServerEntry> {
+  const key = JSON.stringify(stubs);
+  let entry = serverEntries.get(key);
+  if (!entry) {
+    entry = loadAppModule<ServerEntry>("../tests/support/server-entry.ts", {
+      "virtual:react-router/server-build": "export const routes = {};",
+      ...stubs,
+    });
+    serverEntries.set(key, entry);
+  }
+  return entry;
 }
 
 /** The real request context for `request`, as `server.ts` builds it. */
@@ -209,8 +218,11 @@ export async function createTestContext(
 }
 
 /** Sends `request` through the worker's fetch handler (`server.ts`). */
-export async function serverFetch(request: Request): Promise<Response> {
-  const { server } = await loadServerEntry();
+export async function serverFetch(
+  request: Request,
+  stubs?: Record<string, string>,
+): Promise<Response> {
+  const { server } = await loadServerEntry(stubs);
   const restoreCaches = installWorkerCaches();
   try {
     return await server.fetch(request, TEST_ENV, TEST_EXECUTION_CONTEXT);

@@ -76,9 +76,14 @@ export const meta = ({ matches }: MetaArgs<typeof loader>) => {
   return seoMetaFromMatches(matches);
 };
 export default function AllProducts() {
-  const { dataSearch } = useLoaderData<typeof loader>();
+  const { products, dataSearch } = useLoaderData<typeof loader>();
   return (
-    <CollectionBrowseProvider handle="all-products" dataSearch={dataSearch}>
+    <CollectionBrowseProvider
+      id={null}
+      handle="all-products"
+      productsCount={products.nodes.length}
+      dataSearch={dataSearch}
+    >
       <WeaverseContent />
     </CollectionBrowseProvider>
   );

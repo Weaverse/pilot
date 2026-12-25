@@ -7,7 +7,6 @@ import {
   type SearchViewPayload,
 } from "@shopify/hydrogen";
 import {
-  CollectionView as ShopifyCollectionView,
   ProductView as ShopifyProductView,
   useCartAnalytics,
 } from "@shopify/hydrogen/react";
@@ -22,10 +21,11 @@ import type { CartData } from "~/components/cart/cart-store";
  * They replace classic Hydrogen's `<Analytics.ProductView>`,
  * `<Analytics.CollectionView>`, `<Analytics.SearchView>` and
  * `<Analytics.CartView>`. Every consumer (Shopify, GTM) receives them through
- * a bus destination, gated by consent. The product and collection views also
- * render Hydrogen's `<ProductView>`/`<CollectionView>` elements for Shopify's
- * Standard Events (`shopify:product:view`, `shopify:collection:view`), a
- * separate transport that apps listen to on `document`.
+ * a bus destination, gated by consent. Shopify's Standard Events are a separate
+ * transport that apps listen to on `document`: the product view also renders
+ * Hydrogen's `<ProductView>` element for `shopify:product:view`, and
+ * `CollectionBrowseProvider` sends `shopify:collection:view` and
+ * `shopify:collection:update`.
  */
 
 /**
@@ -72,13 +72,14 @@ export function ProductView({
 }
 
 /**
- * The collection's product count for `shopify:collection:view`, as Liquid's
+ * The collection's product count for Shopify's collection events, as Liquid's
  * `collection.products_count` reports it: products matching the active
- * filters. The Storefront API has no count field, so it is the sum of the
- * availability filter's value counts (in stock + out of stock), or only the
- * active ones when the shopper filters by availability: a facet's counts
- * don't narrow to its own selection. Without that filter, it falls back to
- * the products loaded on this page.
+ * filters, so an update event shows how far a filter narrowed the results. The
+ * Storefront API has no count field, so it is the sum of the availability
+ * filter's value counts (in stock + out of stock), or only the active ones
+ * when the shopper filters by availability: a facet's counts don't narrow to
+ * its own selection. Without that filter, it falls back to the products loaded
+ * on this page.
  */
 export function collectionProductsCount(
   products: {
@@ -105,22 +106,15 @@ export function collectionProductsCount(
 
 /**
  * Publishes `collection_viewed` to the bus once per collection (not on
- * filter, sort or pagination), and renders Hydrogen's `<CollectionView>`,
- * which sends Shopify's `shopify:collection:view` Standard Event.
+ * filter, sort or pagination).
  */
 export function CollectionView({
   collection,
-  productsCount,
-}: Pick<CollectionViewPayload, "collection"> & { productsCount: number }) {
+}: Pick<CollectionViewPayload, "collection">) {
   usePublishOnChange(collection.handle, () =>
     getBus()?.publish(AnalyticsEvent.COLLECTION_VIEWED, { collection }),
   );
-  return (
-    <ShopifyCollectionView
-      collection={collection}
-      productsCount={productsCount}
-    />
-  );
+  return null;
 }
 
 export function SearchView({

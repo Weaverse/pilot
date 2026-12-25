@@ -86,6 +86,10 @@ Crawl-delay: 1
 /**
  * This function generates disallow rules that generally follow what Shopify's
  * Online Store has as defaults for their robots.txt
+ *
+ * App proxy pages (`/apps/*`, `/a/*`, `/community/*`, `/tools/*`) stay
+ * crawlable, as on the Online Store: store locators and forums live there.
+ * When an enabled app serves private or duplicate pages, add a rule for them.
  */
 function generalDisallowRules({
   shopId,
