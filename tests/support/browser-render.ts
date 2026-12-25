@@ -80,6 +80,7 @@ export async function apiRequestsFrom({
   rootData,
   wrapInTranslationProvider = true,
   click,
+  modules = {},
 }: {
   entry: string;
   exportName: string;
@@ -92,6 +93,8 @@ export async function apiRequestsFrom({
    * opened. Each click waits until its target is enabled.
    */
   click?: string | string[];
+  /** Sources of the modules the page imports from a CDN, by URL. */
+  modules?: Record<string, string>;
 }): Promise<string[]> {
   const theme = {
     pcardEnableQuickShop: true,
@@ -188,6 +191,14 @@ export async function apiRequestsFrom({
     const page = await context.newPage();
     await page.route("**/*", (route) => {
       const url = new URL(route.request().url());
+      if (modules[url.href] !== undefined) {
+        return route.fulfill({
+          status: 200,
+          contentType: "text/javascript",
+          headers: { "access-control-allow-origin": "*" },
+          body: modules[url.href],
+        });
+      }
       if (url.pathname.includes("/api/")) {
         requested.push(url.pathname + url.search);
         return route.fulfill({

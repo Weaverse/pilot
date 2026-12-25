@@ -149,16 +149,17 @@ export default function Collection() {
     useLoaderData<typeof loader>();
   return (
     <CollectionBrowseProvider
+      id={collection.id}
       handle={collection.handle}
+      productsCount={collectionProductsCount(
+        collection.products,
+        appliedFilters.map(({ filter }) => filter),
+      )}
       dataSearch={dataSearch}
     >
       <WeaverseContent />
       <CollectionView
         collection={{ id: collection.id, handle: collection.handle }}
-        productsCount={collectionProductsCount(
-          collection.products,
-          appliedFilters.map(({ filter }) => filter),
-        )}
       />
     </CollectionBrowseProvider>
   );
