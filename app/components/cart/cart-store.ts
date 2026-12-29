@@ -1,10 +1,17 @@
 import type { CartDataFromHandlers } from "@shopify/hydrogen";
 import { createCartComponents } from "@shopify/hydrogen/react";
 import type { cartHandlers } from "~/.server/cart";
+import { createCartRequestQueue } from "~/utils/cart-request-queue";
 
 /** The cart as Pilot's cart query returns it (Hydrogen's fields + `CartFragment`). */
 export type CartData = CartDataFromHandlers<typeof cartHandlers>;
 export type CartLineData = CartData["lines"]["nodes"][number];
+
+// Hydrogen sends cart changes with the global `fetch` and has no option for
+// another one, so the queue wraps it. Every other request passes through.
+if (typeof window !== "undefined") {
+  window.fetch = createCartRequestQueue(window.fetch.bind(window));
+}
 
 /**
  * Hydrogen's cart store bindings, typed with Pilot's cart fragment.
