@@ -8,6 +8,7 @@ import { useLoaderData } from "react-router";
 import { AddToCartButton } from "~/components/product/add-to-cart-button";
 import { ProductShopPayButton } from "~/components/product/shop-pay-button";
 import { useSelectedVariant } from "~/components/product/product-form";
+import { useMergedRefs } from "~/hooks/use-merged-refs";
 import type { loader as productRouteLoader } from "~/routes/products/product";
 import { useProductQuantity } from "../product-quantity-selector";
 import { StickyATCBar } from "./sticky-atc-bar";
@@ -46,6 +47,7 @@ export default function ProductATCButtons(props: ProductATCButtonsProps) {
   const { quantity } = useProductQuantity(product?.id);
   const { setInView, setScrolledPast } = useATCVisibilityStore();
   const { ref: inViewRef, inView, entry } = useInView({ threshold: 0 });
+  const setRefs = useMergedRefs(weaverseRef, inViewRef);
 
   useEffect(() => {
     setInView(inView);
@@ -67,19 +69,7 @@ export default function ProductATCButtons(props: ProductATCButtonsProps) {
   }
 
   return (
-    <div
-      {...rest}
-      ref={(node) => {
-        inViewRef(node);
-        if (typeof weaverseRef === "function") {
-          weaverseRef(node);
-        } else if (weaverseRef) {
-          (weaverseRef as React.RefObject<HTMLDivElement | null>).current =
-            node;
-        }
-      }}
-      className="space-y-2 empty:hidden"
-    >
+    <div {...rest} ref={setRefs} className="space-y-2 empty:hidden">
       <AddToCartButton
         product={product}
         quantity={quantity}

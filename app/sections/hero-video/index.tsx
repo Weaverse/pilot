@@ -6,6 +6,7 @@ import { useInView } from "react-intersection-observer";
 import { Icon } from "~/components/icon";
 import { Overlay } from "~/components/overlay";
 import { ScrollReveal } from "~/components/scroll-reveal";
+import { useMergedRefs } from "~/hooks/use-merged-refs";
 import { variants } from "./styles";
 import { type HeroVideoProps, SECTION_HEIGHTS } from "./types";
 
@@ -78,14 +79,7 @@ export default function HeroVideo(props: HeroVideoProps) {
     triggerOnce: true,
   });
 
-  const setRefs = (node: HTMLElement) => {
-    inViewRef(node);
-    if (typeof ref === "function") {
-      ref(node);
-    } else if (ref && "current" in ref) {
-      ref.current = node;
-    }
-  };
+  const setRefs = useMergedRefs(ref, inViewRef);
 
   /**
    * Force muted + inline playback on the lazily-mounted <video> — required for

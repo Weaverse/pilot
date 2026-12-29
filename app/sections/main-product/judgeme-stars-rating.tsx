@@ -8,6 +8,7 @@ import { useInView } from "react-intersection-observer";
 import { useLoaderData } from "react-router";
 import { Skeleton } from "~/components/skeleton";
 import { StarRating } from "~/components/star-rating";
+import { useMergedRefs } from "~/hooks/use-merged-refs";
 import { usePrefixPathWithLocale } from "~/hooks/use-prefix-path-with-locale";
 import type { loader as productRouteLoader } from "~/routes/products/product";
 import type { JudgemeStarsRatingData } from "~/types/judgeme";
@@ -52,14 +53,7 @@ export default function JudgemeStarsRating(props: JudgemeStarsRatingProps) {
 
   const { ref: inViewRef, inView } = useInView({ triggerOnce: true });
 
-  const setRefs = (node: HTMLDivElement) => {
-    if (ref && typeof ref === "object") {
-      ref.current = node;
-    } else if (typeof ref === "function") {
-      ref(node);
-    }
-    inViewRef(node);
-  };
+  const setRefs = useMergedRefs(ref, inViewRef);
 
   // Fetch only when product handle visibility changes.
   useEffect(() => {
