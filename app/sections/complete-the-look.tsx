@@ -27,7 +27,8 @@ export default function CompleteTheLook(props: CompleteTheLookProps) {
 
   return (
     <Suspense>
-      <Await resolve={complementary} errorElement={null}>
+      {/* Not `null`: React Router throws when `errorElement` is falsy. */}
+      <Await resolve={complementary} errorElement={<></>}>
         {(products) => {
           let nodes = products?.nodes.slice(0, productsCount) ?? [];
           if (!nodes.length && !isDesignMode) {

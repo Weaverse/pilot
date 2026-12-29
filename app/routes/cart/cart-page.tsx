@@ -61,7 +61,9 @@ export default function CartRoute() {
         <CartView cart={storeCart} ready={!loading} />
       </Section>
       <Suspense fallback={null}>
-        <Await resolve={featuredProducts}>
+        {/* Without the suggestions the cart must still render. `null` would not
+            do: React Router throws when `errorElement` is falsy. */}
+        <Await resolve={featuredProducts} errorElement={<></>}>
           {({ featuredProducts: products }) => {
             if (!products?.nodes?.length) {
               return null;
