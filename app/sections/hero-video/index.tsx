@@ -6,7 +6,6 @@ import { useInView } from "react-intersection-observer";
 import { Icon } from "~/components/icon";
 import { Overlay } from "~/components/overlay";
 import { ScrollReveal } from "~/components/scroll-reveal";
-import { useMergedRefs } from "~/hooks/use-merged-refs";
 import { variants } from "./styles";
 import { type HeroVideoProps, SECTION_HEIGHTS } from "./types";
 
@@ -37,7 +36,6 @@ export default function HeroVideo(props: HeroVideoProps) {
     ...rest
   } = props;
 
-  const containerRef = useRef<HTMLDivElement>(null);
   const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [playing, setPlaying] = useState(autoplay !== false);
   const [hovered, setHovered] = useState(false);
@@ -75,11 +73,13 @@ export default function HeroVideo(props: HeroVideoProps) {
     "--gap-mobile": (gap ?? 0) <= 20 ? `${gap ?? 0}px` : `${(gap ?? 0) / 2}px`,
   } as CSSProperties;
 
-  const { ref: inViewRef, inView } = useInView({
+  const {
+    ref: inViewRef,
+    inView,
+    entry,
+  } = useInView({
     triggerOnce: true,
   });
-
-  const setRefs = useMergedRefs(ref, inViewRef);
 
   /**
    * Force muted + inline playback on the lazily-mounted <video> — required for
@@ -89,15 +89,15 @@ export default function HeroVideo(props: HeroVideoProps) {
    * it (`object-cover`), so there is no measure→resize feedback loop.
    */
   useEffect(() => {
-    if (!isBrowser || !inView || !containerRef.current) {
+    const container = entry?.target;
+    if (!isBrowser || !inView || !container) {
       return;
     }
-    const container = containerRef.current;
     let pollId: ReturnType<typeof setInterval> | null = null;
     let attempts = 0;
 
     function configure() {
-      const mediaEl = container.querySelector("video");
+      const mediaEl = container?.querySelector("video");
       if (!mediaEl) {
         // Lazy player chunk / iframe embed not a <video> — retry briefly.
         attempts += 1;
@@ -159,13 +159,13 @@ export default function HeroVideo(props: HeroVideoProps) {
   return (
     <ScrollReveal
       as="section"
-      ref={setRefs}
+      ref={ref}
       {...rest}
       className="relative h-full w-full overflow-hidden"
       style={sectionStyle}
     >
       <div
-        ref={containerRef}
+        ref={inViewRef}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         className={clsx(

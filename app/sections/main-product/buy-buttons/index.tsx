@@ -8,7 +8,6 @@ import { useLoaderData } from "react-router";
 import { AddToCartButton } from "~/components/product/add-to-cart-button";
 import { ProductShopPayButton } from "~/components/product/shop-pay-button";
 import { useSelectedVariant } from "~/components/product/product-form";
-import { useMergedRefs } from "~/hooks/use-merged-refs";
 import type { loader as productRouteLoader } from "~/routes/products/product";
 import { useProductQuantity } from "../product-quantity-selector";
 import { StickyATCBar } from "./sticky-atc-bar";
@@ -47,15 +46,26 @@ export default function ProductATCButtons(props: ProductATCButtonsProps) {
   const { quantity } = useProductQuantity(product?.id);
   const { setInView, setScrolledPast } = useATCVisibilityStore();
   const { ref: inViewRef, inView, entry } = useInView({ threshold: 0 });
-  const setRefs = useMergedRefs(weaverseRef, inViewRef);
 
   useEffect(() => {
     setInView(inView);
-    if (!inView && entry) {
-      // Element is above viewport when its bottom edge is above the viewport top
-      setScrolledPast(entry.boundingClientRect.bottom < 0);
+  }, [inView, setInView]);
+
+  // The observer reports nothing when the page jumps over the buttons, such as
+  // straight back to the top, so their position is read while the page scrolls.
+  const buttons = entry?.target;
+  useEffect(() => {
+    if (!buttons) return;
+    function updateScrolledPast() {
+      const scrolledPast = buttons.getBoundingClientRect().bottom < 0;
+      if (scrolledPast !== useATCVisibilityStore.getState().scrolledPast) {
+        setScrolledPast(scrolledPast);
+      }
     }
-  }, [inView, entry, setInView, setScrolledPast]);
+    updateScrolledPast();
+    window.addEventListener("scroll", updateScrolledPast, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrolledPast);
+  }, [buttons, setScrolledPast]);
 
   const selectedVariant = useSelectedVariant(product);
 
@@ -69,31 +79,33 @@ export default function ProductATCButtons(props: ProductATCButtonsProps) {
   }
 
   return (
-    <div {...rest} ref={setRefs} className="space-y-2 empty:hidden">
-      <AddToCartButton
-        product={product}
-        quantity={quantity}
-        data-test="add-to-cart"
-        className="w-full"
-        style={{ textTransform: textCasing }}
-      >
-        {atcButtonText}
-      </AddToCartButton>
-      {showShopPayButton && selectedVariant?.availableForSale && (
-        <ProductShopPayButton
+    <div {...rest} ref={weaverseRef}>
+      <div ref={inViewRef} className="space-y-2">
+        <AddToCartButton
           product={product}
-          width="100%"
-          variants={[{ id: selectedVariant.id, quantity }]}
-        />
-      )}
-      {showStickyBar && (
-        <StickyATCBar
-          addToCartText={addToCartText}
-          addBundleToCartText={addBundleToCartText}
-          barWidth={stickyBarWidth}
-          showImage={showStickyBarImage}
-        />
-      )}
+          quantity={quantity}
+          data-test="add-to-cart"
+          className="w-full"
+          style={{ textTransform: textCasing }}
+        >
+          {atcButtonText}
+        </AddToCartButton>
+        {showShopPayButton && selectedVariant?.availableForSale && (
+          <ProductShopPayButton
+            product={product}
+            width="100%"
+            variants={[{ id: selectedVariant.id, quantity }]}
+          />
+        )}
+        {showStickyBar && (
+          <StickyATCBar
+            addToCartText={addToCartText}
+            addBundleToCartText={addBundleToCartText}
+            barWidth={stickyBarWidth}
+            showImage={showStickyBarImage}
+          />
+        )}
+      </div>
     </div>
   );
 }

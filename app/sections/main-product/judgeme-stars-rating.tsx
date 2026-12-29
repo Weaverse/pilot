@@ -8,7 +8,6 @@ import { useInView } from "react-intersection-observer";
 import { useLoaderData } from "react-router";
 import { Skeleton } from "~/components/skeleton";
 import { StarRating } from "~/components/star-rating";
-import { useMergedRefs } from "~/hooks/use-merged-refs";
 import { usePrefixPathWithLocale } from "~/hooks/use-prefix-path-with-locale";
 import type { loader as productRouteLoader } from "~/routes/products/product";
 import type { JudgemeStarsRatingData } from "~/types/judgeme";
@@ -53,8 +52,6 @@ export default function JudgemeStarsRating(props: JudgemeStarsRatingProps) {
 
   const { ref: inViewRef, inView } = useInView({ triggerOnce: true });
 
-  const setRefs = useMergedRefs(ref, inViewRef);
-
   // Fetch only when product handle visibility changes.
   useEffect(() => {
     if (!(handle && inView)) {
@@ -92,8 +89,8 @@ export default function JudgemeStarsRating(props: JudgemeStarsRatingProps) {
 
   if (status === "idle" || status === "loading") {
     return (
-      <div {...rest} ref={setRefs} className="flex">
-        <div className="inline-flex items-center gap-1">
+      <div {...rest} ref={ref} className="flex">
+        <div ref={inViewRef} className="inline-flex items-center gap-1">
           <Skeleton className="h-4 w-20 rounded-md" />
           <Skeleton className="h-4 w-8 rounded-md" />
         </div>

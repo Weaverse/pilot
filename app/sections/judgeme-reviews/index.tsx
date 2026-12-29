@@ -3,7 +3,6 @@ import { useEffect, useRef } from "react";
 import { useInView } from "react-intersection-observer";
 import { useLoaderData } from "react-router";
 import { layoutInputs, Section, type SectionProps } from "~/components/section";
-import { useMergedRefs } from "~/hooks/use-merged-refs";
 import { usePrefixPathWithLocale } from "~/hooks/use-prefix-path-with-locale";
 import type { loader as productRouteLoader } from "~/routes/products/product";
 import type { JudgemeReviewsData } from "~/types/judgeme";
@@ -26,8 +25,6 @@ export default function JudgemeReviewSection(props: JudgemeReviewSectionProps) {
   const { ref: inViewRef, inView } = useInView({
     triggerOnce: true,
   });
-
-  const setRefs = useMergedRefs(ref, inViewRef);
 
   // Fetch when product handle, view state, or paging changes.
   useEffect(() => {
@@ -104,7 +101,7 @@ export default function JudgemeReviewSection(props: JudgemeReviewSectionProps) {
   }
 
   return (
-    <div ref={setRefs}>
+    <div ref={inViewRef}>
       <Section as="div" ref={ref} {...rest} overflow="unset" id={sectionId}>
         {children}
       </Section>
