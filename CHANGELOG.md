@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026.12.29
+
+- [breaking] Upgrade Vite+ to 1.11.1 (Vite 8.4.4) and `tsrs` to 7.1.0. Forks need `**/.server/**/*` in the `include` list of `tsconfig.json`, or `npm run build` fails to resolve `~/` imports. Only one `vp dev` can run per project, so stop `npm run dev` before `npm run dev:https` (#320)
+- [breaking] `CollectionBrowseProvider` requires `id` and `productsCount`, and `CollectionView` no longer accepts `productsCount`. Forks that render Hydrogen's `CollectionView` on the same page need to remove it, or the view event is sent twice (#334)
+- [breaking] Hydrogen answers `/discount/{code}` before React Router, so `app/routes/others/discount-code.tsx` is removed and a customized copy no longer runs. A link adds its code to the codes already in the cart instead of replacing them, and its redirect stays in the link's market (#319)
+- [feat] Shopify app proxy URLs (`/apps/*`, `/a/*`, `/community/*`, `/tools/*`) can be served on the storefront. Off by default: list the prefixes your apps use in `app/utils/app-proxy-config.ts` (#334)
+- [feat] Collection pages and `/products` send Shopify's `shopify:collection:update` event on every filter and sort change, and `/products` also sends `shopify:collection:view` (#334)
+- [fix] Sorting and filtering work again on collection pages and `/products`. The first parameter in the URL was ignored since 2026.12.8. Forks based on 2026.12.8 or 2026.12.23 need the change in `app/components/product-grid/collection-browse.tsx` (#322)
+- [fix] One Back returns to the unfiltered listing after several filter and sort changes, and keeps the products loaded by scrolling (#334)
+- [fix] Product cards and the cart page fit a phone's screen (#333)
+- [fix] Upgrade `@shopify/hydrogen` to 2026.10.5, `@weaverse/hydrogen` to 6.11.0 and React Router to 8.5.5. `shopify:page:view` no longer fires when only the variant, filter, sort or page changes, so page view counts can drop (#319)
+
 ## 2026.12.23
 
 - [breaking] Theme text is read only from translations. Badge, quick shop, footer and announcement bar text saved in the old theme settings no longer shows, and Pilot's default text appears instead, including the demo email, address and copyright. Publish your text in the Translation Manager before deploying: see [the upgrade guide](.guides/theme-upgrades/move-theme-text-to-translation-manager.md). The unused Hotspots `description` and Blogs `layout` props are removed (#298)
