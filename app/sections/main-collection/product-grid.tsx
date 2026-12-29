@@ -1,9 +1,14 @@
-import { getFilterRemovalUrl } from "@shopify/hydrogen";
-import { useCollection } from "@shopify/hydrogen/react";
+import {
+  filterEquals,
+  getFilterRemovalUrl,
+  type ProductFilter,
+} from "@shopify/hydrogen";
+import { useCollection, useCollectionActions } from "@shopify/hydrogen/react";
 import {
   createSchema,
   type WeaverseComponentProps,
 } from "@weaverse/hydrogen/react-router";
+import type { MouseEvent } from "react";
 import { useInView } from "react-intersection-observer";
 import { useLoaderData, useLocation, useSearchParams } from "react-router";
 import type { CollectionQuery } from "~/routes/collections/collection-query";
@@ -50,6 +55,30 @@ function ProductGrid(props: ProductGridProps) {
   const isInfiniteScroll = loadMoreBehavior === "infinite-scroll";
   // Stale products stay visible while new filters or sort load.
   const isBrowsing = useCollection((state) => state.status === "loading");
+  const activeFilters = useCollection((state) => state.filters);
+  const { toggleFilter, reset } = useCollectionActions();
+
+  // Removing filters goes through the store, which sends Shopify's collection
+  // update event. The links' URLs still serve new tabs and pages without
+  // JavaScript. Like the links, both add a history entry, so Back restores
+  // what was removed.
+  function handleFilterRemove(event: MouseEvent, filter: ProductFilter) {
+    if (!isPlainClick(event)) return;
+    event.preventDefault();
+    // The chip stays until the new products load; a second click must not
+    // toggle the filter back on.
+    if (activeFilters.some((active) => filterEquals(active, filter))) {
+      toggleFilter(filter, { history: "push" });
+    }
+  }
+
+  function handleClearAll(event: MouseEvent) {
+    if (!isPlainClick(event)) return;
+    event.preventDefault();
+    if (activeFilters.length > 0) {
+      reset({ history: "push" });
+    }
+  }
 
   return (
     <div
@@ -72,6 +101,7 @@ function ProductGrid(props: ProductGridProps) {
                   className="border-line-subtle hover:border-line items-center gap-2 border px-2 py-1"
                   variant="custom"
                   preventScrollReset
+                  onClick={(event) => handleFilterRemove(event, filter.filter)}
                 >
                   <span>{label}</span>
                   <Icon name="x" className="h-4 w-4" />
@@ -85,6 +115,7 @@ function ProductGrid(props: ProductGridProps) {
               variant="underline"
               aria-label="Clear all applied filters"
               preventScrollReset
+              onClick={handleClearAll}
             >
               Clear all filters
             </Link>
@@ -140,6 +171,14 @@ function ProductGrid(props: ProductGridProps) {
         </div>
       )}
     </div>
+  );
+}
+
+/** A click that would navigate this tab, not open a new tab or window. */
+function isPlainClick(event: MouseEvent) {
+  return (
+    event.button === 0 &&
+    !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
   );
 }
 
