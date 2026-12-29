@@ -1,6 +1,18 @@
 import { expect, test } from "@playwright/test";
 import { createCartRequestQueue } from "../../app/utils/cart-request-queue";
 
+const ORIGIN = "https://shop.example";
+
+test.beforeAll(() => {
+  Object.assign(globalThis, {
+    window: { location: { origin: ORIGIN, href: `${ORIGIN}/products/a` } },
+  });
+});
+
+test.afterAll(() => {
+  Reflect.deleteProperty(globalThis, "window");
+});
+
 /** A `fetch` whose cart answers wait until the test releases them. */
 function controlledFetch() {
   const sent: string[] = [];
@@ -11,7 +23,8 @@ function controlledFetch() {
       release.push(() => resolve(new Response("{}")));
     });
   }) as typeof fetch;
-  return { sent, release, queued: createCartRequestQueue(send) };
+  const { fetch: queued, flush } = createCartRequestQueue(send);
+  return { sent, release, queued, flush };
 }
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
@@ -61,7 +74,7 @@ test("a change that was sent is waited for after the store aborts it", async () 
 
 test("a failed change doesn't block the next one", async () => {
   let calls = 0;
-  const queued = createCartRequestQueue((async () => {
+  const { fetch: queued } = createCartRequestQueue((async () => {
     calls += 1;
     if (calls === 1) throw new TypeError("offline");
     return new Response("{}");
@@ -77,4 +90,45 @@ test("cart reads and other requests don't wait", async () => {
   queued("/api/klaviyo", change("email"));
   await settle();
   expect(sent).toEqual(["read", "email", "2"]);
+});
+
+test("other sites and app proxy paths that end in /api/cart don't wait", async () => {
+  const { sent, queued } = controlledFetch();
+  queued("/api/cart", change("2"));
+  queued("https://other.example/api/cart", change("other"));
+  queued("/apps/vendor/api/cart", change("app"));
+  await settle();
+  expect(sent).toEqual(["other", "app", "2"]);
+});
+
+test("leaving the page sends the waiting changes at once, except replaced ones", async () => {
+  const { sent, queued, flush } = controlledFetch();
+  const replaced = new AbortController();
+  queued("/api/cart", change("2"));
+  queued("/api/cart", change("3", replaced.signal)).catch(() => {});
+  queued("/api/cart", change("4"));
+  await settle();
+  replaced.abort();
+  expect(sent).toEqual(["2"]);
+  flush();
+  await settle();
+  expect(sent).toEqual(["2", "4"]);
+});
+
+test("a Request that was aborted while it waited is never sent", async () => {
+  const { sent, release, queued } = controlledFetch();
+  const controller = new AbortController();
+  queued("/api/cart", change("2"));
+  const request = queued(
+    new Request(`${ORIGIN}/api/cart`, {
+      method: "POST",
+      signal: controller.signal,
+    }),
+  );
+  controller.abort();
+  await expect(request).rejects.toThrow();
+  await settle();
+  release[0]();
+  await settle();
+  expect(sent).toEqual(["2"]);
 });

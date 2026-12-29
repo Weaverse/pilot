@@ -10,7 +10,11 @@ export type CartLineData = CartData["lines"]["nodes"][number];
 // Hydrogen sends cart changes with the global `fetch` and has no option for
 // another one, so the queue wraps it. Every other request passes through.
 if (typeof window !== "undefined") {
-  window.fetch = createCartRequestQueue(window.fetch.bind(window));
+  const cartRequests = createCartRequestQueue(window.fetch.bind(window));
+  window.fetch = cartRequests.fetch;
+  // iOS Safari has no reliable `beforeunload`.
+  window.addEventListener("beforeunload", cartRequests.flush);
+  window.addEventListener("pagehide", cartRequests.flush);
 }
 
 /**
