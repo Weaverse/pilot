@@ -104,6 +104,7 @@ Routes are defined in `app/routes.ts` using React Router 8's programmatic routin
 
 - **Weaverse**: Visual page builder - sections must be registered in `/app/weaverse/components.ts`
 - **Collection filters and sort**: `CollectionBrowseProvider` (`app/components/product-grid/collection-browse.tsx`) owns the URL, the history entries (the first change adds one, later ones replace it) and Shopify's `shopify:collection:view`/`shopify:collection:update` events. Change filters through `useCollectionActions()`; a plain link to a filtered URL sends no update event. `CollectionView` only publishes `collection_viewed` to the analytics bus
+- **Shopify chat (Inbox)**: `<ShopifyScripts inbox>` and `<shopify-chat>` (`app/components/shopify-inbox.tsx`), off until the merchant turns on "Enable Shopify chat" in the theme settings. Render `ShopifyInboxOverlayGuard` in every new dialog or drawer so the chat can't cover it. See [`.weaverse/docs/shopify-inbox.md`](.weaverse/docs/shopify-inbox.md)
 - **Judge.me**: Product reviews integration via utilities in `/app/utils/judgeme.ts`
 - **Combined Listings**: Option values that belong to another product of a listing link to that product (`app/components/product/product-option-values.tsx`); filtering and grouping listings is a docs cookbook, not built in
 - **Customer Accounts**: New Shopify Customer Account API support (OAuth-based)

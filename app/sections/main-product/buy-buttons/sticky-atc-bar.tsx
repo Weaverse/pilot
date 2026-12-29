@@ -22,6 +22,23 @@ interface StickyATCBarProps {
 // Mobile breakpoint (matches Tailwind's md breakpoint)
 const MOBILE_BREAKPOINT = 768;
 
+/**
+ * Keeps `--sticky-atc-height` on `<html>` equal to the bar's height, which grows
+ * when a long title or variant wraps. `app/styles/app.css` places the chat
+ * button above the bar with it.
+ */
+function trackBarHeight(bar: HTMLDivElement) {
+  const { style } = document.documentElement;
+  const observer = new ResizeObserver(() => {
+    style.setProperty("--sticky-atc-height", `${bar.offsetHeight}px`);
+  });
+  observer.observe(bar, { box: "border-box" });
+  return () => {
+    observer.disconnect();
+    style.removeProperty("--sticky-atc-height");
+  };
+}
+
 export function StickyATCBar({
   addToCartText = "Add to cart",
   addBundleToCartText = "Add bundle to cart",
@@ -101,6 +118,8 @@ export function StickyATCBar({
       <Dialog.Portal forceMount>
         <Dialog.Content
           forceMount
+          ref={trackBarHeight}
+          data-sticky-atc
           onInteractOutside={(e) => e.preventDefault()}
           onCloseAutoFocus={(e) => e.preventDefault()}
           className={cn(

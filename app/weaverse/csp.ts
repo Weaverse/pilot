@@ -18,6 +18,9 @@ const THEME_SOURCES = [
   "cdn.jsdelivr.net",
 ];
 
+/** Shopify Inbox's chat window, which Hydrogen's default policy doesn't list. */
+const SHOPIFY_CHAT_FRAME = "https://storefront-agent-server.shopify.ai";
+
 /**
  * Pilot's additions to Hydrogen's default policy; each array extends
  * Hydrogen's default for that directive. Merchant uploads are served from
@@ -27,7 +30,7 @@ const THEME_DIRECTIVES = {
   defaultSrc: THEME_SOURCES,
   imgSrc: THEME_SOURCES,
   mediaSrc: THEME_SOURCES,
-  frameSrc: THEME_SOURCES,
+  frameSrc: [...THEME_SOURCES, SHOPIFY_CHAT_FRAME],
   connectSrc: ["vimeo.com", "*.google-analytics.com"],
   styleSrc: ["https://fonts.googleapis.com"],
   // Google Fonts stylesheets (added by third-party widgets) load their font

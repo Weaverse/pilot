@@ -40,3 +40,9 @@ test("Shopify videos on the store's own domain are allowed media", () => {
     "https://checkout.example.com",
   );
 });
+
+test("Shopify Inbox's chat window can load", () => {
+  const { frameSrc } = getCspDirectives(new Request(STOREFRONT));
+
+  expect(frameSrc).toContain("https://storefront-agent-server.shopify.ai");
+});

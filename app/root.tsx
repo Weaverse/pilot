@@ -47,7 +47,6 @@ import { NotFound } from "./components/root/not-found";
 import { ShopifyInbox, ShopifyInboxLauncher } from "./components/shopify-inbox";
 import styles from "./styles/app.css?url";
 import { rootHeaders } from "./utils/cache";
-import { getPublicEnv } from "./utils/env";
 import { DEFAULT_LOCALE } from "./utils/locale";
 import { cdnSize } from "./utils/pwa";
 import { routeTemplates } from "./utils/route-templates";
@@ -90,7 +89,6 @@ export async function loader(args: LoaderFunctionArgs) {
     {
       ...deferredData,
       ...criticalData,
-      publicEnv: getPublicEnv(args.context.env),
     },
     criticalData.themeUnavailable ? { headers: DEGRADED_HEADERS } : undefined,
   );
@@ -144,7 +142,6 @@ export const Layout = withWeaverse(function RootLayout({
   const location = useLocation();
   const navigate = useNavigate();
   const data = useRouteLoaderData<RootLoader>("root");
-  const publicEnv = data?.publicEnv;
   const locale = data?.selectedLocale ?? DEFAULT_LOCALE;
   // Announcement copy is theme content, not a theme setting: it is translated
   // per language in the Translation Manager. `ScrollingAnnouncement` reads the
@@ -156,12 +153,10 @@ export const Layout = withWeaverse(function RootLayout({
     pwaEnabled,
     pwaIcon,
     pwaThemeColor,
+    shopifyChatEnabled,
     shopifyChatPosition,
     shopifyChatVerticalPosition,
     shopifyChatColor,
-    shopifyChatStyle,
-    shopifyChatIcon,
-    shopifyChatText,
     shopifyChatCustomButton,
     shopifyChatCustomButtonLabel,
   } = useThemeSettings<ThemeSettings>();
@@ -218,6 +213,7 @@ export const Layout = withWeaverse(function RootLayout({
             consent={{ mode: data.consent.mode }}
             routes={routeTemplates}
             navigate={navigate}
+            inbox={Boolean(shopifyChatEnabled)}
           />
         ) : null}
         {pwaActive ? (
@@ -303,23 +299,17 @@ export const Layout = withWeaverse(function RootLayout({
         <GlobalLoading />
         <ScrollRestoration />
         <Scripts />
-        {publicEnv?.PUBLIC_SHOPIFY_INBOX_SHOP_ID && (
+        {shopifyChatEnabled && (
           <ShopifyInbox
-            shop={{
-              domain: publicEnv.PUBLIC_STORE_DOMAIN,
-              id: publicEnv.PUBLIC_SHOPIFY_INBOX_SHOP_ID,
-            }}
-            button={{
-              position: shopifyChatPosition,
-              verticalPosition: shopifyChatVerticalPosition,
-              color: shopifyChatColor,
-              style: shopifyChatStyle,
-              icon: shopifyChatIcon,
-              text: shopifyChatText,
-            }}
+            buttonColor={shopifyChatColor}
+            // The offset also moves the chat window, so it applies only with
+            // Shopify's own button.
+            verticalPosition={
+              shopifyChatCustomButton ? "lowest" : shopifyChatVerticalPosition
+            }
           />
         )}
-        {publicEnv?.PUBLIC_SHOPIFY_INBOX_SHOP_ID && shopifyChatCustomButton && (
+        {shopifyChatEnabled && shopifyChatCustomButton && (
           <ShopifyInboxLauncher
             position={shopifyChatPosition}
             label={shopifyChatCustomButtonLabel}
