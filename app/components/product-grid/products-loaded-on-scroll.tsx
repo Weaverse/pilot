@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useNavigate } from "react-router";
+import { useNavigate, useNavigation } from "react-router";
 import type { ProductCardFragment } from "~/graphql/fragments";
 import {
   ProductCard,
@@ -31,6 +31,9 @@ export function ProductsLoadedOnScroll({
   viewContext,
 }: ProductsLoadedOnScrollProps) {
   const navigate = useNavigate();
+  // Loading the next page is a navigation too, so starting it while another one
+  // is on its way (a tapped product, a filter) would cancel that one.
+  const isIdle = useNavigation().state === "idle";
   let setDisplayedCount = useProductGridStore((s) => s.setDisplayedCount);
 
   useEffect(() => {
@@ -38,14 +41,14 @@ export function ProductsLoadedOnScroll({
   }, [nodes.length, setDisplayedCount]);
 
   useEffect(() => {
-    if (inView && hasNextPage) {
+    if (inView && hasNextPage && isIdle) {
       navigate(nextPageUrl, {
         replace: true,
         preventScrollReset: true,
         state,
       });
     }
-  }, [inView, navigate, state, nextPageUrl, hasNextPage]);
+  }, [inView, navigate, state, nextPageUrl, hasNextPage, isIdle]);
 
   return (
     <div
