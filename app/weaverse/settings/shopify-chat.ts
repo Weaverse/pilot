@@ -19,7 +19,7 @@ export const shopifyChatSettings = {
       name: "shopifyChatEnabled",
       defaultValue: false,
       helpText:
-        'Requires the Shopify Inbox app with its agent turned on. In Inbox, turn off "Require sign-in to chat with staff". The chat only works on your live store, not in this preview: publish, then test it there. <a href="https://weaverse.io/docs/hydrogen-integrations/shopify-inbox" target="_blank" rel="noopener noreferrer">Setup guide</a>',
+        'Requires the Shopify Inbox app with its agent turned on. To let signed-out shoppers chat with your staff, turn off "Require sign-in to chat with staff" in Inbox. The chat only works on your live store, not in this preview: publish, then test it there. <a href="https://weaverse.io/docs/hydrogen-integrations/shopify-inbox" target="_blank" rel="noopener noreferrer">Setup guide</a>',
     },
     {
       type: "switch",
