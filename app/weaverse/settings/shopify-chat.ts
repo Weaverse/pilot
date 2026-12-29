@@ -25,9 +25,9 @@ export const shopifyChatSettings = {
       type: "switch",
       label: "Use theme chat button",
       name: "shopifyChatCustomButton",
-      defaultValue: false,
+      defaultValue: true,
       helpText:
-        "Replaces Shopify's chat button with one styled like the rest of your theme. The chat window stays the same.",
+        "Styled like your theme's primary button. Turn off to use Shopify's own button. Both open the same Shopify chat.",
       condition: (theme: ChatSettings) => theme.shopifyChatEnabled === true,
     },
     {
@@ -49,7 +49,7 @@ export const shopifyChatSettings = {
       type: "text",
       label: "Theme button label",
       name: "shopifyChatCustomButtonLabel",
-      defaultValue: "",
+      defaultValue: "Chat with us",
       placeholder: "Chat with us",
       helpText: "Leave empty for an icon-only button.",
       condition: (theme: ChatSettings) =>

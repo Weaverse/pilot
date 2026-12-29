@@ -23,7 +23,12 @@ shopify-chat:not([open]) {
   --shopify-chat-text-color: var(--chat-button-text);
 }
 
-/* Above the sticky "Add to cart" bar, whose button it would cover. */
+/* Above the sticky "Add to cart" bar: Shopify's button would cover the bar's
+ * button, and the bar would cover the theme's chat button. */
+html:has([data-sticky-atc][data-state="open"]) .shopify-inbox-launcher {
+  translate: 0 -120px;
+}
+
 html:has([data-sticky-atc][data-state="open"]) shopify-chat:not([open]) {
   --shopify-chat-activator-offset: max(var(--chat-button-offset), 140px);
 }

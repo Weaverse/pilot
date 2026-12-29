@@ -17,11 +17,13 @@ Shopify's button also shows when the store's chat can't load, so check that the 
 | Setting | Applies to |
 | --- | --- |
 | Enable Shopify chat | Everything below |
-| Use theme chat button | Replaces Shopify's button with one styled like the theme |
-| Theme button position, Theme button label | The theme's button |
+| Use theme chat button | On by default: a button styled like the theme's primary button. Off: Shopify's own button. Both open the same chat |
+| Theme button position, Theme button label | The theme's button. Without a label it shows only an icon |
 | Vertical offset, Button color | Shopify's button, which sits at the bottom center |
 
 Shopify has no supported option for its button's icon, text or horizontal position. The agent itself is set up in the Shopify admin.
+
+While the sticky "Add to cart" bar is open on a product page, either button moves up above it.
 
 ## How it works
 
