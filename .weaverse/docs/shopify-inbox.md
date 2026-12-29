@@ -12,6 +12,10 @@ The chat is **off by default**.
 
 Shopify's button also shows when the store's chat can't load, so check that the chat opens on the live storefront. On a password-protected store the chat window stays empty.
 
+The chat window doesn't load in Weaverse Studio's preview and says "Chat isn't available right now". Shopify only lets it load on the storefront's own domain, so publish and test it on the live store.
+
+The agent can show prices in another currency than the page, for example when a shopper in Vietnam browses the US market. Shopify's chat element doesn't send the page's country or currency.
+
 ## Theme settings
 
 | Setting | Applies to |
