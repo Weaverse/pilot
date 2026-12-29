@@ -1,80 +1,29 @@
-import { useEffect, useLayoutEffect } from "react";
+import { colord } from "colord";
+import { type CSSProperties, useEffect, useLayoutEffect } from "react";
 import { Button } from "~/components/button";
 import { Icon } from "~/components/icon";
 import { cn } from "~/utils/cn";
 
-type ShopifyInboxButton = {
-  /** Button color as a hex value, e.g. `#000000`. */
-  color?: string;
-  style?: "icon" | "text";
-  position?: "bottom_left" | "bottom_right";
-  verticalPosition?: "lowest" | "higher" | "highest";
-  text?:
-    | "chat_with_us"
-    | "assistance"
-    | "contact"
-    | "help"
-    | "support"
-    | "live_chat"
-    | "message_us"
-    | "need_help"
-    | "no_text";
-  icon?:
-    | "chat_bubble"
-    | "agent"
-    | "speech_bubble"
-    | "text_message"
-    | "email"
-    | "hand_wave"
-    | "lifebuoy"
-    | "paper_plane"
-    | "service_bell"
-    | "smiley_face"
-    | "question_mark"
-    | "team"
-    | "no_icon";
+/** The parts of Shopify's `<shopify-chat>` element that the theme uses. */
+type ShopifyChatElement = HTMLElement & {
+  readonly open: boolean;
+  show: () => void;
 };
 
 type ShopifyInboxProps = {
-  /** Store myshopify domain and the Inbox shop id from the app settings. */
-  shop: { domain: string; id: string };
-  /** Chat button appearance. Falls back to `DEFAULT_BUTTON` when omitted. */
-  button?: ShopifyInboxButton;
-  env?: "production" | "development";
-  version?: "V1";
+  /** Background of Shopify's own chat button. */
+  buttonColor?: string;
+  /** Distance of Shopify's own chat button from the bottom of the page. */
+  verticalPosition?: "lowest" | "higher" | "highest";
 };
 
-const DEFAULT_BUTTON: Required<ShopifyInboxButton> = {
-  color: "#000000",
-  style: "icon",
-  position: "bottom_right",
-  verticalPosition: "lowest",
-  text: "chat_with_us",
-  icon: "chat_bubble",
-};
-
-// Shopify's chat loader reads abbreviated query-param keys.
-const BUTTON_PARAM_KEYS: Record<keyof ShopifyInboxButton, string> = {
-  color: "c",
-  style: "s",
-  position: "p",
-  verticalPosition: "vp",
-  text: "t",
-  icon: "i",
-};
-
-// Global, store-agnostic loader. It reads `shop_id`/`shop` from its own
-// `<script>` tag and resolves the store's widget bundle at runtime, so no
-// app-extension UUID/version needs to be hardcoded.
-const LOADER_BASE_URL =
-  "https://cdn.shopify.com/shopifycloud/shopify_chat/storefront";
-
-const SCRIPT_ID = "shopify-inbox";
+const CHAT_TAG = "shopify-chat";
 const HIDDEN_ATTRIBUTE = "data-shopify-inbox-hidden";
-// Set while a theme-owned launcher replaces Shopify's bubble. Styling lives in
-// `app/styles/app.css` because the closed widget host can only be hidden from
-// the light DOM — its launcher sits in a shadow root we must not reach into.
+// Set while a theme-owned launcher replaces Shopify's button, which
+// `app/styles/app.css` then hides.
 const CUSTOM_LAUNCHER_ATTRIBUTE = "data-shopify-inbox-custom-launcher";
+
+const BUTTON_OFFSETS = { lowest: "20px", higher: "80px", highest: "140px" };
 
 // Each mounted overlay owns one token. The widget is shown again only after
 // every owner releases its token, so nested/overlapping dialogs cannot reveal
@@ -84,83 +33,29 @@ const hiddenRequests = new Set<symbol>();
 const useHydrationSafeLayoutEffect =
   typeof document === "undefined" ? useEffect : useLayoutEffect;
 
-// Shopify-internal (undocumented) selectors for the chat launcher; they could
-// change if Shopify updates the chat widget. Before the widget bundle loads the
-// launcher is a `<button>` inside a same-origin `about:blank` iframe; once it
-// loads the launcher is a `[data-spec="toggle-button"]` in the open shadow root
-// of the `<inbox-online-store-chat>` web component.
-const BUBBLE_IFRAME_ID = "dummy-chat-button-iframe";
-const BUBBLE_BUTTON_ID = "dummy-chat-button";
-const WIDGET_TAG = "inbox-online-store-chat";
-const TOGGLE_SELECTOR = '[data-spec="toggle-button"]';
-
 /**
- * Loads the Shopify Inbox (Shopify Chat) widget via the global loader script.
- * Renders nothing unless a shop domain and id are provided, so it degrades
- * gracefully when the store has not configured `PUBLIC_SHOPIFY_INBOX_SHOP_ID`.
+ * Shopify Inbox's chat. `<ShopifyScripts inbox>` in `app/root.tsx` loads the
+ * code of this element, so render it only when that prop is on.
  *
- * The loader is injected on the client only after the window `load` event.
- * Shopify's script assigns `window.onload` and immediately self-invokes it; if
- * it runs before the page finishes loading, the browser fires that handler a
- * second time on the real `load` event, which re-mounts the chat iframe and
- * wipes the freshly rendered button (leaving an empty `#shopify-chat-dummy`,
- * i.e. no visible bubble). Deferring injection until after `load` keeps the
- * handler to a single invocation so the button persists.
- *
- * Note: the widget is blocked by Shopify's bot protection on localhost — verify
- * on a deployed (staging/production) domain.
+ * The code can run before React hydrates and adds its own attributes to the
+ * element, hence `suppressHydrationWarning`.
  */
 export function ShopifyInbox({
-  shop,
-  button,
-  env = "production",
-  version = "V1",
+  buttonColor = "#000000",
+  verticalPosition = "lowest",
 }: ShopifyInboxProps) {
-  const isConfigured = Boolean(shop?.domain && shop?.id);
-
-  let src = "";
-  if (isConfigured) {
-    const mergedButton = { ...DEFAULT_BUTTON, ...button };
-    const params = new URLSearchParams({
-      v: version.replace(/^V/i, ""),
-      api_env: env,
-      shop_id: shop.id,
-      shop: shop.domain,
-    });
-    for (const [key, paramKey] of Object.entries(BUTTON_PARAM_KEYS)) {
-      params.set(paramKey, mergedButton[key as keyof ShopifyInboxButton]);
-    }
-    src = `${LOADER_BASE_URL}/shopifyChat${version}.js?${params}`;
-  }
-
-  useEffect(() => {
-    if (!src) {
-      console.error(
-        "ShopifyInbox: `shop.domain` and `shop.id` are required. Find them in the Shopify Inbox app settings.",
-      );
-      return;
-    }
-
-    function injectLoader() {
-      if (document.getElementById(SCRIPT_ID)) {
-        return;
+  return (
+    <shopify-chat
+      suppressHydrationWarning
+      style={
+        {
+          "--shopify-chat-activator-offset": BUTTON_OFFSETS[verticalPosition],
+          "--chat-button-bg": buttonColor,
+          "--chat-button-text": colord(buttonColor).isDark() ? "#fff" : "#000",
+        } as CSSProperties
       }
-      const script = document.createElement("script");
-      script.id = SCRIPT_ID;
-      script.async = true;
-      script.src = src;
-      document.head.appendChild(script);
-    }
-
-    if (document.readyState === "complete") {
-      injectLoader();
-      return;
-    }
-    window.addEventListener("load", injectLoader, { once: true });
-    return () => window.removeEventListener("load", injectLoader);
-  }, [src]);
-
-  return null;
+    />
+  );
 }
 
 function syncShopifyInboxVisibility() {
@@ -178,9 +73,8 @@ function syncShopifyInboxVisibility() {
  * Hides Shopify Inbox until the returned cleanup function is called.
  *
  * The request is reference-counted, so it is safe for nested or overlapping
- * overlays. It also degrades gracefully when Inbox is not configured or has
- * not mounted yet: CSS keyed by `HIDDEN_ATTRIBUTE` applies when Shopify later
- * injects its placeholder iframe or loaded web component.
+ * overlays. CSS keyed by `HIDDEN_ATTRIBUTE` hides the chat, so it also works
+ * when the chat is turned off or its code loads later.
  */
 export function hideShopifyInbox(): () => void {
   if (typeof document === "undefined") {
@@ -214,55 +108,23 @@ export function ShopifyInboxOverlayGuard() {
 
 /**
  * Opens the Shopify Inbox chat from your own UI (e.g. a "Message us" button).
- * Returns `true` when a launcher was found and clicked, or the chat is already
- * open; `false` otherwise (the widget has not rendered yet, or Inbox is not
- * configured).
- *
- * Handles both widget states with Shopify-internal selectors:
- * 1. Before the widget bundle loads, Shopify renders a placeholder bubble in a
- *    same-origin iframe — clicking it lazy-loads and opens the full widget.
- * 2. Once loaded (e.g. for returning visitors), the widget is an
- *    `<inbox-online-store-chat>` web component whose launcher lives in an open
- *    shadow root. The launcher toggles, so the click is skipped when open.
- *
- * There is no supported Shopify API to send or pre-fill a message from the
- * storefront — the chat composer runs in a Shopify-hosted, cross-origin context
- * — so opening the widget is the only durable programmatic action.
+ * A click before the chat's code has loaded opens it once it has. Returns
+ * `false` when the chat is turned off in the theme settings.
  */
 export function openShopifyInbox(): boolean {
   if (typeof document === "undefined") {
     return false;
   }
-
-  // 1. Placeholder bubble inside the loader's same-origin iframe.
-  const iframe = document.getElementById(
-    BUBBLE_IFRAME_ID,
-  ) as HTMLIFrameElement | null;
-  const bubbleButton =
-    iframe?.contentWindow?.document?.getElementById(BUBBLE_BUTTON_ID);
-  if (bubbleButton) {
-    bubbleButton.click();
-    return true;
+  const chat = document.querySelector<ShopifyChatElement>(CHAT_TAG);
+  if (!chat) {
+    return false;
   }
-
-  // 2. Loaded web component: open it via the launcher in its shadow root,
-  //    unless the chat window is already open (the launcher toggles). The host
-  //    may be visually hidden by the custom-launcher CSS; a programmatic click
-  //    still dispatches, so this works either way.
-  const widget = document.querySelector(WIDGET_TAG);
-  if (widget) {
-    if (widget.getAttribute("is-open") === "true") {
-      return true;
+  customElements.whenDefined(CHAT_TAG).then(() => {
+    if (!chat.open) {
+      chat.show();
     }
-    const launcher =
-      widget.shadowRoot?.querySelector<HTMLElement>(TOGGLE_SELECTOR);
-    if (launcher) {
-      launcher.click();
-      return true;
-    }
-  }
-
-  return false;
+  });
+  return true;
 }
 
 type ShopifyInboxLauncherProps = {
@@ -272,14 +134,9 @@ type ShopifyInboxLauncherProps = {
 };
 
 /**
- * Theme-styled replacement for Shopify's chat bubble.
- *
- * Shopify renders its launcher in a Shopify-hosted frame (before load) or an
- * `<inbox-online-store-chat>` shadow root (after load), so it cannot be
- * restyled — only positioned and recolored via loader params. This renders a
- * button that matches the theme instead, and suppresses Shopify's own launcher
- * while the chat is closed. Once the chat opens, Shopify's widget is revealed
- * again so its launcher can still act as the close control.
+ * Theme-styled replacement for Shopify's chat button, which has few styling
+ * options. Shopify's button is hidden while this one is mounted, and this one
+ * steps aside while the chat is open: the chat has its own close button.
  *
  * Mount this only alongside `<ShopifyInbox>`; it does nothing on its own.
  */

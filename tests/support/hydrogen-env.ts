@@ -24,7 +24,6 @@ export const TEST_ENV: Env = {
   METAOBJECT_COLORS_TYPE: "",
   WEAVERSE_API_KEY: "",
   KLAVIYO_PRIVATE_API_TOKEN: "",
-  PUBLIC_SHOPIFY_INBOX_SHOP_ID: "",
   WEAVERSE_HOST: "https://weaverse.test",
   WEAVERSE_PROJECT_ID: "test-project",
 };

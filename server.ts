@@ -3,6 +3,7 @@ import { createRequestHandler, RouterContextProvider } from "react-router";
 import * as serverBuild from "virtual:react-router/server-build";
 import { appProxyHandlers } from "~/.server/app-proxy";
 import { createPilotCartHandlers } from "~/.server/cart";
+import { withoutMarketInChatPath } from "~/.server/chat-proxy";
 import { createAppContext } from "~/.server/context";
 import {
   getCartHandlers,
@@ -39,7 +40,7 @@ export default {
     executionContext: ExecutionContext,
   ): Promise<Response> {
     try {
-      const request = toPublicRequest(rawRequest);
+      const request = withoutMarketInChatPath(toPublicRequest(rawRequest));
       const url = new URL(request.url);
 
       const method = request.method;
