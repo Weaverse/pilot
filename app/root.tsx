@@ -302,7 +302,11 @@ export const Layout = withWeaverse(function RootLayout({
         {shopifyChatEnabled && (
           <ShopifyInbox
             buttonColor={shopifyChatColor}
-            verticalPosition={shopifyChatVerticalPosition}
+            // The offset also moves the chat window, so it applies only with
+            // Shopify's own button.
+            verticalPosition={
+              shopifyChatCustomButton ? "lowest" : shopifyChatVerticalPosition
+            }
           />
         )}
         {shopifyChatEnabled && shopifyChatCustomButton && (

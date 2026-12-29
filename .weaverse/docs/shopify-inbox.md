@@ -30,7 +30,7 @@ While the sticky "Add to cart" bar is open on a product page, either button move
 - `<ShopifyScripts inbox>` in [`app/root.tsx`](../../app/root.tsx) loads Shopify's code, and `ShopifyInbox` in [`app/components/shopify-inbox.tsx`](../../app/components/shopify-inbox.tsx) renders its `<shopify-chat>` element.
 - The theme uses the element's `show()` method and `open` attribute, its `activator` part, and its `--shopify-chat-*` CSS variables. Shopify has no reference page for them yet, so check them when the chat changes.
 - On market-prefixed pages the chat's requests to the store carry the market, such as `/__shopify/de-de/agent/...`, which many stores answer with a 404. [`app/.server/chat-proxy.ts`](../../app/.server/chat-proxy.ts) drops the market from them.
-- [`app/weaverse/csp.ts`](../../app/weaverse/csp.ts) allows the chat window's origins.
+- [`app/weaverse/csp.ts`](../../app/weaverse/csp.ts) allows the chat window's origin.
 
 ## Opening the chat from a button
 

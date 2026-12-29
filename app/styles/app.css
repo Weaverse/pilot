@@ -26,11 +26,14 @@ shopify-chat:not([open]) {
 /* Above the sticky "Add to cart" bar: Shopify's button would cover the bar's
  * button, and the bar would cover the theme's chat button. */
 html:has([data-sticky-atc][data-state="open"]) .shopify-inbox-launcher {
-  translate: 0 -120px;
+  translate: 0 calc(-1 * var(--sticky-atc-height, 0px));
 }
 
 html:has([data-sticky-atc][data-state="open"]) shopify-chat:not([open]) {
-  --shopify-chat-activator-offset: max(var(--chat-button-offset), 140px);
+  --shopify-chat-activator-offset: max(
+    var(--chat-button-offset),
+    calc(var(--sticky-atc-height, 0px) + 20px)
+  );
 }
 
 shopify-chat::part(activator) {
