@@ -33,6 +33,23 @@ test("an open chat isn't opened again", async () => {
   ).toHaveLength(1);
 });
 
+test("turning the chat on in Studio's preview loads Shopify's code", async () => {
+  const requests = await apiRequestsFrom({
+    entry: "../tests/support/shopify-inbox-probe.tsx",
+    exportName: "LiveToggleProbe",
+    props: {},
+    pathname: "/",
+    wrapInTranslationProvider: false,
+    click: "#enable",
+    modules: {
+      "https://cdn.shopify.com/storefront/web-components/agent.js": `fetch("/api/report?event=loaded");`,
+    },
+  });
+  expect(requests.filter((url) => url.includes("event=loaded"))).toHaveLength(
+    1,
+  );
+});
+
 test("a button does nothing while the chat is off", async () => {
   expect(await reports(["#message-us"], { enabled: false })).toEqual([
     { event: "click", opened: "false" },

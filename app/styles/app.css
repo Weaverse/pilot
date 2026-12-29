@@ -12,12 +12,20 @@ html:has(shopify-chat[open]) .shopify-inbox-launcher {
   display: none !important;
 }
 
+shopify-chat {
+  --shopify-chat-activator-offset: var(--chat-button-offset);
+}
+
 /* Shopify's chat button, while the chat is closed. It stays under Shopify's
  * cookie banner, whose buttons it would cover. */
 shopify-chat:not([open]) {
   --shopify-chat-z-index: 1000;
-  --shopify-chat-bg-color: var(--chat-button-bg);
   --shopify-chat-text-color: var(--chat-button-text);
+}
+
+/* Above the sticky "Add to cart" bar, whose button it would cover. */
+html:has([data-sticky-atc][data-state="open"]) shopify-chat:not([open]) {
+  --shopify-chat-activator-offset: max(var(--chat-button-offset), 140px);
 }
 
 shopify-chat::part(activator) {
@@ -25,7 +33,7 @@ shopify-chat::part(activator) {
 }
 
 /* The theme's own chat button replaces Shopify's. */
-html[data-shopify-inbox-custom-launcher] shopify-chat::part(activator) {
+html:has(.shopify-inbox-launcher) shopify-chat::part(activator) {
   display: none;
 }
 

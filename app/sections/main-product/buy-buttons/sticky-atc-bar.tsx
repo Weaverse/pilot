@@ -101,6 +101,7 @@ export function StickyATCBar({
       <Dialog.Portal forceMount>
         <Dialog.Content
           forceMount
+          data-sticky-atc
           onInteractOutside={(e) => e.preventDefault()}
           onCloseAutoFocus={(e) => e.preventDefault()}
           className={cn(

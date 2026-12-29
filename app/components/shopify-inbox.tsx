@@ -18,10 +18,9 @@ type ShopifyInboxProps = {
 };
 
 const CHAT_TAG = "shopify-chat";
+/** The script tag that `<ShopifyScripts inbox>` renders. */
+const CHAT_SCRIPT_ID = "shopify-inbox";
 const HIDDEN_ATTRIBUTE = "data-shopify-inbox-hidden";
-// Set while a theme-owned launcher replaces Shopify's button, which
-// `app/styles/app.css` then hides.
-const CUSTOM_LAUNCHER_ATTRIBUTE = "data-shopify-inbox-custom-launcher";
 
 const BUTTON_OFFSETS = { lowest: "20px", higher: "80px", highest: "140px" };
 
@@ -41,17 +40,32 @@ const useHydrationSafeLayoutEffect =
  * element, hence `suppressHydrationWarning`.
  */
 export function ShopifyInbox({
-  buttonColor = "#000000",
+  buttonColor,
   verticalPosition = "lowest",
 }: ShopifyInboxProps) {
+  // The browser doesn't run a script that React adds after the page has loaded,
+  // which happens when the merchant turns the chat on in Studio's preview.
+  // Importing a script that already ran does nothing.
+  useEffect(() => {
+    const script = document.querySelector<HTMLScriptElement>(
+      `#${CHAT_SCRIPT_ID}`,
+    );
+    if (script) {
+      import(/* @vite-ignore */ script.src).catch(() => undefined);
+    }
+  }, []);
+
+  // Removing the color in Studio saves an empty string.
+  const background = buttonColor || "#000000";
+
   return (
     <shopify-chat
       suppressHydrationWarning
       style={
         {
-          "--shopify-chat-activator-offset": BUTTON_OFFSETS[verticalPosition],
-          "--chat-button-bg": buttonColor,
-          "--chat-button-text": colord(buttonColor).isDark() ? "#fff" : "#000",
+          "--chat-button-offset": BUTTON_OFFSETS[verticalPosition],
+          "--chat-button-bg": background,
+          "--chat-button-text": colord(background).isDark() ? "#fff" : "#000",
         } as CSSProperties
       }
     />
@@ -135,8 +149,9 @@ type ShopifyInboxLauncherProps = {
 
 /**
  * Theme-styled replacement for Shopify's chat button, which has few styling
- * options. Shopify's button is hidden while this one is mounted, and this one
- * steps aside while the chat is open: the chat has its own close button.
+ * options. `app/styles/app.css` hides Shopify's button while this one is on the
+ * page, and hides this one while the chat is open: the chat has its own close
+ * button.
  *
  * Mount this only alongside `<ShopifyInbox>`; it does nothing on its own.
  */
@@ -144,12 +159,6 @@ export function ShopifyInboxLauncher({
   position = "bottom_left",
   label,
 }: ShopifyInboxLauncherProps) {
-  useHydrationSafeLayoutEffect(() => {
-    document.documentElement.setAttribute(CUSTOM_LAUNCHER_ATTRIBUTE, "");
-    return () =>
-      document.documentElement.removeAttribute(CUSTOM_LAUNCHER_ATTRIBUTE);
-  }, []);
-
   return (
     <Button
       variant="primary"

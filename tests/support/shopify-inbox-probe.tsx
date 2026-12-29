@@ -1,3 +1,5 @@
+import { ShopifyScripts } from "@shopify/hydrogen/react";
+import { useState } from "react";
 import {
   hideShopifyInbox,
   openShopifyInbox,
@@ -35,6 +37,29 @@ function reportOverlays() {
   const one = isHidden();
   closeSecond();
   report({ event: "overlays", both, one, none: isHidden() });
+}
+
+/** Turns the chat on after the page has loaded, as Studio's preview does. */
+export function LiveToggleProbe() {
+  const [enabled, setEnabled] = useState(false);
+  return (
+    <>
+      <button type="button" id="enable" onClick={() => setEnabled(true)}>
+        Enable
+      </button>
+      <ShopifyScripts
+        shop={{
+          shopId: "1",
+          storefrontId: "1",
+          myshopifyDomain: "shop.myshopify.com",
+        }}
+        inbox={enabled}
+        shopifyAnalytics={false}
+        consent={{ mode: "no-banner" }}
+      />
+      {enabled && <ShopifyInbox />}
+    </>
+  );
 }
 
 export function ChatProbe({ enabled }: { enabled: boolean }) {
