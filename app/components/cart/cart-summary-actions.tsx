@@ -1,5 +1,6 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { type FormEvent, useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { useLocation } from "react-router";
 import { Banner } from "~/components/banner";
 import { Button } from "~/components/button";
@@ -212,6 +213,12 @@ function DiscountForm() {
         setSubmittedCode(trimmed);
         setPhase("done");
       }
+      return;
+    }
+    // Hydrogen reads the code from the input, so a pasted space has to be gone
+    // from it before the form is read.
+    if (trimmed !== code) {
+      flushSync(() => setCode(trimmed));
     }
   }
 

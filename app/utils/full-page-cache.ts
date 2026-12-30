@@ -1,13 +1,15 @@
 // First path segment may be a locale prefix (e.g. /fr-fr/account).
 const LOCALE_SEGMENT_RE = /^[a-z]{2}(?:-[a-z]{2})?$/i;
 
-// Never full-page cache: personalized or mutating surfaces, plus dev tools.
+// Never full-page cache: personalized or mutating surfaces, search (Shopify
+// records only the searches that reach it), plus dev tools.
 const UNCACHEABLE_SEGMENTS = new Set([
   "account",
   "api",
   "cart",
   "discount",
   "graphiql",
+  "search",
   "subrequest-profiler",
 ]);
 
@@ -31,7 +33,7 @@ const WEAVERSE_PREVIEW_PARAMS = [
  * those responses out of the cache), so this gate only needs to exclude:
  *
  * - non-GET / non-200 responses, and responses the app marked `no-store`
- * - personalized or mutating routes (account, cart, discount, api)
+ * - personalized or mutating routes (account, cart, discount, api) and search
  * - Weaverse Studio design-mode and revision-preview requests
  *
  * The document itself is safe to share because all personalized state

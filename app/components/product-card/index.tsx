@@ -30,6 +30,7 @@ import { usePrefixPathWithLocale } from "~/hooks/use-prefix-path-with-locale";
 import JudgemeStarsRating from "~/sections/main-product/judgeme-stars-rating";
 import type { ThemeSettings } from "~/types/weaverse";
 import { calculateAspectRatio } from "~/utils/image";
+import { withTrackingParams } from "~/utils/search-tracking";
 import { ProductCardOptions } from "./product-card-options";
 import { QuickShopTrigger } from "./quick-shop";
 
@@ -41,11 +42,14 @@ export function ProductCard({
   className,
   aboveTheFold,
   viewContext = "recommendation",
+  trackingParameters,
 }: {
   product: ProductCardFragment;
   className?: string;
   aboveTheFold?: boolean;
   viewContext?: ProductCardViewContext;
+  /** From a `search` result: the card's links carry them. */
+  trackingParameters?: string | null;
 }) {
   let {
     pcardBackgroundColor,
@@ -105,6 +109,8 @@ export function ProductCard({
     ),
   );
 
+  const productHref = `/products/${product.handle}${withTrackingParams(trackingParameters, params.toString())}`;
+
   const isVertical = pcardTitlePricesAlignment === "vertical";
   const isBestSellerProduct = badges
     .filter(Boolean)
@@ -149,7 +155,7 @@ export function ProductCard({
     >
       <div className="group relative">
         <Link
-          to={`/products/${product.handle}?${params.toString()}`}
+          to={productHref}
           prefetch="intent"
           onClick={() => {
             setIsClicked(true);
@@ -180,6 +186,8 @@ export function ProductCard({
               className={clsx([
                 "absolute inset-0",
                 "opacity-0 transition-opacity duration-300 group-hover:opacity-100",
+                // Touch screens never show it; hidden, it isn't downloaded.
+                "[@media(hover:none)]:hidden",
               ])}
               sizes="(min-width: 64em) 25vw, (min-width: 48em) 30vw, 45vw"
               data={secondImage}
@@ -232,6 +240,7 @@ export function ProductCard({
             showOnHover={pcardShowQuickShopOnHover}
             buttonType={pcardQuickShopButtonType}
             panelType={pcardQuickShopPanelType}
+            trackingParameters={trackingParameters}
           />
         )}
       </div>
@@ -272,7 +281,7 @@ export function ProductCard({
           )}
         >
           <Link
-            to={`/products/${product.handle}?${params.toString()}`}
+            to={productHref}
             prefetch="intent"
             className="inline-block font-semibold"
           >
@@ -294,6 +303,7 @@ export function ProductCard({
         </div>
         <ProductCardOptions
           product={product}
+          trackingParameters={trackingParameters}
           selectedVariant={selectedVariant}
           setSelectedVariant={(variant: ProductVariantFragment) => {
             // Only show loading if variant has a different image

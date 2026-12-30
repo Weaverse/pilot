@@ -8,6 +8,7 @@ import { cva } from "class-variance-authority";
 import type React from "react";
 import type { HTMLAttributes } from "react";
 import { useEffect, useRef, useState } from "react";
+import { useIsClientMount } from "~/hooks/use-is-client-mount";
 import type { ThemeSettings } from "~/types/weaverse";
 import { cn } from "~/utils/cn";
 import type { BackgroundImageProps } from "./background-image";
@@ -92,6 +93,10 @@ export function Section(props: SectionProps) {
   } = props;
 
   let { revealElementsOnScroll } = useThemeSettings<ThemeSettings>();
+  // Same rule as `ScrollReveal`: a section from the server's HTML only takes
+  // part when it is still off screen after hydration.
+  let isClientMount = useIsClientMount();
+  let [canReveal, setCanReveal] = useState(isClientMount);
   let [isVisible, setIsVisible] = useState(false);
   let internalRef = useRef<HTMLElement>(null);
 
@@ -105,7 +110,7 @@ export function Section(props: SectionProps) {
   };
 
   // Reduced motion is handled in CSS: `[data-reveal]` renders in place.
-  let shouldReveal = animate && revealElementsOnScroll;
+  let shouldReveal = animate && revealElementsOnScroll && canReveal;
 
   useEffect(() => {
     if (!animate || !revealElementsOnScroll || !internalRef.current) {
@@ -114,6 +119,8 @@ export function Section(props: SectionProps) {
     return observe(internalRef.current, (isIntersecting) => {
       if (isIntersecting) {
         setIsVisible(true);
+      } else {
+        setCanReveal(true);
       }
     });
   }, [animate, revealElementsOnScroll]);

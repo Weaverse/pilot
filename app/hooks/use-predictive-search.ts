@@ -5,6 +5,7 @@ import type {
   NormalizedPredictiveSearch,
   NormalizedPredictiveSearchResults,
 } from "~/types/predictive-search";
+import { withTrackingParams } from "~/utils/search-tracking";
 
 export const NO_PREDICTIVE_SEARCH_RESULTS: NormalizedPredictiveSearchResults = [
   { type: "queries", items: [] },
@@ -31,14 +32,6 @@ export function usePredictiveSearch(): NormalizedPredictiveSearch & {
     ...normalizePredictiveSearchResults(result, localePrefix),
     searchTerm: result.term,
   };
-}
-
-function withTrackingParams(
-  trackingParameters: string | null | undefined,
-  params?: string,
-) {
-  const query = [trackingParameters, params].filter(Boolean).join("&");
-  return query ? `?${query}` : "";
 }
 
 /**

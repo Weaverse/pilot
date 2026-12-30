@@ -1,30 +1,27 @@
-import type { ProductCardFragment } from "~/graphql/fragments";
+import type { SearchPageQuery } from "./index";
 
 export type SearchType = "products" | "articles" | "pages" | "collections";
 
-export interface ArticleSearchResult {
-  id: string;
-  title: string;
-  handle: string;
-  image?: {
-    url: string;
-    altText?: string;
-    width?: number;
-    height?: number;
-  };
-  publishedAt: string;
-  excerpt?: string;
-  blog: {
-    handle: string;
-    title: string;
-  };
-}
+type ProductSearchResult = Extract<
+  SearchPageQuery["products"]["nodes"][number],
+  { __typename: "Product" }
+>;
 
-export interface PageSearchResult {
-  id: string;
-  title: string;
-  handle: string;
-  body?: string;
+export type ArticleSearchResult = Extract<
+  SearchPageQuery["articles"]["nodes"][number],
+  { __typename: "Article" }
+>;
+
+export type PageSearchResult = Extract<
+  SearchPageQuery["pages"]["nodes"][number],
+  { __typename: "Page" }
+>;
+
+export interface ProductSearchResults {
+  /** All matches, not only the ones on this page. */
+  totalCount: number;
+  nodes: ProductSearchResult[];
+  pageInfo: SearchPageQuery["products"]["pageInfo"] | null;
 }
 
 export interface CollectionSearchResult {
@@ -37,21 +34,6 @@ export interface CollectionSearchResult {
     width?: number;
     height?: number;
   };
-}
-
-export interface SearchResults {
-  products: {
-    nodes: ProductCardFragment[];
-    pageInfo: {
-      hasNextPage: boolean;
-      endCursor: string | null;
-      hasPreviousPage: boolean;
-      startCursor: string | null;
-    } | null;
-  };
-  articles: ArticleSearchResult[];
-  pages: PageSearchResult[];
-  collections: CollectionSearchResult[];
 }
 
 export interface SearchCounts {

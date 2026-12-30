@@ -8,7 +8,7 @@ import { Icon } from "~/components/icon";
 import { SearchView } from "~/components/root/analytics-views";
 import { Section } from "~/components/section";
 import { PRODUCT_CARD_FRAGMENT } from "~/graphql/fragments";
-import { CACHE_DEFAULT } from "~/utils/cache";
+import { CACHE_NONE } from "~/utils/cache";
 import { getFeaturedProducts } from "~/utils/featured-products";
 import { getPaginationVariables } from "~/utils/pagination";
 import { seoMetaFromMatches } from "~/utils/seo";
@@ -21,7 +21,13 @@ import { PopularKeywords } from "./popular-searches";
 import { ProductsTab } from "./products-tab";
 import { SearchTabs } from "./search-tabs";
 import { TabNoResults } from "./tab-no-results";
-import type { SearchCounts, SearchType } from "./types";
+import type {
+  ArticleSearchResult,
+  PageSearchResult,
+  ProductSearchResults,
+  SearchCounts,
+  SearchType,
+} from "./types";
 import { getRequestUrl } from "~/utils/request-url";
 
 export async function loader({
@@ -29,37 +35,47 @@ export async function loader({
   context: { storefront },
 }: LoaderFunctionArgs) {
   const { searchParams } = getRequestUrl(request);
-  const searchTerm = searchParams.get("q") || "";
+  const searchTerm = searchParams.get("q")?.trim() || "";
 
-  let products: SearchPageQuery["products"] = {
+  let products: ProductSearchResults = {
+    totalCount: 0,
     nodes: [],
     pageInfo: null,
   };
-  let articles: SearchPageQuery["articles"] = { nodes: [] };
-  let pages: SearchPageQuery["pages"] = { nodes: [] };
+  let articles: ArticleSearchResult[] = [];
+  let pages: PageSearchResult[] = [];
   let collections: SearchPageQuery["collections"] = { nodes: [] };
 
   if (searchTerm) {
     const searchData = unwrapStorefront(
       await storefront.graphql(SEARCH_PAGE_QUERY, {
         variables: {
-          searchTerm: `title:*${searchTerm}*`,
+          searchTerm,
           ...getPaginationVariables(request, { pageBy: 16 }),
         },
-        cache: CACHE_DEFAULT,
+        // Shopify only records searches that reach it, and ties each one to the
+        // shopper's session.
+        cache: CACHE_NONE,
       }),
     );
 
-    products = searchData.products;
-    articles = searchData.articles;
-    pages = searchData.pages;
+    products = {
+      ...searchData.products,
+      nodes: searchData.products.nodes.filter(
+        (node) => node.__typename === "Product",
+      ),
+    };
+    articles = searchData.articles.nodes.filter(
+      (node) => node.__typename === "Article",
+    );
+    pages = searchData.pages.nodes.filter((node) => node.__typename === "Page");
     collections = searchData.collections;
   }
 
   const counts: SearchCounts = {
-    products: products?.nodes?.length || 0,
-    articles: articles?.nodes?.length || 0,
-    pages: pages?.nodes?.length || 0,
+    products: products.totalCount,
+    articles: articles.length,
+    pages: pages.length,
     collections: collections?.nodes?.length || 0,
   };
 
@@ -90,8 +106,8 @@ export async function loader({
     }),
     searchTerm,
     products,
-    articles: articles?.nodes || [],
-    pages: pages?.nodes || [],
+    articles,
+    pages,
     collections: collections?.nodes || [],
     counts,
     recommendations: hasResults
@@ -222,19 +238,24 @@ const SEARCH_PAGE_QUERY = gql(
     $first: Int
     $language: LanguageCode
     $last: Int
-    $searchTerm: String
+    $searchTerm: String!
     $startCursor: String
   ) @inContext(country: $country, language: $language) {
-    products(
+    products: search(
       first: $first
       last: $last
       before: $startCursor
       after: $endCursor
-      sortKey: RELEVANCE
       query: $searchTerm
+      types: [PRODUCT]
     ) {
+      totalCount
       nodes {
-        ...ProductCard
+        __typename
+        ... on Product {
+          trackingParameters
+          ...ProductCard
+        }
       }
       pageInfo {
         startCursor
@@ -244,36 +265,44 @@ const SEARCH_PAGE_QUERY = gql(
       }
     }
 
-    articles(first: 20, query: $searchTerm, sortKey: RELEVANCE) {
+    articles: search(first: 20, query: $searchTerm, types: [ARTICLE]) {
       nodes {
-        id
-        title
-        handle
-        image {
-          url
-          altText
-          width
-          height
-        }
-        publishedAt
-        excerpt
-        contentHtml
-        blog {
-          handle
+        __typename
+        ... on Article {
+          id
           title
+          handle
+          trackingParameters
+          image {
+            url
+            altText
+            width
+            height
+          }
+          publishedAt
+          excerpt
+          blog {
+            handle
+            title
+          }
         }
       }
     }
 
-    pages(first: 20, query: $searchTerm, sortKey: RELEVANCE) {
+    pages: search(first: 20, query: $searchTerm, types: [PAGE]) {
       nodes {
-        id
-        title
-        handle
-        body
+        __typename
+        ... on Page {
+          id
+          title
+          handle
+          trackingParameters
+          body
+        }
       }
     }
 
+    # Shopify's search query doesn't return collections.
     collections(first: 20, query: $searchTerm, sortKey: RELEVANCE) {
       nodes {
         id
