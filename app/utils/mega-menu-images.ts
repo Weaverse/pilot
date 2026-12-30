@@ -3,7 +3,7 @@ import type { SingleMenuItem } from "~/types/menu";
 import { delocalizePath } from "~/utils/locale";
 
 /** How many tiles the "Mega menu images" theme settings can cover. */
-export const MEGA_MENU_IMAGE_SLOTS = 8;
+export const MEGA_MENU_IMAGE_SLOTS = 12;
 
 /** The names of one slot's theme settings. */
 export function megaMenuImageInputs(slot: number) {

@@ -16,6 +16,8 @@ import {
 } from "~/utils/mega-menu-images";
 import { DropdownMenu } from "./dropdown-menu";
 
+const MEGA_MENU_MAX_COLUMNS = 6;
+
 export function DesktopMenu() {
   const { headerMenu } = useShopMenu();
   const [value, setValue] = useState<string>("");
@@ -77,7 +79,11 @@ export function DesktopMenu() {
                   <NavigationMenu.Content
                     className={cn([
                       "absolute top-0 left-0 w-full",
-                      "px-3 py-8 md:px-4 lg:px-6",
+                      "px-3 py-10 md:px-4 lg:px-6",
+                      // The header stays in place while the page scrolls, so a
+                      // menu taller than the screen has to scroll by itself.
+                      "max-h-[calc(100dvh-var(--height-nav)-var(--topbar-height,var(--initial-topbar-height)))]",
+                      "overflow-x-hidden overflow-y-auto overscroll-contain",
                     ])}
                   >
                     <MegaMenu items={childItems} />
@@ -90,7 +96,10 @@ export function DesktopMenu() {
         <div className="shadow-header absolute inset-x-0 top-full flex w-full justify-center">
           <NavigationMenu.Viewport
             className={cn(
-              "relative origin-[top_center] overflow-hidden bg-(--color-header-bg)",
+              "relative origin-[top_center] overflow-hidden",
+              // A transparent header has its own text color, which can't be
+              // read on this background.
+              "bg-(--color-header-bg) text-(--color-header-text)",
               "data-[state=closed]:animate-scale-out data-[state=open]:animate-scale-in",
               "transition-[width,height] duration-200",
               "h-(--radix-navigation-menu-viewport-height) w-full",
@@ -105,59 +114,77 @@ export function DesktopMenu() {
 
 function MegaMenu({ items }: { items: SingleMenuItem[] }) {
   return (
-    <div className="mx-auto flex max-w-(--page-width) gap-4">
+    <div
+      className="mx-auto grid max-w-(--page-width) justify-center gap-x-5 gap-y-8 wrap-break-word xl:gap-x-6"
+      style={{
+        gridTemplateColumns: `repeat(${Math.min(items.length, MEGA_MENU_MAX_COLUMNS)}, minmax(0, 16rem))`,
+      }}
+    >
       {items.map(({ id, title, to, items: children, resource }, idx) =>
         resource?.image && children.length === 0 ? (
           <SlideIn
             key={id}
-            className="group/item relative aspect-square w-72 max-w-72 grow overflow-hidden rounded-md"
+            className="min-w-0"
             style={{ "--idx": idx } as React.CSSProperties}
           >
-            <Image
-              sizes="auto"
-              data={resource.image}
-              className="transition-transform duration-300 group-hover/item:scale-[1.03]"
-              width={600}
-            />
             <NavigationMenu.Link asChild>
               <Link
                 to={to}
                 prefetch="intent"
-                className={clsx([
-                  "absolute inset-0 flex items-center justify-center p-2 text-center",
-                  "bg-black/20 group-hover/item:bg-black/40",
-                  "h6 text-body-inverse transition-all duration-300",
-                ])}
+                className="group/item block space-y-3 transition-none"
               >
-                {title}
+                {/* The title sits below the image, never on it: a merchant's
+                    photo can't be trusted to keep text readable. */}
+                <div className="aspect-4/5 overflow-hidden rounded-md">
+                  <Image
+                    sizes="auto"
+                    data={{ ...resource.image, altText: "" }}
+                    className="transition-transform duration-500 group-hover/item:scale-[1.03]"
+                    width={600}
+                  />
+                </div>
+                <span className="block font-serif text-lg leading-snug">
+                  <RevealUnderline
+                    className={cn(
+                      "bg-position-[left_100%] [--underline-color:currentColor]",
+                      "group-hover/item:bg-size-[100%_1px]",
+                    )}
+                  >
+                    {title}
+                  </RevealUnderline>
+                </span>
               </Link>
             </NavigationMenu.Link>
           </SlideIn>
         ) : (
           <SlideIn
             key={id}
-            className="max-w-72 grow space-y-4"
+            className="min-w-0 space-y-4"
             style={{ "--idx": idx } as React.CSSProperties}
           >
             <NavigationMenu.Link asChild>
               <Link
                 to={to}
                 prefetch="intent"
-                className="inline-block uppercase transition-none"
+                className="inline-block max-w-full font-serif text-lg leading-snug transition-none"
               >
-                <RevealUnderline>{title}</RevealUnderline>
+                <RevealUnderline className="bg-position-[left_100%] [--underline-color:currentColor]">
+                  {title}
+                </RevealUnderline>
               </Link>
             </NavigationMenu.Link>
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-2.5">
               {children.map((cItem) => (
                 <div key={cItem.id}>
                   <NavigationMenu.Link asChild>
                     <Link
                       to={cItem.to}
                       prefetch="intent"
-                      className="group relative inline-block items-center gap-2 transition-none"
+                      className="group relative inline-block max-w-full items-center gap-2 transition-none"
                     >
-                      <RevealUnderline>{cItem.title}</RevealUnderline>
+                      <RevealUnderline className="[--underline-color:currentColor]">
+                        {cItem.title}
+                      </RevealUnderline>
                       {cItem.isExternal && (
                         <span className="invisible text-sm group-hover:visible">
                           ↗
