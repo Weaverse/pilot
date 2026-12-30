@@ -53,7 +53,8 @@
     "add": "添加",
     "remove": "移除",
     "pictureOf": "{{name}}的图片",
-    "secondPictureOf": "{{name}}的第二张图片"
+    "secondPictureOf": "{{name}}的第二张图片",
+    "combinationUnavailable": "您的链接中的款式组合不可用，当前显示的是{{variant}}。"
   },
   "newsletter": {
     "popup": {
