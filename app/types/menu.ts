@@ -26,17 +26,19 @@ export interface SingleMenuItem {
   id: string;
   title: string;
   items: SingleMenuItem[];
+  /** The link as Shopify's menu holds it; `to` is Pilot's own path. */
+  url?: string | null;
   to: string;
   isExternal?: boolean;
   target: string;
   type: string;
   resource?: {
     image?: {
-      altText: string;
-      height: number;
-      id: string;
+      altText?: string | null;
+      height?: number | null;
+      id?: string | null;
       url: string;
-      width: number;
+      width?: number | null;
     };
   };
 }

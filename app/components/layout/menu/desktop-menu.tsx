@@ -1,4 +1,5 @@
 import * as NavigationMenu from "@radix-ui/react-navigation-menu";
+import { useThemeSettings } from "@weaverse/hydrogen/react-router";
 import clsx from "clsx";
 import { useState } from "react";
 import { Icon } from "~/components/icon";
@@ -7,21 +8,35 @@ import Link from "~/components/link";
 import { RevealUnderline } from "~/components/reveal-underline";
 import { useShopMenu } from "~/hooks/use-shop-menu";
 import type { SingleMenuItem } from "~/types/menu";
+import type { ThemeSettings } from "~/types/weaverse";
 import { cn } from "~/utils/cn";
+import {
+  buildMegaMenuImageMap,
+  getMegaMenuImage,
+} from "~/utils/mega-menu-images";
 import { DropdownMenu } from "./dropdown-menu";
 
 export function DesktopMenu() {
   const { headerMenu } = useShopMenu();
   const [value, setValue] = useState<string>("");
+  const images = buildMegaMenuImageMap(useThemeSettings<ThemeSettings>() ?? {});
 
   if (headerMenu?.items?.length) {
-    const items = headerMenu.items as unknown as SingleMenuItem[];
+    const menuItems = headerMenu.items as unknown as SingleMenuItem[];
 
     return (
       <NavigationMenu.Root value={value} onValueChange={setValue}>
         <NavigationMenu.List className="hidden h-full grow justify-center lg:flex">
-          {items.map((menuItem) => {
-            const { id, items: childItems = [], title, to } = menuItem;
+          {menuItems.map((menuItem) => {
+            const { id, items = [], title, to } = menuItem;
+            // An image from the theme settings replaces a tile's own. Only
+            // items without a submenu are tiles.
+            const childItems = items.map((item) => {
+              const image = item.items?.length
+                ? undefined
+                : getMegaMenuImage(images, item, [title]);
+              return image ? { ...item, resource: { image } } : item;
+            });
             const level = getMaxDepth(menuItem);
             const hasSubmenu = level > 1;
             const isDropdown =

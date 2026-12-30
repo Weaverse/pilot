@@ -8,6 +8,7 @@ import { footerSettings } from "./settings/footer";
 import { generalSettings } from "./settings/general";
 import { headerSettings } from "./settings/header";
 import { linksButtonsSettings } from "./settings/links-buttons";
+import { megaMenuImagesSettings } from "./settings/mega-menu-images";
 import { newsletterSettings } from "./settings/newsletter";
 import { productBadgesSettings } from "./settings/product-badges";
 import { productCardsSettings } from "./settings/product-cards";
@@ -45,7 +46,11 @@ export const themeSchema: WeaverseThemeSchema = {
   },
   // Settings groups listed in the Studio Page Outline, by group name.
   outline: {
-    header: [announcementSettings.group, headerSettings.group],
+    header: [
+      announcementSettings.group,
+      headerSettings.group,
+      megaMenuImagesSettings.group,
+    ],
     footer: [footerSettings.group],
     "popups-and-newsletter": [newsletterSettings.group],
   },
@@ -55,6 +60,7 @@ export const themeSchema: WeaverseThemeSchema = {
     linksButtonsSettings,
     announcementSettings,
     headerSettings,
+    megaMenuImagesSettings,
     productBadgesSettings,
     productCardsSettings,
     newsletterSettings,
