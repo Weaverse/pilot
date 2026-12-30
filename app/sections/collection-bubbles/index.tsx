@@ -46,7 +46,7 @@ export default function CollectionBubbles(props: CollectionBubblesProps) {
 
   return (
     <Section {...rest}>
-      <ul className="hidden-scroll flex snap-x gap-5 overflow-x-auto *:first:ml-auto *:last:mr-auto md:gap-8">
+      <ul className="hidden-scroll flex snap-x gap-5 overflow-x-auto overflow-y-hidden *:first:ml-auto *:last:mr-auto md:gap-8">
         {items.map((item) => (
           <li key={item.key} className="shrink-0 snap-start">
             <Link
@@ -54,7 +54,7 @@ export default function CollectionBubbles(props: CollectionBubblesProps) {
               animate={false}
               className="group flex w-20 flex-col items-center gap-3 md:w-24"
             >
-              <span className="ring-line-subtle group-hover:ring-body block size-20 overflow-hidden rounded-full p-0.5 ring-1 transition-shadow md:size-24">
+              <span className="ring-line-subtle group-hover:ring-body block size-20 overflow-hidden rounded-full p-0.75 ring-1 transition-shadow ring-inset md:size-24">
                 {item.image?.url && (
                   <Image
                     data={item.image}
