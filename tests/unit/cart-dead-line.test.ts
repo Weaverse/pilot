@@ -31,6 +31,7 @@ function createShop({
   let cartLines = [...lines];
   const operations: string[] = [];
   const readCartIds: unknown[] = [];
+  const lookupCountries: unknown[] = [];
 
   function isDead({ variant, components = [] }: Line) {
     return [variant, ...components].some((id) => dead.includes(id));
@@ -78,6 +79,7 @@ function createShop({
         return {
           data: {
             cart: {
+              buyerIdentity: { countryCode: "DE" },
               lines: {
                 nodes: cartLines.map(({ id, variant, components = [] }) => ({
                   id,
@@ -95,6 +97,7 @@ function createShop({
           },
         };
       case "PilotVariantProducts":
+        lookupCountries.push(variables.buyerCountry);
         return failLookup
           ? { data: null, errors: [{ message: "Throttled" }] }
           : {
@@ -149,6 +152,7 @@ function createShop({
     send,
     operations,
     readCartIds,
+    lookupCountries,
     lineIds: () => cartLines.map(({ id }) => id),
   };
 }
@@ -285,4 +289,12 @@ test("a change that names its cart gets that cart back, not the cookie's", async
   );
 
   expect(shop.readCartIds).toEqual(["gid://shopify/Cart/other"]);
+});
+
+test("products are looked up in the cart's country, not the page's", async () => {
+  const shop = createShop({ lines: [LIVE, DEAD], dead: [DEAD.variant] });
+
+  await shop.send(readCart());
+
+  expect(shop.lookupCountries).toEqual(["DE"]);
 });

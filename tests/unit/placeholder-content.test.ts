@@ -107,3 +107,20 @@ for (const { type, text, loaderData } of [
     expect(await render(false)).not.toContain(text);
   });
 }
+
+test("a tab with nothing selected is left out of the storefront", async () => {
+  const tab = registry.components.find(
+    ({ schema }) => schema.type === "tabbed-products--tab",
+  ) as RenderedComponent;
+  const html = await renderComponent(
+    tab,
+    { label: "New in" },
+    {
+      isDesignMode: false,
+      loaderData: { products: { nodes: [] }, isPlaceholder: true },
+    },
+  );
+
+  expect(html).toContain("tabbed-products");
+  expect(html).not.toContain("New in");
+});

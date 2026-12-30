@@ -13,16 +13,17 @@ function isSame(a: string, b: string) {
 /**
  * The options a product link asks for: only params named after one of the
  * product's own options, so `?ref=` and other params don't count. Shopify
- * matches names and values case-insensitively, and so does this.
+ * matches names and values case-insensitively, and so does this. After a pick
+ * on `?color=black` the URL also holds `Color=Slate`: the exact name wins.
  */
 export function getRequestedOptions(
   selectedOptions: readonly SelectedOption[],
   optionNames: readonly string[],
 ): SelectedOption[] {
   return optionNames.flatMap((name) => {
-    const requested = selectedOptions.find((option) =>
-      isSame(option.name, name),
-    );
+    const requested =
+      selectedOptions.find((option) => option.name === name) ??
+      selectedOptions.find((option) => isSame(option.name, name));
     return requested ? [{ name, value: requested.value }] : [];
   });
 }

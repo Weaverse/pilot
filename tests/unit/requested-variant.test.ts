@@ -154,6 +154,8 @@ test("links that already work cost no extra request", async () => {
     ["Color=Black&Size=S", "Black / S"],
     ["Color=Black&Size=XS", "Black / XS"], // Sold out.
     ["Color=Slate", "Slate / XS"],
+    // Left by a pick on a link that wrote the option in lower case.
+    ["color=black&Color=Slate&Size=XS", "Slate / XS"],
   ]) {
     expect(await open(query)).toEqual({ shown, missing: false, requests: [] });
   }

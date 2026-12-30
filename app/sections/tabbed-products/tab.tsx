@@ -6,6 +6,7 @@ import { useContext, useId } from "react";
 import { ProductCard } from "~/components/product-card";
 import { ProductCardPlaceholder } from "~/components/product-card/placeholder";
 import { Swimlane } from "~/components/swimlane";
+import { useWeaverseStudioCheck } from "~/hooks/use-weaverse-studio-check";
 import { elementAttributes } from "~/utils/element-attributes";
 import { PLACEHOLDER_PRODUCTS } from "~/utils/placeholder";
 import {
@@ -37,6 +38,12 @@ export default function Tab(props: TabProps) {
   } = props;
   let group = useContext(TabGroupContext);
   let id = useId();
+  let isDesignMode = useWeaverseStudioCheck();
+
+  // An empty tab would open first and hide the ones that have products.
+  if (loaderData?.isPlaceholder && !isDesignMode) {
+    return null;
+  }
 
   // Three siblings in the section's flex row: radio, label (the tab, which
   // Studio selects) and panel.

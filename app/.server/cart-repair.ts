@@ -20,6 +20,9 @@ const CART_VARIANT_IDS_QUERY = gql(`
     $language: LanguageCode
   ) @inContext(country: $country, language: $language) {
     cart(id: $cartId) {
+      buyerIdentity {
+        countryCode
+      }
       lines(first: 250) {
         nodes {
           id
@@ -41,13 +44,18 @@ const CART_VARIANT_IDS_QUERY = gql(`
   }
 `);
 
-/** `nodes` is nullable per ID, so a dead variant doesn't fail the others. */
+/**
+ * `nodes` is nullable per ID, so a dead variant doesn't fail the others.
+ *
+ * Asked for the cart's own country, not the page's: a product sold in only one
+ * of them would look deleted. Hence `$buyerCountry`: the storefront client
+ * fills in `$country` itself.
+ */
 const VARIANT_PRODUCTS_QUERY = gql(`
   query PilotVariantProducts(
     $ids: [ID!]!
-    $country: CountryCode
-    $language: LanguageCode
-  ) @inContext(country: $country, language: $language) {
+    $buyerCountry: CountryCode
+  ) @inContext(country: $buyerCountry) {
     nodes(ids: $ids) {
       ... on ProductVariant {
         id
@@ -98,12 +106,16 @@ function isMissingProductError({ message }: GraphqlError) {
  * The IDs of the variants in `ids` whose product no longer exists on this
  * sales channel, or `null` when Shopify couldn't tell.
  */
-async function findDeadVariants(storefront: Storefront, ids: string[]) {
+async function findDeadVariants(
+  storefront: Storefront,
+  ids: string[],
+  buyerCountry: Storefront["locale"]["country"],
+) {
   const dead = new Set<string>();
   for (let start = 0; start < ids.length; start += MAX_NODE_IDS) {
     const batch = ids.slice(start, start + MAX_NODE_IDS);
     const { data, errors } = await storefront.graphql(VARIANT_PRODUCTS_QUERY, {
-      variables: { ids: batch },
+      variables: { ids: batch, buyerCountry },
       cache: CACHE_NONE,
     });
     if (
@@ -140,9 +152,11 @@ async function removeDeadCartLines(storefront: Storefront, cartId: string) {
       ),
     ],
   }));
-  const dead = await findDeadVariants(storefront, [
-    ...new Set(lines.flatMap(({ variantIds }) => variantIds)),
-  ]);
+  const dead = await findDeadVariants(
+    storefront,
+    [...new Set(lines.flatMap(({ variantIds }) => variantIds))],
+    data.cart.buyerIdentity.countryCode ?? storefront.locale.country,
+  );
   if (!dead) return false;
   // Another request repaired the cart after this one had failed.
   if (dead.size === 0) return true;
