@@ -3,14 +3,13 @@ import {
   useThemeSettings,
 } from "@weaverse/hydrogen/react-router";
 import { cva } from "class-variance-authority";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   useLocation,
   useNavigation,
   useRouteError,
   useRouteLoaderData,
 } from "react-router";
-import useWindowScroll from "react-use/esm/useWindowScroll";
 import { CartDrawer } from "~/components/cart/cart-drawer";
 import { Icon } from "~/components/icon";
 import Link from "~/components/link";
@@ -189,6 +188,23 @@ function useIsHomeCheck() {
   return delocalizePath(pathname) === "/";
 }
 
+function subscribeToScroll(onScroll: () => void) {
+  window.addEventListener("scroll", onScroll, { passive: true });
+  return () => window.removeEventListener("scroll", onScroll);
+}
+
+/**
+ * True once the page is scrolled past 50px. Reads as a yes or no, so the header
+ * renders when the answer changes, not on every frame of a scroll.
+ */
+function useIsScrolled() {
+  return useSyncExternalStore(
+    subscribeToScroll,
+    () => window.scrollY >= 50,
+    () => false,
+  );
+}
+
 /** True while scrolling down past the first screen of the page. */
 function useHideOnScrollDown(enabled: boolean) {
   let [hidden, setHidden] = useState(false);
@@ -221,11 +237,10 @@ export function Header() {
     showHeaderCountrySelector,
   } = useThemeSettings<ThemeSettings>();
   const isHome = useIsHomeCheck();
-  const { y } = useWindowScroll();
   const routeError = useRouteError();
   const hidden = useHideOnScrollDown(hideHeaderOnScroll);
 
-  const scrolled = y >= 50;
+  const scrolled = useIsScrolled();
   const enableTransparent = enableTransparentHeader && isHome && !routeError;
   const isTransparent = enableTransparent && !scrolled;
 
