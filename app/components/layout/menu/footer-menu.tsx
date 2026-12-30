@@ -45,6 +45,9 @@ export function FooterMenu() {
                 <Link
                   to={child.to}
                   key={child.id}
+                  // The panel clips its content, so a link waiting below its
+                  // place to be revealed may never come into view.
+                  animate={false}
                   className="group relative items-center gap-2"
                 >
                   <RevealUnderline className="[--underline-color:var(--color-footer-text)]">

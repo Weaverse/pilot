@@ -68,74 +68,80 @@ export function Footer() {
       )}
     >
       <div
-        className={cn(
-          "h-full w-full space-y-9",
-          footerVariants({ width: footerWidth }),
-        )}
+        className={cn("h-full w-full", footerVariants({ width: footerWidth }))}
       >
-        <div className="space-y-2 lg:space-y-9">
-          <div className="grid w-full gap-8 lg:grid-cols-3">
-            <div className="flex flex-col gap-6">
-              {footerLogoData ? (
-                <div className="relative" style={{ width: footerLogoWidth }}>
-                  <ShopifyImage
-                    data={footerLogoData}
-                    sizes="auto"
-                    width={500}
-                    className="h-full w-full object-contain object-left"
-                  />
-                </div>
-              ) : (
-                <h3 className="text-base font-medium uppercase">{shopName}</h3>
-              )}
-              {t("footer.bio") ? (
-                <div dangerouslySetInnerHTML={{ __html: t("footer.bio") }} />
-              ) : null}
-              <SocialLinks
-                socialInstagram={socialInstagram}
-                socialX={socialX}
-                socialLinkedIn={socialLinkedIn}
-                socialFacebook={socialFacebook}
+        {/* Covers the wordmark, which waits at the bottom of the screen until
+            this scrolls up and uncovers it. */}
+        <div className="relative z-1 space-y-9 bg-(--color-footer-bg)">
+          <div className="space-y-2 lg:space-y-9">
+            <div className="grid w-full gap-8 lg:grid-cols-3">
+              <div className="flex flex-col gap-6">
+                {footerLogoData ? (
+                  <div className="relative" style={{ width: footerLogoWidth }}>
+                    <ShopifyImage
+                      data={footerLogoData}
+                      sizes="auto"
+                      width={500}
+                      className="h-full w-full object-contain object-left"
+                    />
+                  </div>
+                ) : (
+                  <h3 className="text-base font-medium uppercase">
+                    {shopName}
+                  </h3>
+                )}
+                {t("footer.bio") ? (
+                  <div dangerouslySetInnerHTML={{ __html: t("footer.bio") }} />
+                ) : null}
+                <SocialLinks
+                  socialInstagram={socialInstagram}
+                  socialX={socialX}
+                  socialLinkedIn={socialLinkedIn}
+                  socialFacebook={socialFacebook}
+                />
+              </div>
+              <StoreInfo
+                addressTitle={t("footer.addressTitle")}
+                storeAddress={t("footer.storeAddress")}
+                storeEmail={t("footer.storeEmail")}
+              />
+              <NewsletterForm
+                title={t("footer.newsletterTitle")}
+                description={t("footer.newsletterDescription")}
+                placeholder={t("footer.newsletterPlaceholder")}
+                buttonText={t("footer.newsletterButtonText")}
+                inputWidth={newsletterInputWidth}
               />
             </div>
-            <StoreInfo
-              addressTitle={t("footer.addressTitle")}
-              storeAddress={t("footer.storeAddress")}
-              storeEmail={t("footer.storeEmail")}
-            />
-            <NewsletterForm
-              title={t("footer.newsletterTitle")}
-              description={t("footer.newsletterDescription")}
-              placeholder={t("footer.newsletterPlaceholder")}
-              buttonText={t("footer.newsletterButtonText")}
-              inputWidth={newsletterInputWidth}
+            <FooterMenu />
+          </div>
+          <div className="border-line-subtle flex grid-cols-[1fr_auto_1fr] flex-col items-center justify-center gap-4 border-t py-9 lg:grid">
+            <div className="flex gap-2">
+              <FooterCountrySelector />
+            </div>
+            <p>{t("footer.copyright")}</p>
+            <PaymentMethods
+              showPaymentMethods={showPaymentMethods}
+              showAmazonPay={showAmazonPay}
+              showPayPal={showPayPal}
+              showKlarna={showKlarna}
+              showGooglePay={showGooglePay}
+              showApplePay={showApplePay}
+              showJCB={showJCB}
+              showAmericanExpress={showAmericanExpress}
+              showVisa={showVisa}
+              showMastercard={showMastercard}
+              showDiners={showDiners}
+              showDiscover={showDiscover}
+              showAlipay={showAlipay}
             />
           </div>
-          <FooterMenu />
-        </div>
-        <div className="border-line-subtle flex grid-cols-[1fr_auto_1fr] flex-col items-center justify-center gap-4 border-t py-9 lg:grid">
-          <div className="flex gap-2">
-            <FooterCountrySelector />
-          </div>
-          <p>{t("footer.copyright")}</p>
-          <PaymentMethods
-            showPaymentMethods={showPaymentMethods}
-            showAmazonPay={showAmazonPay}
-            showPayPal={showPayPal}
-            showKlarna={showKlarna}
-            showGooglePay={showGooglePay}
-            showApplePay={showApplePay}
-            showJCB={showJCB}
-            showAmericanExpress={showAmericanExpress}
-            showVisa={showVisa}
-            showMastercard={showMastercard}
-            showDiners={showDiners}
-            showDiscover={showDiscover}
-            showAlipay={showAlipay}
-          />
         </div>
         {footerLargeWordmark && (
-          <div aria-hidden className="pb-6 select-none lg:pb-10">
+          <div
+            aria-hidden
+            className="sticky bottom-0 pt-9 pb-6 select-none lg:pb-10"
+          >
             {footerLogoData ? (
               <ShopifyImage
                 data={footerLogoData}
