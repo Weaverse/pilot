@@ -2,6 +2,7 @@ import type { Image as ImageType } from "@shopify/hydrogen/storefront-api-types"
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { ShopifyImage } from "~/components/shopify-image";
+import { useIsClientMount } from "~/hooks/use-is-client-mount";
 import { cn } from "~/utils/cn";
 import { getFocalPointPosition } from "~/utils/image";
 
@@ -38,7 +39,10 @@ export function Image({ className, onLoad, style, ...rest }: ImageProps) {
    * even when using ref prop for the outer div
    */
   const hydrogenImageRef = useRef<HTMLImageElement>(null);
-  const [loaded, setLoaded] = useState(false);
+  // Only images added in the browser blur in. One from the server's HTML shows
+  // as soon as it loads: a blur there would stay until hydration removes it.
+  const isClientMount = useIsClientMount();
+  const [loaded, setLoaded] = useState(!isClientMount);
   // A Weaverse image's focal point overrides the default centering unless the
   // caller sets an explicit position. `ShopifyImage` (a port of classic
   // Hydrogen's Image) spreads a caller's `style` key (even `undefined`) over

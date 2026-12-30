@@ -1,11 +1,12 @@
 import { useThemeSettings } from "@weaverse/hydrogen/react-router";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { useIsClientMount } from "~/hooks/use-is-client-mount";
 import type { ThemeSettings } from "~/types/weaverse";
 
 /**
  * When true (via provider), descendant ScrollReveals render visible
  * immediately. Provided by above-the-fold/LCP containers (e.g. the first
- * slideshow slide) so hero text is not hidden until hydration runs.
+ * slideshow slide) so hero text doesn't animate in on a client navigation.
  */
 export const RevealImmediateContext = createContext(false);
 
@@ -80,9 +81,8 @@ interface ScrollRevealProps extends React.HTMLAttributes<HTMLElement> {
   delay?: number;
   /**
    * Render visible immediately (no opacity-0 reveal gate, no observer).
-   * Required for above-the-fold/LCP sections: the default reveal hides
-   * content until hydration + IntersectionObserver fire, which delays the
-   * LCP element's paint until client JS runs.
+   * For above-the-fold/LCP sections: on a client navigation the default
+   * reveal hides content until the IntersectionObserver fires.
    */
   immediate?: boolean;
   [key: string]: unknown;
@@ -108,8 +108,11 @@ export function ScrollReveal({
     useThemeSettings<ThemeSettings>();
   let immediateFromContext = useContext(RevealImmediateContext);
   let isImmediate = immediate || immediateFromContext;
+  // The server's HTML shows everything. After hydration, only the elements
+  // still off screen are hidden, to reveal when they scroll into view.
+  let isClientMount = useIsClientMount();
   let [isVisible, setIsVisible] = useState(false);
-  let [revealed, setRevealed] = useState(false);
+  let [revealed, setRevealed] = useState(!isClientMount);
   let internalRef = useRef<HTMLElement>(null);
 
   let setRefs = (node: HTMLElement | null) => {
@@ -125,7 +128,13 @@ export function ScrollReveal({
     if (isImmediate || !revealElementsOnScroll || !internalRef.current) {
       return;
     }
+    let isFirstCheck = true;
     let cleanup = observe(internalRef.current, (isIntersecting) => {
+      let startsOffScreen = isFirstCheck && !isIntersecting;
+      isFirstCheck = false;
+      if (startsOffScreen) {
+        setRevealed(false);
+      }
       if (!isIntersecting) {
         return;
       }
