@@ -1,10 +1,8 @@
 import { ArticleCard } from "~/sections/blogs";
-import type { SearchPageQuery } from "./index";
-
-type SearchArticle = SearchPageQuery["articles"]["nodes"][number];
+import type { ArticleSearchResult } from "./types";
 
 interface ArticlesGridProps {
-  articles: SearchArticle[];
+  articles: ArticleSearchResult[];
 }
 
 export function ArticlesGrid({ articles }: ArticlesGridProps) {
@@ -15,6 +13,7 @@ export function ArticlesGrid({ articles }: ArticlesGridProps) {
           key={article.id}
           blogHandle={article.blog.handle}
           article={article}
+          trackingParameters={article.trackingParameters}
           showAuthor={false}
           showExcerpt={true}
           showDate={true}

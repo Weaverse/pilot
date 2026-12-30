@@ -3,6 +3,7 @@ import { Image } from "~/components/image";
 import { Link } from "~/components/link";
 import { RevealUnderline } from "~/components/reveal-underline";
 import { calculateAspectRatio } from "~/utils/image";
+import { withTrackingParams } from "~/utils/search-tracking";
 import type { PageSearchResult } from "./types";
 
 const PLACEHOLDER_IMAGE = {
@@ -39,6 +40,10 @@ function getPageExcerpt(body?: string, maxLength: number = 120): string {
   return `${truncated}...`;
 }
 
+function getPageHref({ handle, trackingParameters }: PageSearchResult) {
+  return `/pages/${handle}${withTrackingParams(trackingParameters)}`;
+}
+
 interface PagesListProps {
   pages: PageSearchResult[];
 }
@@ -48,7 +53,7 @@ export function PagesList({ pages }: PagesListProps) {
     <div className="grid grid-cols-1 gap-x-4 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
       {pages.map((page) => (
         <div key={page.id} className="flex flex-col gap-5">
-          <Link to={`/pages/${page.handle}`} className="flex flex-col gap-5">
+          <Link to={getPageHref(page)} className="flex flex-col gap-5">
             <Image
               alt={page.title}
               data={PLACEHOLDER_IMAGE}
@@ -57,7 +62,7 @@ export function PagesList({ pages }: PagesListProps) {
             />
           </Link>
           <div className="space-y-2.5">
-            <Link to={`/pages/${page.handle}`} className="inline-block">
+            <Link to={getPageHref(page)} className="inline-block">
               <RevealUnderline className="text-xl leading-6">
                 {page.title}
               </RevealUnderline>
@@ -68,7 +73,7 @@ export function PagesList({ pages }: PagesListProps) {
               </p>
             )}
             <div>
-              <Link to={`/pages/${page.handle}`} variant="underline">
+              <Link to={getPageHref(page)} variant="underline">
                 View page →
               </Link>
             </div>

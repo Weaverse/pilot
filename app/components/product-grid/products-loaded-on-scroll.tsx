@@ -8,7 +8,8 @@ import {
 import { useProductGridStore } from "./store";
 
 interface ProductsLoadedOnScrollProps {
-  nodes: ProductCardFragment[];
+  /** `trackingParameters` come with search results only. */
+  nodes: (ProductCardFragment & { trackingParameters?: string | null })[];
   inView: boolean;
   nextPageUrl: string;
   hasNextPage: boolean;
@@ -67,6 +68,7 @@ export function ProductsLoadedOnScroll({
           product={product}
           aboveTheFold={index < 4}
           viewContext={viewContext}
+          trackingParameters={product.trackingParameters}
         />
       ))}
     </div>
