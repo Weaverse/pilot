@@ -6,11 +6,15 @@ The chat is **off by default**.
 
 ## Setup
 
-1. Install [Shopify Inbox](https://apps.shopify.com/inbox) and turn on its agent.
-2. In Inbox, turn off **Require sign-in to chat with staff**.
+1. Install [Shopify Inbox](https://apps.shopify.com/inbox) and turn on its agent. The agent needs new customer accounts; it doesn't work with legacy ones.
+2. To let signed-out shoppers chat with your staff, turn off **Require sign-in to chat with staff** in Inbox. They can chat with the agent either way.
 3. In Weaverse Studio, open **Theme settings → Shopify chat (Inbox)**, turn on **Enable Shopify chat**, and publish.
 
 Shopify's button also shows when the store's chat can't load, so check that the chat opens on the live storefront. On a password-protected store the chat window stays empty.
+
+The chat window doesn't load in Weaverse Studio's preview and says "Chat isn't available right now". Shopify only lets it load on the storefront's own domain, so publish and test it on the live store.
+
+The agent can show prices in another currency than the page, for example when a shopper in Vietnam browses the US market. What decides the currency isn't confirmed.
 
 ## Theme settings
 
