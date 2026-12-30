@@ -5,7 +5,7 @@ import {
   type LoaderFunctionArgs,
   useLoaderData,
 } from "react-router";
-import { cartHandlers } from "~/.server/cart";
+import { loadCart } from "~/.server/cart";
 import { CartErrorBanner } from "~/components/cart/cart-error-banner";
 import { CartMain } from "~/components/cart/cart-main";
 import { useCart } from "~/components/cart/cart-store";
@@ -26,14 +26,10 @@ import { getFeaturedProducts } from "~/utils/featured-products";
  */
 export async function loader({ context, request }: LoaderFunctionArgs) {
   const { storefront } = context;
-  const { data: cartData } = await cartHandlers.get({
-    storefrontClient: storefront,
-    request,
-  });
 
   return data(
     {
-      cart: cartData.cart,
+      cart: await loadCart(request, storefront),
       featuredProducts: getFeaturedProducts(storefront),
     },
     { headers: { "Cache-Control": "no-store" } },
