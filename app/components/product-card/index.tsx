@@ -186,6 +186,8 @@ export function ProductCard({
               className={clsx([
                 "absolute inset-0",
                 "opacity-0 transition-opacity duration-300 group-hover:opacity-100",
+                // Touch screens never show it; hidden, it isn't downloaded.
+                "[@media(hover:none)]:hidden",
               ])}
               sizes="(min-width: 64em) 25vw, (min-width: 48em) 30vw, 45vw"
               data={secondImage}
