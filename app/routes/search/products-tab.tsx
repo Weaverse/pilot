@@ -3,11 +3,11 @@ import { useInView } from "react-intersection-observer";
 import { Button } from "~/components/button";
 import { Pagination } from "~/components/pagination";
 import { ProductsLoadedOnScroll } from "~/components/product-grid/products-loaded-on-scroll";
-import type { SearchProducts } from "./index";
 import { TabNoResults } from "./tab-no-results";
+import type { ProductSearchResults } from "./types";
 
 interface ProductsTabProps {
-  products: SearchProducts;
+  products: ProductSearchResults;
   productsCount: number;
   searchTerm: string;
 }

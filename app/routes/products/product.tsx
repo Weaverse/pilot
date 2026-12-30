@@ -38,7 +38,11 @@ export async function loader({ params, request, context }: LoaderFunctionArgs) {
   invariant(handle, "Missing productHandle param, check route filename");
 
   const { storefront, weaverse } = context;
-  const selectedOptions = getSelectedProductOptions(request);
+  // Search tracking (`_pos`, `_sid`...) isn't an option: as one, it would give
+  // every search its own cached copy of the product.
+  const selectedOptions = getSelectedProductOptions(request).filter(
+    ({ name }) => !name.startsWith("_"),
+  );
   const [{ shop, product: loadedProduct }, weaverseData] = await Promise.all([
     storefront
       .graphql(PRODUCT_QUERY, {

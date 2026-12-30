@@ -1,8 +1,8 @@
 import { ArticleCard } from "~/sections/blogs";
-import type { SearchArticle } from "./index";
+import type { ArticleSearchResult } from "./types";
 
 interface ArticlesGridProps {
-  articles: SearchArticle[];
+  articles: ArticleSearchResult[];
 }
 
 export function ArticlesGrid({ articles }: ArticlesGridProps) {

@@ -13,7 +13,7 @@ import type { ImageAspectRatio } from "~/types/others";
 import { cn } from "~/utils/cn";
 import { calculateAspectRatio, getImageLoadingPriority } from "~/utils/image";
 import { formatDate } from "~/utils/misc";
-import { searchResultQuery } from "~/utils/search-tracking";
+import { withTrackingParams } from "~/utils/search-tracking";
 
 interface BlogsProps
   extends
@@ -77,7 +77,7 @@ export interface ArticleCardProps {
   showReadmore: boolean;
   imageAspectRatio: ImageAspectRatio;
   className?: string;
-  /** Set on search results: goes on every link to the article. */
+  /** From a `search` result: the card's links carry them. */
   trackingParameters?: string | null;
 }
 
@@ -100,12 +100,12 @@ export function ArticleCard({
   className,
   trackingParameters,
 }: ArticleCardProps) {
-  const articlePath = `/blogs/${blogHandle}/${article.handle}${searchResultQuery(trackingParameters)}`;
   const image = article.image || PLACEHOLDER_IMAGE;
+  const articleHref = `/blogs/${blogHandle}/${article.handle}${withTrackingParams(trackingParameters)}`;
 
   return (
     <div className={cn("flex flex-col gap-5", className)}>
-      <Link to={articlePath} className="flex flex-col gap-5">
+      <Link to={articleHref} className="flex flex-col gap-5">
         <Image
           alt={image.altText || article.title}
           data={image}
@@ -115,7 +115,7 @@ export function ArticleCard({
         />
       </Link>
       <div className="space-y-2.5">
-        <Link to={articlePath} className="inline-block">
+        <Link to={articleHref} className="inline-block">
           <RevealUnderline className="text-xl leading-6">
             {article.title}
           </RevealUnderline>
@@ -132,7 +132,7 @@ export function ArticleCard({
         )}
         {showReadmore && (
           <div>
-            <Link to={articlePath} variant="underline">
+            <Link to={articleHref} variant="underline">
               Read more →
             </Link>
           </div>

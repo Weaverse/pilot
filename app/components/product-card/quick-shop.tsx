@@ -31,7 +31,7 @@ import type { ProductVariantFragment } from "~/graphql/fragments";
 import type { loader as productApiLoader } from "~/routes/api/product";
 import JudgemeStarsRating from "~/sections/main-product/judgeme-stars-rating";
 import type { ThemeSettings } from "~/types/weaverse";
-import { searchResultQuery } from "~/utils/search-tracking";
+import { withTrackingParams } from "~/utils/search-tracking";
 
 interface QuickViewData {
   product: ProductFormData;
@@ -191,7 +191,7 @@ function QuickShopContent({
             />
           )}
           <Link
-            to={`/products/${product.handle}${searchResultQuery(trackingParameters)}`}
+            to={`/products/${product.handle}${withTrackingParams(trackingParameters)}`}
             prefetch="intent"
             variant="underline"
             className="w-fit"
@@ -209,6 +209,7 @@ interface QuickShopTriggerProps {
   showOnHover?: boolean;
   buttonType?: "icon" | "text";
   panelType?: "modal" | "drawer";
+  /** From a `search` result: the link to the product page carries them. */
   trackingParameters?: string | null;
 }
 

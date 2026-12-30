@@ -3,8 +3,8 @@ import { Image } from "~/components/image";
 import { Link } from "~/components/link";
 import { RevealUnderline } from "~/components/reveal-underline";
 import { calculateAspectRatio } from "~/utils/image";
-import { searchResultQuery } from "~/utils/search-tracking";
-import type { SearchPage } from "./index";
+import { withTrackingParams } from "~/utils/search-tracking";
+import type { PageSearchResult } from "./types";
 
 const PLACEHOLDER_IMAGE = {
   url: IMAGES_PLACEHOLDERS.image,
@@ -40,45 +40,46 @@ function getPageExcerpt(body?: string, maxLength: number = 120): string {
   return `${truncated}...`;
 }
 
+function getPageHref({ handle, trackingParameters }: PageSearchResult) {
+  return `/pages/${handle}${withTrackingParams(trackingParameters)}`;
+}
+
 interface PagesListProps {
-  pages: SearchPage[];
+  pages: PageSearchResult[];
 }
 
 export function PagesList({ pages }: PagesListProps) {
   return (
     <div className="grid grid-cols-1 gap-x-4 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-      {pages.map((page) => {
-        const pagePath = `/pages/${page.handle}${searchResultQuery(page.trackingParameters)}`;
-        return (
-          <div key={page.id} className="flex flex-col gap-5">
-            <Link to={pagePath} className="flex flex-col gap-5">
-              <Image
-                alt={page.title}
-                data={PLACEHOLDER_IMAGE}
-                aspectRatio={calculateAspectRatio(PLACEHOLDER_IMAGE, "16/9")}
-                sizes="(min-width: 768px) 50vw, 100vw"
-              />
+      {pages.map((page) => (
+        <div key={page.id} className="flex flex-col gap-5">
+          <Link to={getPageHref(page)} className="flex flex-col gap-5">
+            <Image
+              alt={page.title}
+              data={PLACEHOLDER_IMAGE}
+              aspectRatio={calculateAspectRatio(PLACEHOLDER_IMAGE, "16/9")}
+              sizes="(min-width: 768px) 50vw, 100vw"
+            />
+          </Link>
+          <div className="space-y-2.5">
+            <Link to={getPageHref(page)} className="inline-block">
+              <RevealUnderline className="text-xl leading-6">
+                {page.title}
+              </RevealUnderline>
             </Link>
-            <div className="space-y-2.5">
-              <Link to={pagePath} className="inline-block">
-                <RevealUnderline className="text-xl leading-6">
-                  {page.title}
-                </RevealUnderline>
+            {page.body && (
+              <p className="line-clamp-2 text-sm text-gray-600">
+                {getPageExcerpt(page.body)}
+              </p>
+            )}
+            <div>
+              <Link to={getPageHref(page)} variant="underline">
+                View page →
               </Link>
-              {page.body && (
-                <p className="line-clamp-2 text-sm text-gray-600">
-                  {getPageExcerpt(page.body)}
-                </p>
-              )}
-              <div>
-                <Link to={pagePath} variant="underline">
-                  View page →
-                </Link>
-              </div>
             </div>
           </div>
-        );
-      })}
+        </div>
+      ))}
     </div>
   );
 }

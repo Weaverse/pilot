@@ -5,7 +5,7 @@ import type {
   NormalizedPredictiveSearch,
   NormalizedPredictiveSearchResults,
 } from "~/types/predictive-search";
-import { searchResultQuery } from "~/utils/search-tracking";
+import { withTrackingParams } from "~/utils/search-tracking";
 
 export const NO_PREDICTIVE_SEARCH_RESULTS: NormalizedPredictiveSearchResults = [
   { type: "queries", items: [] },
@@ -80,7 +80,7 @@ function normalizePredictiveSearchResults(
           image: product.featuredImage,
           title: product.title,
           vendor: product.vendor,
-          url: `${localePrefix}/products/${product.handle}${searchResultQuery(
+          url: `${localePrefix}/products/${product.handle}${withTrackingParams(
             product.trackingParameters,
             firstVariantParams.toString(),
           )}`,
@@ -100,7 +100,7 @@ function normalizePredictiveSearchResults(
         id: collection.id,
         image: collection.image,
         title: collection.title,
-        url: `${localePrefix}/collections/${collection.handle}${searchResultQuery(collection.trackingParameters)}`,
+        url: `${localePrefix}/collections/${collection.handle}${withTrackingParams(collection.trackingParameters)}`,
       })),
     });
   }
@@ -114,7 +114,7 @@ function normalizePredictiveSearchResults(
         id: page.id,
         image: undefined,
         title: page.title,
-        url: `${localePrefix}/pages/${page.handle}${searchResultQuery(page.trackingParameters)}`,
+        url: `${localePrefix}/pages/${page.handle}${withTrackingParams(page.trackingParameters)}`,
       })),
     });
   }
@@ -128,7 +128,7 @@ function normalizePredictiveSearchResults(
         id: article.id,
         image: article.image,
         title: article.title,
-        url: `${localePrefix}/blogs/${article.blog.handle}/${article.handle}${searchResultQuery(article.trackingParameters)}`,
+        url: `${localePrefix}/blogs/${article.blog.handle}/${article.handle}${withTrackingParams(article.trackingParameters)}`,
       })),
     });
   }

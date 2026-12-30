@@ -8,7 +8,7 @@ import {
 import { useProductGridStore } from "./store";
 
 interface ProductsLoadedOnScrollProps {
-  /** Search results also carry `trackingParameters` for their links. */
+  /** `trackingParameters` come with search results only. */
   nodes: (ProductCardFragment & { trackingParameters?: string | null })[];
   inView: boolean;
   nextPageUrl: string;

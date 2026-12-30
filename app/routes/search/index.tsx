@@ -8,7 +8,7 @@ import { Icon } from "~/components/icon";
 import { SearchView } from "~/components/root/analytics-views";
 import { Section } from "~/components/section";
 import { PRODUCT_CARD_FRAGMENT } from "~/graphql/fragments";
-import { CACHE_DEFAULT } from "~/utils/cache";
+import { CACHE_NONE } from "~/utils/cache";
 import { getFeaturedProducts } from "~/utils/featured-products";
 import { getPaginationVariables } from "~/utils/pagination";
 import { seoMetaFromMatches } from "~/utils/seo";
@@ -21,7 +21,13 @@ import { PopularKeywords } from "./popular-searches";
 import { ProductsTab } from "./products-tab";
 import { SearchTabs } from "./search-tabs";
 import { TabNoResults } from "./tab-no-results";
-import type { SearchCounts, SearchType } from "./types";
+import type {
+  ArticleSearchResult,
+  PageSearchResult,
+  ProductSearchResults,
+  SearchCounts,
+  SearchType,
+} from "./types";
 import { getRequestUrl } from "~/utils/request-url";
 
 export async function loader({
@@ -29,50 +35,48 @@ export async function loader({
   context: { storefront },
 }: LoaderFunctionArgs) {
   const { searchParams } = getRequestUrl(request);
-  const searchTerm = searchParams.get("q")?.trim() ?? "";
+  const searchTerm = searchParams.get("q")?.trim() || "";
 
-  let products: SearchProducts = {
-    nodes: [],
-    pageInfo: {
-      startCursor: null,
-      endCursor: null,
-      hasNextPage: false,
-      hasPreviousPage: false,
-    },
+  let products: ProductSearchResults = {
     totalCount: 0,
+    nodes: [],
+    pageInfo: null,
   };
-  let articles: SearchArticle[] = [];
-  let pages: SearchPage[] = [];
-  let collections: SearchPageQuery["collections"]["nodes"] = [];
+  let articles: ArticleSearchResult[] = [];
+  let pages: PageSearchResult[] = [];
+  let collections: SearchPageQuery["collections"] = { nodes: [] };
 
   if (searchTerm) {
-    const results = unwrapStorefront(
+    const searchData = unwrapStorefront(
       await storefront.graphql(SEARCH_PAGE_QUERY, {
         variables: {
           searchTerm,
-          // `search` returns no collections; their own query matches titles.
-          collectionQuery: `title:*${searchTerm}*`,
           ...getPaginationVariables(request, { pageBy: 16 }),
         },
-        cache: CACHE_DEFAULT,
+        // Shopify only records searches that reach it, and ties each one to the
+        // shopper's session.
+        cache: CACHE_NONE,
       }),
     );
 
     products = {
-      ...results.products,
-      nodes: results.products.nodes.filter(isProduct),
+      ...searchData.products,
+      nodes: searchData.products.nodes.filter(
+        (node) => node.__typename === "Product",
+      ),
     };
-    articles = results.articles.nodes.filter(isArticle);
-    pages = results.pages.nodes.filter(isPage);
-    collections = results.collections.nodes;
+    articles = searchData.articles.nodes.filter(
+      (node) => node.__typename === "Article",
+    );
+    pages = searchData.pages.nodes.filter((node) => node.__typename === "Page");
+    collections = searchData.collections;
   }
 
   const counts: SearchCounts = {
-    // Every match, not only the page loaded so far.
     products: products.totalCount,
     articles: articles.length,
     pages: pages.length,
-    collections: collections.length,
+    collections: collections?.nodes?.length || 0,
   };
 
   const totalResults =
@@ -104,7 +108,7 @@ export async function loader({
     products,
     articles,
     pages,
-    collections,
+    collections: collections?.nodes || [],
     counts,
     recommendations: hasResults
       ? Promise.resolve(null)
@@ -235,23 +239,22 @@ const SEARCH_PAGE_QUERY = gql(
     $language: LanguageCode
     $last: Int
     $searchTerm: String!
-    $collectionQuery: String
     $startCursor: String
   ) @inContext(country: $country, language: $language) {
     products: search(
-      query: $searchTerm
-      types: [PRODUCT]
       first: $first
       last: $last
       before: $startCursor
       after: $endCursor
+      query: $searchTerm
+      types: [PRODUCT]
     ) {
       totalCount
       nodes {
         __typename
         ... on Product {
-          ...ProductCard
           trackingParameters
+          ...ProductCard
         }
       }
       pageInfo {
@@ -262,7 +265,7 @@ const SEARCH_PAGE_QUERY = gql(
       }
     }
 
-    articles: search(query: $searchTerm, types: [ARTICLE], first: 20) {
+    articles: search(first: 20, query: $searchTerm, types: [ARTICLE]) {
       nodes {
         __typename
         ... on Article {
@@ -278,7 +281,6 @@ const SEARCH_PAGE_QUERY = gql(
           }
           publishedAt
           excerpt
-          contentHtml
           blog {
             handle
             title
@@ -287,7 +289,7 @@ const SEARCH_PAGE_QUERY = gql(
       }
     }
 
-    pages: search(query: $searchTerm, types: [PAGE], first: 20) {
+    pages: search(first: 20, query: $searchTerm, types: [PAGE]) {
       nodes {
         __typename
         ... on Page {
@@ -300,7 +302,8 @@ const SEARCH_PAGE_QUERY = gql(
       }
     }
 
-    collections(first: 20, query: $collectionQuery, sortKey: RELEVANCE) {
+    # Shopify's search query doesn't return collections.
+    collections(first: 20, query: $searchTerm, sortKey: RELEVANCE) {
       nodes {
         id
         title
@@ -318,34 +321,4 @@ const SEARCH_PAGE_QUERY = gql(
   [PRODUCT_CARD_FRAGMENT],
 );
 
-type SearchPageQuery = StorefrontApi.ResultOf<typeof SEARCH_PAGE_QUERY>;
-type SearchNode = SearchPageQuery["products"]["nodes"][number];
-type SearchProduct = Extract<SearchNode, { __typename: "Product" }>;
-
-export type SearchProducts = Omit<SearchPageQuery["products"], "nodes"> & {
-  nodes: SearchProduct[];
-};
-export type SearchArticle = Extract<
-  SearchPageQuery["articles"]["nodes"][number],
-  { __typename: "Article" }
->;
-export type SearchPage = Extract<
-  SearchPageQuery["pages"]["nodes"][number],
-  { __typename: "Page" }
->;
-
-function isProduct(node: SearchNode): node is SearchProduct {
-  return node.__typename === "Product";
-}
-
-function isArticle(
-  node: SearchPageQuery["articles"]["nodes"][number],
-): node is SearchArticle {
-  return node.__typename === "Article";
-}
-
-function isPage(
-  node: SearchPageQuery["pages"]["nodes"][number],
-): node is SearchPage {
-  return node.__typename === "Page";
-}
+export type SearchPageQuery = StorefrontApi.ResultOf<typeof SEARCH_PAGE_QUERY>;
