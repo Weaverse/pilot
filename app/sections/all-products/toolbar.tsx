@@ -7,6 +7,7 @@ import {
 import { BreadCrumb } from "~/components/breadcrumb";
 import { SortDropdown } from "~/components/product-grid/sort-dropdown";
 import { useProductGridStore } from "~/components/product-grid/store";
+import { elementAttributes } from "~/utils/element-attributes";
 
 interface AllProductsToolbarData {
   enableSort: boolean;
@@ -46,7 +47,7 @@ function AllProductsToolbar(props: AllProductsToolbarProps) {
   ];
 
   return (
-    <div {...rest}>
+    <div {...elementAttributes(rest)}>
       <div className="border-b border-gray-400 py-4">
         <div className="flex w-full items-center justify-between gap-4 md:gap-8">
           <div className="hidden items-center gap-2 md:flex">

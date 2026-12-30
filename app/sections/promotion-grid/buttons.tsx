@@ -2,6 +2,7 @@ import {
   createSchema,
   type WeaverseComponentProps,
 } from "@weaverse/hydrogen/react-router";
+import { elementAttributes } from "~/utils/element-attributes";
 
 interface ButtonItemsProps extends WeaverseComponentProps {
   gap: number;
@@ -10,7 +11,11 @@ interface ButtonItemsProps extends WeaverseComponentProps {
 function PromotionItemButtons(props: ButtonItemsProps) {
   const { gap, children, ...rest } = props;
   return (
-    <div {...rest} className="mt-3 flex" style={{ gap: `${gap}px` }}>
+    <div
+      {...elementAttributes(rest)}
+      className="mt-3 flex"
+      style={{ gap: `${gap}px` }}
+    >
       {children}
     </div>
   );

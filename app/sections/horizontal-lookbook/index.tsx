@@ -4,6 +4,7 @@ import {
   type WeaverseComponentProps,
 } from "@weaverse/hydrogen/react-router";
 import { Children, type CSSProperties } from "react";
+import { elementAttributes } from "~/utils/element-attributes";
 
 interface HorizontalLookbookProps extends WeaverseComponentProps {
   ref?: React.Ref<HTMLElement>;
@@ -24,7 +25,7 @@ export default function HorizontalLookbook(props: HorizontalLookbookProps) {
   return (
     <section
       ref={ref}
-      {...rest}
+      {...elementAttributes(rest)}
       className="lookbook relative"
       style={
         {

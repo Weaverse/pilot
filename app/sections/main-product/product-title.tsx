@@ -4,6 +4,7 @@ import {
 } from "@weaverse/hydrogen/react-router";
 import { useLoaderData } from "react-router";
 import type { loader as productRouteLoader } from "~/routes/products/product";
+import { elementAttributes } from "~/utils/element-attributes";
 
 interface ProductTitleProps extends WeaverseComponentProps {
   headingTag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
@@ -18,7 +19,7 @@ export default function ProductTitle(props: ProductTitleProps) {
   }
 
   return (
-    <div {...rest}>
+    <div {...elementAttributes(rest)}>
       <Tag className="h2 leading-[1.1] tracking-tight!">{product.title}</Tag>
     </div>
   );

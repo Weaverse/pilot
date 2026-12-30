@@ -8,6 +8,7 @@ import type { LoaderFunctionArgs, MetaArgs } from "react-router";
 import { useLoaderData, useLocation, useNavigate } from "react-router";
 import invariant from "tiny-invariant";
 import { redirectIfHandleIsLocalized } from "~/.server/redirect";
+import { selectRequestedVariant } from "~/.server/requested-variant";
 import { seoPayload } from "~/.server/seo";
 import {
   type ProductFormData,
@@ -42,7 +43,7 @@ export async function loader({ params, request, context }: LoaderFunctionArgs) {
   const selectedOptions = getSelectedProductOptions(request).filter(
     ({ name }) => !name.startsWith("_"),
   );
-  const [{ shop, product }, weaverseData] = await Promise.all([
+  const [{ shop, product: loadedProduct }, weaverseData] = await Promise.all([
     storefront
       .graphql(PRODUCT_QUERY, {
         variables: { handle, selectedOptions },
@@ -53,10 +54,16 @@ export async function loader({ params, request, context }: LoaderFunctionArgs) {
     // Add other queries here, so that they are loaded in parallel
   ]);
 
-  if (!product?.id) {
+  if (!loadedProduct?.id) {
     throw new Response("product", { status: 404 });
   }
-  redirectIfHandleIsLocalized(request, { handle, data: product });
+  redirectIfHandleIsLocalized(request, { handle, data: loadedProduct });
+
+  const { product, isRequestedVariantMissing } = await selectRequestedVariant({
+    storefront,
+    product: loadedProduct,
+    selectedOptions,
+  });
 
   // Use Hydrogen/Remix streaming for recommended products
   const recommended = getRecommendedProducts(storefront, product.id);
@@ -70,6 +77,7 @@ export async function loader({ params, request, context }: LoaderFunctionArgs) {
     recommended,
     complementary,
     selectedOptions,
+    isRequestedVariantMissing,
   };
 }
 
@@ -132,6 +140,7 @@ export default function Product() {
       replace: true,
       preventScrollReset: true,
       // The market selector reads it: the loader data may be a variant behind.
+      // It also tells the unavailable-variant notice that the shopper picked.
       state: { variantId: result.selectedVariant?.id },
       ...(result.status === "resolved"
         ? { defaultShouldRevalidate: false }

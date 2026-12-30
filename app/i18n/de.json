@@ -53,7 +53,8 @@
     "add": "Hinzufügen",
     "remove": "Entfernen",
     "pictureOf": "Bild von {{name}}",
-    "secondPictureOf": "Zweites Bild von {{name}}"
+    "secondPictureOf": "Zweites Bild von {{name}}",
+    "combinationUnavailable": "Die Kombination aus Ihrem Link ist nicht verfügbar. Sie sehen stattdessen {{variant}}."
   },
   "newsletter": {
     "popup": {

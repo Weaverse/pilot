@@ -9,6 +9,8 @@ import { cva } from "class-variance-authority";
 import clsx from "clsx";
 import { Image } from "~/components/image";
 import { ScrollReveal } from "~/components/scroll-reveal";
+import { elementAttributes } from "~/utils/element-attributes";
+import { imageOrPlaceholder } from "~/utils/placeholder";
 
 const variants = cva("h-(--image-height) rounded-md", {
   variants: {
@@ -36,16 +38,15 @@ interface ImageGalleryItemProps
 
 function ImageGalleryItem(props: ImageGalleryItemProps) {
   const { src, columnSpan, hideOnMobile, ...rest } = props;
-  const data = typeof src === "object" ? src : { url: src, altText: src };
   return (
     <ScrollReveal
       animation="clip-up"
-      {...rest}
+      {...elementAttributes(rest)}
       className={clsx(variants({ columnSpan, hideOnMobile }))}
     >
       <Image
         loading="lazy"
-        data={data}
+        data={imageOrPlaceholder(src)}
         width={1000}
         sizes="(min-width: 45em) 50vw, 100vw"
       />

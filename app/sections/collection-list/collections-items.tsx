@@ -7,6 +7,7 @@ import { Pagination } from "~/components/pagination";
 import type { CollectionsQuery } from "~/routes/collections/list";
 import type { ImageAspectRatio } from "~/types/others";
 import { cn } from "~/utils/cn";
+import { elementAttributes } from "~/utils/element-attributes";
 import { getImageLoadingPriority } from "~/utils/image";
 import { CollectionCard } from "./collection-card";
 
@@ -36,7 +37,7 @@ function CollectionsItems(props: CollectionsItemsProps) {
     ...rest
   } = props;
   return (
-    <div {...rest}>
+    <div {...elementAttributes(rest)}>
       <Pagination connection={collections}>
         {({
           nodes,

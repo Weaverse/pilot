@@ -12,7 +12,10 @@ import { useEffect, useRef, useState } from "react";
 import { Image } from "~/components/image";
 import { Link } from "~/components/link";
 import { Money } from "~/components/money";
+import { useWeaverseStudioCheck } from "~/hooks/use-weaverse-studio-check";
 import { CACHE_DEFAULT } from "~/utils/cache";
+import { elementAttributes } from "~/utils/element-attributes";
+import { imageOrPlaceholder, PLACEHOLDER_PRODUCTS } from "~/utils/placeholder";
 import { unwrapStorefront } from "~/utils/storefront";
 
 const SHOPPABLE_VIDEO_PRODUCT_QUERY = gql(`
@@ -58,21 +61,19 @@ interface ShoppableVideoItemProps
  * with reduced motion start it themselves.
  */
 export default function ShoppableVideoItem(props: ShoppableVideoItemProps) {
-  // `product` is only read by the loader; keep it off the DOM.
   let {
     ref,
     video,
     videoUrl,
     poster,
-    product: _product,
+    product: selectedProduct,
     loaderData,
     ...rest
   } = props;
   let videoRef = useRef<HTMLVideoElement>(null);
   let src = video?.url || videoUrl;
-  let posterData =
-    typeof poster === "string" ? { url: poster, altText: "" } : poster;
   let item = loaderData?.product;
+  let isDesignMode = useWeaverseStudioCheck();
   let [isNear, setIsNear] = useState(false);
 
   // Load nothing of the video until its section is one screen away. The section
@@ -127,14 +128,14 @@ export default function ShoppableVideoItem(props: ShoppableVideoItemProps) {
   return (
     <div
       ref={ref}
-      {...rest}
+      {...elementAttributes(rest)}
       className="relative aspect-9/16 w-[min(70vw,18rem)] shrink-0 snap-start overflow-hidden rounded-(--radius) bg-gray-100"
     >
       {src ? (
         <video
           ref={videoRef}
           src={src}
-          poster={posterData?.url}
+          poster={typeof poster === "string" ? poster : poster?.url}
           muted
           loop
           playsInline
@@ -143,13 +144,11 @@ export default function ShoppableVideoItem(props: ShoppableVideoItemProps) {
           className="h-full w-full cursor-pointer object-cover"
         />
       ) : (
-        posterData?.url && (
-          <Image
-            data={posterData}
-            sizes="18rem"
-            className="h-full w-full object-cover"
-          />
-        )
+        <Image
+          data={imageOrPlaceholder(poster)}
+          sizes="18rem"
+          className="h-full w-full object-cover"
+        />
       )}
       {item && (
         <Link
@@ -169,6 +168,21 @@ export default function ShoppableVideoItem(props: ShoppableVideoItemProps) {
             <Money as="span" data={item.priceRange.minVariantPrice} />
           </span>
         </Link>
+      )}
+      {isDesignMode && !selectedProduct?.handle && (
+        <div className="absolute inset-x-3 bottom-3 flex items-center gap-3 bg-white/90 p-2 text-sm backdrop-blur-sm">
+          <Image
+            data={{ url: PLACEHOLDER_PRODUCTS[0].image, altText: "" }}
+            sizes="48px"
+            className="h-12 w-12 shrink-0 rounded-sm object-cover"
+          />
+          <span className="min-w-0">
+            <span className="block truncate font-medium">
+              {PLACEHOLDER_PRODUCTS[0].title}
+            </span>
+            {PLACEHOLDER_PRODUCTS[0].price}
+          </span>
+        </div>
       )}
     </div>
   );

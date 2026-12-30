@@ -31,8 +31,9 @@ const CACHE_DIR = new URL(
  */
 export async function loadComponent<T = Record<string, ComponentType<never>>>(
   entry: string,
+  stubs?: Record<string, string>,
 ): Promise<T> {
-  return loadAppModule<T>(entry);
+  return loadAppModule<T>(entry, stubs);
 }
 
 /**

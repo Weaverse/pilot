@@ -11,6 +11,7 @@ import { useEffect, useRef, useState } from "react";
 import { useIsClientMount } from "~/hooks/use-is-client-mount";
 import type { ThemeSettings } from "~/types/weaverse";
 import { cn } from "~/utils/cn";
+import { rootAttributes } from "~/utils/element-attributes";
 import type { BackgroundImageProps } from "./background-image";
 import { backgroundInputs } from "./background-image";
 import type { OverlayProps } from "./overlay";
@@ -139,8 +140,8 @@ export function Section(props: SectionProps) {
 
   return (
     <Component
+      {...rootAttributes(rest)}
       ref={setRefs}
-      {...rest}
       style={style}
       className={cn(
         variants({ padding: width, overflow, className }),

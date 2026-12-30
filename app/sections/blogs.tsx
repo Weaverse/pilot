@@ -22,7 +22,6 @@ interface BlogsProps
 
 export default function Blogs(props: BlogsProps) {
   const {
-    ref,
     showExcerpt,
     showAuthor,
     showDate,

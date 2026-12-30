@@ -6,6 +6,7 @@ import {
 import type { VariantProps } from "class-variance-authority";
 import { cva } from "class-variance-authority";
 import type { CSSProperties } from "react";
+import { elementAttributes } from "~/utils/element-attributes";
 
 const variants = cva("flex flex-col sm:grid sm:grid-cols-4", {
   variants: {
@@ -40,7 +41,7 @@ function ImageGalleyItems(props: ImageGalleyItemsProps) {
 
   return (
     <div
-      {...rest}
+      {...elementAttributes(rest)}
       className={variants({ gap })}
       style={{ "--image-height": `${height}px` } as CSSProperties}
     >

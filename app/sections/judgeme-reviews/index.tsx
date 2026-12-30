@@ -101,8 +101,9 @@ export default function JudgemeReviewSection(props: JudgemeReviewSectionProps) {
   }
 
   return (
-    <div ref={inViewRef}>
-      <Section as="div" ref={ref} {...rest} overflow="unset" id={sectionId}>
+    // The rating's scroll target, apart from the section's own anchor.
+    <div ref={inViewRef} id={sectionId}>
+      <Section as="div" ref={ref} {...rest} overflow="unset">
         {children}
       </Section>
     </div>

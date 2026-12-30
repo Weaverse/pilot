@@ -5,6 +5,7 @@ import {
 import { useEffect } from "react";
 import { Icon } from "~/components/icon";
 import { cn } from "~/utils/cn";
+import { elementAttributes } from "~/utils/element-attributes";
 import { ReviewItem, type ReviewItemProps } from "./review-item";
 import { useJudgemeStore } from "./store";
 
@@ -148,7 +149,7 @@ export default function ReviewList(props: ReviewListProps) {
 
   if (data?.reviews?.length) {
     return (
-      <div {...rest}>
+      <div {...elementAttributes(rest)}>
         <div className="flex w-full flex-col gap-6 py-6 md:col-span-2">
           <div className="relative space-y-8 divide-y divide-gray-200">
             {data.reviews.map((review) => (

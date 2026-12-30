@@ -14,6 +14,7 @@ import type { OverlayProps } from "~/components/overlay";
 import { Overlay, overlayInputs } from "~/components/overlay";
 import { ScrollReveal } from "~/components/scroll-reveal";
 import type { ImageAspectRatio } from "~/types/others";
+import { elementAttributes } from "~/utils/element-attributes";
 import { calculateAspectRatio } from "~/utils/image";
 import type { FeaturedCollectionsLoaderData } from ".";
 
@@ -122,7 +123,7 @@ function CollectionItems(props: CollectionItemsData & WeaverseComponentProps) {
 
   return (
     <div
-      {...rest}
+      {...elementAttributes(rest)}
       className={clsx(
         [
           "snap-x snap-mandatory",

@@ -37,9 +37,21 @@ export const schema = createSchema({
     gap: 32,
     children: [
       { type: "heading", content: "Shop by category" },
-      { type: "tabbed-products--tab", label: "Best sellers" },
-      { type: "tabbed-products--tab", label: "New arrivals" },
-      { type: "tabbed-products--tab", label: "On sale" },
+      {
+        type: "tabbed-products--tab",
+        label: "Best sellers",
+        selectionMethod: "manual",
+      },
+      {
+        type: "tabbed-products--tab",
+        label: "New arrivals",
+        selectionMethod: "manual",
+      },
+      {
+        type: "tabbed-products--tab",
+        label: "On sale",
+        selectionMethod: "manual",
+      },
     ],
   },
 });

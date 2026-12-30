@@ -6,6 +6,7 @@ import type { VariantProps } from "class-variance-authority";
 import { cva } from "class-variance-authority";
 import { clsx } from "clsx";
 import { ScrollReveal } from "~/components/scroll-reveal";
+import { elementAttributes } from "~/utils/element-attributes";
 
 export interface ParagraphProps
   extends VariantProps<typeof variants>, Partial<WeaverseComponentProps> {
@@ -68,7 +69,7 @@ function Paragraph(props: ParagraphProps) {
   return (
     <ScrollReveal
       as={Tag}
-      {...rest}
+      {...elementAttributes(rest)}
       style={{ color }}
       className={clsx(variants({ textSize, width, alignment, className }))}
       suppressHydrationWarning

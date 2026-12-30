@@ -5,7 +5,10 @@ import {
 import type { VariantProps } from "class-variance-authority";
 import { cva } from "class-variance-authority";
 import { ProductCard } from "~/components/product-card";
+import { ProductCardPlaceholder } from "~/components/product-card/placeholder";
 import { Swimlane } from "~/components/swimlane";
+import { elementAttributes } from "~/utils/element-attributes";
+import { PLACEHOLDER_PRODUCTS } from "~/utils/placeholder";
 import type { FeaturedProductsLoaderData } from "./index";
 
 const variants = cva("", {
@@ -30,13 +33,21 @@ interface ProductItemsProps extends VariantProps<typeof variants> {}
 function ProductItems(props: ProductItemsProps) {
   const { gap, ...rest } = props;
   const parent = useParentInstance();
-  const products: FeaturedProductsLoaderData["products"] | undefined =
-    parent.data?.loaderData?.products;
+  const loaderData: FeaturedProductsLoaderData | undefined =
+    parent.data?.loaderData;
 
   return (
-    <div {...rest}>
+    <div {...elementAttributes(rest)}>
       <Swimlane className={variants({ gap })}>
-        {products?.nodes?.map((product) => (
+        {loaderData?.isPlaceholder &&
+          PLACEHOLDER_PRODUCTS.map((product) => (
+            <ProductCardPlaceholder
+              key={product.image}
+              product={product}
+              className="w-80 shrink-0 snap-start"
+            />
+          ))}
+        {loaderData?.products?.nodes?.map((product) => (
           <ProductCard
             key={product.id}
             product={product}

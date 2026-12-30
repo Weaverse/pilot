@@ -4,6 +4,7 @@ import {
 } from "@weaverse/hydrogen/react-router";
 import { Icon } from "~/components/icon";
 import { cn } from "~/utils/cn";
+import { elementAttributes } from "~/utils/element-attributes";
 
 interface EstimatedDeliveryProps extends WeaverseComponentProps {
   minDays: number;
@@ -31,7 +32,7 @@ export default function ProductEstimatedDelivery(
 
   return (
     <div
-      {...rest}
+      {...elementAttributes(rest)}
       className={cn("flex items-center gap-2 rounded-md px-4 py-3 text-sm")}
       style={{ color: textColor, backgroundColor }}
     >

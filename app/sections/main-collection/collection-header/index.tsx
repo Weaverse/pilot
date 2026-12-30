@@ -7,6 +7,7 @@ import type { CollectionQuery } from "~/routes/collections/collection-query";
 import { BreadCrumb } from "~/components/breadcrumb";
 import { Image } from "~/components/image";
 import { cn } from "~/utils/cn";
+import { elementAttributes } from "~/utils/element-attributes";
 
 interface CollectionHeaderData {
   showBreadcrumb: boolean;
@@ -51,7 +52,7 @@ function CollectionHeader(props: CollectionHeaderProps) {
   let hasBanner = showBanner && Boolean(banner);
 
   return (
-    <div {...rest} className="col-span-full py-10">
+    <div {...elementAttributes(rest)} className="col-span-full py-10">
       {showBreadcrumb && (
         <BreadCrumb page={collection.title} className="mb-2.5" />
       )}

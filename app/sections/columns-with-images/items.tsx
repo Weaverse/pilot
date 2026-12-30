@@ -3,6 +3,7 @@ import {
   type WeaverseComponentProps,
   IMAGES_PLACEHOLDERS,
 } from "@weaverse/hydrogen/react-router";
+import { elementAttributes } from "~/utils/element-attributes";
 
 interface ColumnsWithImagesItemsProps extends WeaverseComponentProps {
   gap: number;
@@ -13,7 +14,7 @@ function ColumnsWithImagesItems(props: ColumnsWithImagesItemsProps) {
 
   return (
     <div
-      {...rest}
+      {...elementAttributes(rest)}
       className="flex flex-col sm:grid sm:grid-cols-12"
       style={{ gap: `${gap}px` }}
     >

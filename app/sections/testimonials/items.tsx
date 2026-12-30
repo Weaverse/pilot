@@ -5,6 +5,7 @@ import {
 import type { VariantProps } from "class-variance-authority";
 import { cva } from "class-variance-authority";
 import { clsx } from "clsx";
+import { elementAttributes } from "~/utils/element-attributes";
 
 const variants = cva("grid lg:grid-cols-3", {
   variants: {
@@ -27,7 +28,7 @@ function TestimonialsItems(props: TestimonialsItemsProps) {
   const { gap, children, ...rest } = props;
 
   return (
-    <div {...rest} className={clsx(variants({ gap }))}>
+    <div {...elementAttributes(rest)} className={clsx(variants({ gap }))}>
       <div className="space-y-6">{children?.filter((_, i) => i % 3 === 0)}</div>
       <div className="space-y-6">{children?.filter((_, i) => i % 3 === 1)}</div>
       <div className="space-y-6">{children?.filter((_, i) => i % 3 === 2)}</div>

@@ -5,6 +5,7 @@ import {
 import type { VariantProps } from "class-variance-authority";
 import { cva } from "class-variance-authority";
 import clsx from "clsx";
+import { elementAttributes } from "~/utils/element-attributes";
 
 const variants = cva(
   "flex grow flex-col justify-center gap-5 px-4 py-6 md:px-8 md:py-8 [&_.paragraph]:mx-[unset] [&_.paragraph]:w-auto",
@@ -28,7 +29,7 @@ interface ImageWithTextContentProps
 function ImageWithTextContent(props: ImageWithTextContentProps) {
   const { alignment, children, ...rest } = props;
   return (
-    <div {...rest} className={clsx(variants({ alignment }))}>
+    <div {...elementAttributes(rest)} className={clsx(variants({ alignment }))}>
       {children}
     </div>
   );

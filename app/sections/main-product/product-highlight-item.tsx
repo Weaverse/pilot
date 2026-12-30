@@ -5,6 +5,7 @@ import {
 } from "@weaverse/hydrogen/react-router";
 import { Icon } from "~/components/icon";
 import { cn } from "~/utils/cn";
+import { elementAttributes } from "~/utils/element-attributes";
 
 let ICONS = {
   globe: "globe-duotone",
@@ -39,7 +40,7 @@ export default function ProductHighlightItem(props: HighlightItemProps) {
 
   return (
     <div
-      {...rest}
+      {...elementAttributes(rest)}
       className={cn(
         "flex gap-3",
         isGrid

@@ -6,6 +6,7 @@ import { useInView } from "react-intersection-observer";
 import { Icon } from "~/components/icon";
 import { Overlay } from "~/components/overlay";
 import { ScrollReveal } from "~/components/scroll-reveal";
+import { elementAttributes } from "~/utils/element-attributes";
 import { variants } from "./styles";
 import { type HeroVideoProps, SECTION_HEIGHTS } from "./types";
 
@@ -160,7 +161,7 @@ export default function HeroVideo(props: HeroVideoProps) {
     <ScrollReveal
       as="section"
       ref={ref}
-      {...rest}
+      {...elementAttributes(rest)}
       className="relative h-full w-full overflow-hidden"
       style={sectionStyle}
     >

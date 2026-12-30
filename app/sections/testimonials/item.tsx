@@ -6,6 +6,7 @@ import {
 import clsx from "clsx";
 import { Image } from "~/components/image";
 import { ScrollReveal } from "~/components/scroll-reveal";
+import { elementAttributes } from "~/utils/element-attributes";
 
 interface TestimonialItemProps extends WeaverseComponentProps {
   heading: string;
@@ -30,7 +31,7 @@ export default function TestimonialItem(props: TestimonialItemProps) {
   return (
     <ScrollReveal
       animation="slide-in"
-      {...rest}
+      {...elementAttributes(rest)}
       className={clsx(hideOnMobile && "hidden sm:block")}
     >
       <figure className="rounded-md bg-gray-50 p-6">

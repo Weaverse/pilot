@@ -53,7 +53,8 @@
     "add": "追加",
     "remove": "削除",
     "pictureOf": "{{name}}の画像",
-    "secondPictureOf": "{{name}}の2枚目の画像"
+    "secondPictureOf": "{{name}}の2枚目の画像",
+    "combinationUnavailable": "リンクで指定された組み合わせはご利用いただけません。代わりに{{variant}}を表示しています。"
   },
   "newsletter": {
     "popup": {

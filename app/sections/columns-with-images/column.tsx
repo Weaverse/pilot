@@ -11,7 +11,9 @@ import Link, { type LinkProps, linkContentInputs } from "~/components/link";
 import { ScrollReveal } from "~/components/scroll-reveal";
 import type { ImageAspectRatio } from "~/types/others";
 import { cn } from "~/utils/cn";
+import { elementAttributes } from "~/utils/element-attributes";
 import { calculateAspectRatio } from "~/utils/image";
+import { imageOrPlaceholder } from "~/utils/placeholder";
 
 const variants = cva("", {
   variants: {
@@ -50,18 +52,19 @@ function ColumnWithImageItem(props: ColumnWithImageItemProps) {
     size,
     ...rest
   } = props;
+  const image = imageOrPlaceholder(imageSrc);
 
   return (
     <ScrollReveal
       animation="clip-up"
-      {...rest}
+      {...elementAttributes(rest)}
       className={cn(variants({ size, hideOnMobile }))}
     >
       <Image
-        data={typeof imageSrc === "object" ? imageSrc : { url: imageSrc }}
+        data={image}
         sizes="auto"
         className="h-auto rounded-md"
-        aspectRatio={calculateAspectRatio(imageSrc, imageAspectRatio)}
+        aspectRatio={calculateAspectRatio(image, imageAspectRatio)}
       />
       <div className="mt-6 w-full space-y-3.5 text-center">
         {heading && <h6>{heading}</h6>}

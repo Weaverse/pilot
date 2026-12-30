@@ -53,7 +53,8 @@
     "add": "जोड़ें",
     "remove": "हटाएँ",
     "pictureOf": "{{name}} की तस्वीर",
-    "secondPictureOf": "{{name}} की दूसरी तस्वीर"
+    "secondPictureOf": "{{name}} की दूसरी तस्वीर",
+    "combinationUnavailable": "आपके लिंक वाला विकल्प उपलब्ध नहीं है। इसकी जगह आप {{variant}} देख रहे हैं।"
   },
   "newsletter": {
     "popup": {

@@ -434,6 +434,7 @@ import { Image } from "~/components/image";
 import { Link } from "~/components/link";
 import { Money } from "~/components/money";
 import { CACHE_LONG } from "~/utils/cache";
+import { elementAttributes } from "~/utils/element-attributes";
 import { unwrapStorefront } from "~/utils/storefront";
 
 // `$country`/`$language` are filled by the storefront client from the request.
@@ -507,7 +508,7 @@ export default function CollectionSpotlight(props: CollectionSpotlightProps) {
   const collection = loaderData?.collection;
 
   return (
-    <section {...rest} className="px-4 py-8">
+    <section {...elementAttributes(rest)} className="px-4 py-8">
       {heading && <h2 className="mb-6 text-center">{heading}</h2>}
       {collection ? (
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">

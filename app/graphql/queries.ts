@@ -112,6 +112,32 @@ export const PRODUCT_QUERY = gql(
   [MEDIA_FRAGMENT, PRODUCT_OPTION_FRAGMENT],
 );
 
+/** Only what matching a link's options needs, so 250 variants stay cheap. */
+export const VARIANT_OPTIONS_QUERY = gql(`
+  query variantOptions(
+    $country: CountryCode
+    $language: LanguageCode
+    $handle: String!
+    $after: String
+  ) @inContext(country: $country, language: $language) {
+    product(handle: $handle) {
+      variants(first: 250, after: $after) {
+        nodes {
+          availableForSale
+          selectedOptions {
+            name
+            value
+          }
+        }
+        pageInfo {
+          hasNextPage
+          endCursor
+        }
+      }
+    }
+  }
+`);
+
 export const PRODUCT_VARIANTS_QUERY = gql(
   `
   query productVariants(

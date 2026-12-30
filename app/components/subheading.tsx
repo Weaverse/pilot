@@ -6,6 +6,7 @@ import type { VariantProps } from "class-variance-authority";
 import { cva } from "class-variance-authority";
 import { ScrollReveal } from "~/components/scroll-reveal";
 import { cn } from "~/utils/cn";
+import { elementAttributes } from "~/utils/element-attributes";
 
 const variants = cva("subheading", {
   variants: {
@@ -51,7 +52,7 @@ function SubHeading(props: SubHeadingProps) {
   return (
     <ScrollReveal
       as={Tag}
-      {...rest}
+      {...elementAttributes(rest)}
       style={{ color }}
       className={cn(variants({ size, weight, alignment, className }))}
     >

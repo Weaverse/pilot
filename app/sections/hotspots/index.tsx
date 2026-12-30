@@ -13,11 +13,12 @@ import type { SectionProps } from "~/components/section";
 import { Section } from "~/components/section";
 import type { ImageAspectRatio } from "~/types/others";
 import { calculateAspectRatio } from "~/utils/image";
+import { imageOrPlaceholder } from "~/utils/placeholder";
 
 interface HotspotsProps
   extends Omit<SectionProps, "content">, Omit<HeadingProps, "as" | "ref"> {
   headingTagName?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
-  image: string;
+  image: WeaverseImage | string;
   aspectRatio: ImageAspectRatio;
 }
 
@@ -37,13 +38,9 @@ function Hotspots(props: HotspotsProps) {
     image,
     aspectRatio,
     children,
-    ref,
     ...rest
   } = props;
-  const imageData: Partial<WeaverseImage> =
-    typeof image === "string"
-      ? { url: image, altText: "Hotspots image" }
-      : image;
+  const imageData = imageOrPlaceholder(image);
 
   return (
     <Section {...rest} overflow="unset">

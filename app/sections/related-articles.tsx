@@ -4,6 +4,7 @@ import Heading from "~/components/heading";
 import { layoutInputs, Section, type SectionProps } from "~/components/section";
 import { Swimlane } from "~/components/swimlane";
 import type { ArticleFragment } from "~/routes/blogs/article";
+import { elementAttributes } from "~/utils/element-attributes";
 import { getImageLoadingPriority } from "~/utils/image";
 import { ArticleCard, type ArticleCardProps } from "./blogs";
 
@@ -16,7 +17,6 @@ interface RelatedArticlesProps
 
 export default function RelatedArticles(props: RelatedArticlesProps) {
   const {
-    ref,
     heading,
     showExcerpt,
     showAuthor,
@@ -53,7 +53,7 @@ export default function RelatedArticles(props: RelatedArticlesProps) {
       </Section>
     );
   }
-  return <section />;
+  return <section {...elementAttributes(rest)} />;
 }
 
 export const schema = createSchema({

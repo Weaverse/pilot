@@ -53,7 +53,8 @@
     "add": "إضافة",
     "remove": "إزالة",
     "pictureOf": "صورة {{name}}",
-    "secondPictureOf": "الصورة الثانية لـ {{name}}"
+    "secondPictureOf": "الصورة الثانية لـ {{name}}",
+    "combinationUnavailable": "التركيبة المحددة في الرابط غير متوفرة. يتم عرض {{variant}} بدلًا منها."
   },
   "newsletter": {
     "popup": {

@@ -7,6 +7,7 @@ import { useLoaderData } from "react-router";
 import { ProductBadges } from "~/components/product/badges";
 import { useSelectedVariant } from "~/components/product/product-form";
 import type { loader as productRouteLoader } from "~/routes/products/product";
+import { elementAttributes } from "~/utils/element-attributes";
 
 interface ProductBadgesComponentProps extends WeaverseComponentProps {}
 
@@ -20,7 +21,7 @@ export default function ProductBadgesComponent(
 
   return (
     <div
-      {...rest}
+      {...elementAttributes(rest)}
       className="absolute top-2 left-2 z-1 flex items-center gap-2 text-sm empty:hidden md:top-4 md:left-[calc(var(--thumbs-width,0px)+1rem)]"
     >
       <ProductBadges

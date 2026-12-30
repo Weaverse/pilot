@@ -5,6 +5,7 @@ import {
 } from "@weaverse/hydrogen/react-router";
 import type { VariantProps } from "class-variance-authority";
 import { cva } from "class-variance-authority";
+import { elementAttributes } from "~/utils/element-attributes";
 
 const variants = cva("mx-auto aspect-video w-full rounded-md", {
   variants: {
@@ -29,7 +30,7 @@ export default function VideoEmbedItem(props: VideoItemProps) {
   const { video, videoUrl, size, ...rest } = props;
   return (
     <iframe
-      {...rest}
+      {...elementAttributes(rest)}
       className={variants({ size })}
       src={video?.url || videoUrl}
       allowFullScreen

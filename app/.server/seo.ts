@@ -303,7 +303,7 @@ function collection({
   url: Request["url"];
 }): SeoConfig {
   return {
-    title: collectionData?.seo?.title,
+    title: collectionData?.seo?.title || collectionData?.title,
     description: truncate(
       collectionData?.seo?.description ?? collectionData?.description ?? "",
     ),
@@ -420,7 +420,7 @@ function blog({
   url: Request["url"];
 }): SeoConfig {
   return {
-    title: blogData?.seo?.title,
+    title: blogData?.seo?.title || blogData?.title,
     description: truncate(blogData?.seo?.description || ""),
     titleTemplate: "%s | Blog",
     url,

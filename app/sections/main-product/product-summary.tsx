@@ -4,6 +4,7 @@ import {
 } from "@weaverse/hydrogen/react-router";
 import { useLoaderData } from "react-router";
 import type { loader as productRouteLoader } from "~/routes/products/product";
+import { elementAttributes } from "~/utils/element-attributes";
 
 interface ProductSummaryProps extends WeaverseComponentProps {}
 
@@ -16,7 +17,7 @@ export default function ProductSummary(props: ProductSummaryProps) {
   }
 
   return (
-    <div {...rest} className="empty:hidden">
+    <div {...elementAttributes(rest)} className="empty:hidden">
       <p className="leading-relaxed">{product.summary}</p>
     </div>
   );

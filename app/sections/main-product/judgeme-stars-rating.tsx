@@ -11,6 +11,7 @@ import { StarRating } from "~/components/star-rating";
 import { usePrefixPathWithLocale } from "~/hooks/use-prefix-path-with-locale";
 import type { loader as productRouteLoader } from "~/routes/products/product";
 import type { JudgemeStarsRatingData } from "~/types/judgeme";
+import { elementAttributes } from "~/utils/element-attributes";
 
 interface JudgemeStarsRatingProps extends Partial<WeaverseComponentProps> {
   ref?: React.Ref<HTMLDivElement>;
@@ -89,7 +90,7 @@ export default function JudgemeStarsRating(props: JudgemeStarsRatingProps) {
 
   if (status === "idle" || status === "loading") {
     return (
-      <div {...rest} ref={ref} className="flex">
+      <div {...elementAttributes(rest)} ref={ref} className="flex">
         <div ref={inViewRef} className="inline-flex items-center gap-1">
           <Skeleton className="h-4 w-20 rounded-md" />
           <Skeleton className="h-4 w-8 rounded-md" />
@@ -100,7 +101,7 @@ export default function JudgemeStarsRating(props: JudgemeStarsRatingProps) {
 
   if (status === "error" || !data) {
     return (
-      <div {...rest} ref={ref}>
+      <div {...elementAttributes(rest)} ref={ref}>
         <div className={clsx("text-gray-500", !errorText && "hidden")}>
           {errorText}
         </div>
@@ -110,7 +111,7 @@ export default function JudgemeStarsRating(props: JudgemeStarsRatingProps) {
 
   return (
     <div
-      {...rest}
+      {...elementAttributes(rest)}
       ref={ref}
       onClick={
         onClickEvent !== "do-nothing"

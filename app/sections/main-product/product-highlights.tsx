@@ -4,6 +4,7 @@ import {
   type InspectorGroup,
 } from "@weaverse/hydrogen/react-router";
 import { cn } from "~/utils/cn";
+import { elementAttributes } from "~/utils/element-attributes";
 
 type ProductHighlightsLayout = "list" | "grid";
 
@@ -15,7 +16,7 @@ export default function ProductHighlights(props: ProductHighlightsProps) {
   let { layout, children, ...rest } = props;
 
   return (
-    <div {...rest}>
+    <div {...elementAttributes(rest)}>
       <div
         className={cn(
           "gap-3",

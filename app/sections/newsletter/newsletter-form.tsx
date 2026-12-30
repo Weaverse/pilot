@@ -8,6 +8,7 @@ import { Button } from "~/components/button";
 import { Icon } from "~/components/icon";
 import { ScrollReveal } from "~/components/scroll-reveal";
 import type { CustomerApiPlayLoad } from "~/routes/api/customer";
+import { elementAttributes } from "~/utils/element-attributes";
 
 interface NewsLetterInputProps extends WeaverseComponentProps {
   width: number;
@@ -27,7 +28,11 @@ function NewsLetterForm(props: NewsLetterInputProps) {
   const { ok, errorMessage } = data || {};
 
   return (
-    <div {...rest} className="mx-auto max-w-full" style={{ width }}>
+    <div
+      {...elementAttributes(rest)}
+      className="mx-auto max-w-full"
+      style={{ width }}
+    >
       <ScrollReveal
         as={Form}
         method="POST"

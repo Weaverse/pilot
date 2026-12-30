@@ -324,7 +324,7 @@ A parent has no variant of its own, so no option value should look selected and 
 +  if (isCombinedListing(product)) {
 +    const { minVariantPrice, maxVariantPrice } = product.priceRange;
 +    return (
-+      <div {...rest} className="flex gap-2 text-2xl/none">
++      <div {...elementAttributes(rest)} className="flex gap-2 text-2xl/none">
 +        <span className="flex gap-1">
 +          From
 +          <VariantPrices
@@ -344,7 +344,7 @@ A parent has no variant of its own, so no option value should look selected and 
 +  }
 +
    return (
-     <div {...rest}>
+     <div {...elementAttributes(rest)}>
        <VariantPrices
 ```
 
