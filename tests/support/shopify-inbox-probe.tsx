@@ -79,7 +79,7 @@ export function ChatProbe({ enabled }: { enabled: boolean }) {
         Overlays
       </button>
       {enabled && <ShopifyInbox />}
-      {enabled && <ShopifyInboxLauncher label="Chat with us" />}
+      {enabled && <ShopifyInboxLauncher label="Ask anything" />}
     </>
   );
 }

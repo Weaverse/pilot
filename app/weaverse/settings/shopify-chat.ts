@@ -49,9 +49,10 @@ export const shopifyChatSettings = {
       type: "text",
       label: "Theme button label",
       name: "shopifyChatCustomButtonLabel",
-      defaultValue: "Chat with us",
-      placeholder: "Chat with us",
-      helpText: "Leave empty for an icon-only button.",
+      defaultValue: "Ask anything",
+      placeholder: "Ask anything",
+      helpText:
+        'Leave empty for an icon-only button. If only your staff answers, use a label such as "Chat with us".',
       condition: (theme: ChatSettings) =>
         theme.shopifyChatEnabled === true &&
         theme.shopifyChatCustomButton === true,
