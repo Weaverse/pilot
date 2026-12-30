@@ -30,6 +30,7 @@ import { usePrefixPathWithLocale } from "~/hooks/use-prefix-path-with-locale";
 import JudgemeStarsRating from "~/sections/main-product/judgeme-stars-rating";
 import type { ThemeSettings } from "~/types/weaverse";
 import { calculateAspectRatio } from "~/utils/image";
+import { searchResultQuery } from "~/utils/search-tracking";
 import { ProductCardOptions } from "./product-card-options";
 import { QuickShopTrigger } from "./quick-shop";
 
@@ -41,11 +42,14 @@ export function ProductCard({
   className,
   aboveTheFold,
   viewContext = "recommendation",
+  trackingParameters,
 }: {
   product: ProductCardFragment;
   className?: string;
   aboveTheFold?: boolean;
   viewContext?: ProductCardViewContext;
+  /** Set on search results: goes on every link to the product. */
+  trackingParameters?: string | null;
 }) {
   let {
     pcardBackgroundColor,
@@ -105,6 +109,11 @@ export function ProductCard({
     ),
   );
 
+  const productPath = `/products/${product.handle}${searchResultQuery(
+    trackingParameters,
+    params.toString(),
+  )}`;
+
   const isVertical = pcardTitlePricesAlignment === "vertical";
   const isBestSellerProduct = badges
     .filter(Boolean)
@@ -149,7 +158,7 @@ export function ProductCard({
     >
       <div className="group relative">
         <Link
-          to={`/products/${product.handle}?${params.toString()}`}
+          to={productPath}
           prefetch="intent"
           onClick={() => {
             setIsClicked(true);
@@ -232,6 +241,7 @@ export function ProductCard({
             showOnHover={pcardShowQuickShopOnHover}
             buttonType={pcardQuickShopButtonType}
             panelType={pcardQuickShopPanelType}
+            trackingParameters={trackingParameters}
           />
         )}
       </div>
@@ -272,7 +282,7 @@ export function ProductCard({
           )}
         >
           <Link
-            to={`/products/${product.handle}?${params.toString()}`}
+            to={productPath}
             prefetch="intent"
             className="inline-block font-semibold"
           >
@@ -294,6 +304,7 @@ export function ProductCard({
         </div>
         <ProductCardOptions
           product={product}
+          trackingParameters={trackingParameters}
           selectedVariant={selectedVariant}
           setSelectedVariant={(variant: ProductVariantFragment) => {
             // Only show loading if variant has a different image

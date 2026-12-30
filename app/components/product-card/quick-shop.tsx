@@ -31,6 +31,7 @@ import type { ProductVariantFragment } from "~/graphql/fragments";
 import type { loader as productApiLoader } from "~/routes/api/product";
 import JudgemeStarsRating from "~/sections/main-product/judgeme-stars-rating";
 import type { ThemeSettings } from "~/types/weaverse";
+import { searchResultQuery } from "~/utils/search-tracking";
 
 interface QuickViewData {
   product: ProductFormData;
@@ -40,6 +41,7 @@ interface QuickViewData {
 interface QuickShopProps {
   data: QuickViewData;
   panelType?: "modal" | "drawer";
+  trackingParameters?: string | null;
 }
 
 /**
@@ -47,7 +49,11 @@ interface QuickShopProps {
  * not the product's) and resolves every combination locally, because the API
  * route loads all of the product's variants.
  */
-export function QuickShop({ data, panelType = "modal" }: QuickShopProps) {
+export function QuickShop({
+  data,
+  panelType = "modal",
+  trackingParameters,
+}: QuickShopProps) {
   const { product, variants } = data;
   return (
     <ProductProvider
@@ -56,7 +62,11 @@ export function QuickShop({ data, panelType = "modal" }: QuickShopProps) {
         adjacentVariants: variants.length ? variants : product.adjacentVariants,
       }}
     >
-      <QuickShopContent product={product} panelType={panelType} />
+      <QuickShopContent
+        product={product}
+        panelType={panelType}
+        trackingParameters={trackingParameters}
+      />
       {/* Sends `shopify:product:view` each time the quick view opens: Radix
           mounts the content on open, and isn't a native `<dialog>`, so the
           element sends on connect instead of the `dialog` trigger. */}
@@ -68,9 +78,11 @@ export function QuickShop({ data, panelType = "modal" }: QuickShopProps) {
 function QuickShopContent({
   product,
   panelType,
+  trackingParameters,
 }: {
   product: ProductFormData;
   panelType: "modal" | "drawer";
+  trackingParameters?: string | null;
 }) {
   const [quantity, setQuantity] = useState<number>(1);
   const selectedVariant = useSelectedVariant(product);
@@ -179,7 +191,7 @@ function QuickShopContent({
             />
           )}
           <Link
-            to={`/products/${product.handle}`}
+            to={`/products/${product.handle}${searchResultQuery(trackingParameters)}`}
             prefetch="intent"
             variant="underline"
             className="w-fit"
@@ -197,6 +209,7 @@ interface QuickShopTriggerProps {
   showOnHover?: boolean;
   buttonType?: "icon" | "text";
   panelType?: "modal" | "drawer";
+  trackingParameters?: string | null;
 }
 
 export function QuickShopTrigger({
@@ -204,6 +217,7 @@ export function QuickShopTrigger({
   showOnHover = true,
   buttonType = "icon",
   panelType = "modal",
+  trackingParameters,
 }: QuickShopTriggerProps) {
   const { t } = useTranslation();
   const label = t("product.quickShop");
@@ -299,6 +313,7 @@ export function QuickShopTrigger({
               <QuickShop
                 data={{ product: data.product, variants: data.variants }}
                 panelType={panelType}
+                trackingParameters={trackingParameters}
               />
             ) : (
               <div

@@ -29,38 +29,50 @@ export async function loader({
   context: { storefront },
 }: LoaderFunctionArgs) {
   const { searchParams } = getRequestUrl(request);
-  const searchTerm = searchParams.get("q") || "";
+  const searchTerm = searchParams.get("q")?.trim() ?? "";
 
-  let products: SearchPageQuery["products"] = {
+  let products: SearchProducts = {
     nodes: [],
-    pageInfo: null,
+    pageInfo: {
+      startCursor: null,
+      endCursor: null,
+      hasNextPage: false,
+      hasPreviousPage: false,
+    },
+    totalCount: 0,
   };
-  let articles: SearchPageQuery["articles"] = { nodes: [] };
-  let pages: SearchPageQuery["pages"] = { nodes: [] };
-  let collections: SearchPageQuery["collections"] = { nodes: [] };
+  let articles: SearchArticle[] = [];
+  let pages: SearchPage[] = [];
+  let collections: SearchPageQuery["collections"]["nodes"] = [];
 
   if (searchTerm) {
-    const searchData = unwrapStorefront(
+    const results = unwrapStorefront(
       await storefront.graphql(SEARCH_PAGE_QUERY, {
         variables: {
-          searchTerm: `title:*${searchTerm}*`,
+          searchTerm,
+          // `search` returns no collections; their own query matches titles.
+          collectionQuery: `title:*${searchTerm}*`,
           ...getPaginationVariables(request, { pageBy: 16 }),
         },
         cache: CACHE_DEFAULT,
       }),
     );
 
-    products = searchData.products;
-    articles = searchData.articles;
-    pages = searchData.pages;
-    collections = searchData.collections;
+    products = {
+      ...results.products,
+      nodes: results.products.nodes.filter(isProduct),
+    };
+    articles = results.articles.nodes.filter(isArticle);
+    pages = results.pages.nodes.filter(isPage);
+    collections = results.collections.nodes;
   }
 
   const counts: SearchCounts = {
-    products: products?.nodes?.length || 0,
-    articles: articles?.nodes?.length || 0,
-    pages: pages?.nodes?.length || 0,
-    collections: collections?.nodes?.length || 0,
+    // Every match, not only the page loaded so far.
+    products: products.totalCount,
+    articles: articles.length,
+    pages: pages.length,
+    collections: collections.length,
   };
 
   const totalResults =
@@ -90,9 +102,9 @@ export async function loader({
     }),
     searchTerm,
     products,
-    articles: articles?.nodes || [],
-    pages: pages?.nodes || [],
-    collections: collections?.nodes || [],
+    articles,
+    pages,
+    collections,
     counts,
     recommendations: hasResults
       ? Promise.resolve(null)
@@ -222,19 +234,25 @@ const SEARCH_PAGE_QUERY = gql(
     $first: Int
     $language: LanguageCode
     $last: Int
-    $searchTerm: String
+    $searchTerm: String!
+    $collectionQuery: String
     $startCursor: String
   ) @inContext(country: $country, language: $language) {
-    products(
+    products: search(
+      query: $searchTerm
+      types: [PRODUCT]
       first: $first
       last: $last
       before: $startCursor
       after: $endCursor
-      sortKey: RELEVANCE
-      query: $searchTerm
     ) {
+      totalCount
       nodes {
-        ...ProductCard
+        __typename
+        ... on Product {
+          ...ProductCard
+          trackingParameters
+        }
       }
       pageInfo {
         startCursor
@@ -244,37 +262,45 @@ const SEARCH_PAGE_QUERY = gql(
       }
     }
 
-    articles(first: 20, query: $searchTerm, sortKey: RELEVANCE) {
+    articles: search(query: $searchTerm, types: [ARTICLE], first: 20) {
       nodes {
-        id
-        title
-        handle
-        image {
-          url
-          altText
-          width
-          height
-        }
-        publishedAt
-        excerpt
-        contentHtml
-        blog {
-          handle
+        __typename
+        ... on Article {
+          id
           title
+          handle
+          trackingParameters
+          image {
+            url
+            altText
+            width
+            height
+          }
+          publishedAt
+          excerpt
+          contentHtml
+          blog {
+            handle
+            title
+          }
         }
       }
     }
 
-    pages(first: 20, query: $searchTerm, sortKey: RELEVANCE) {
+    pages: search(query: $searchTerm, types: [PAGE], first: 20) {
       nodes {
-        id
-        title
-        handle
-        body
+        __typename
+        ... on Page {
+          id
+          title
+          handle
+          trackingParameters
+          body
+        }
       }
     }
 
-    collections(first: 20, query: $searchTerm, sortKey: RELEVANCE) {
+    collections(first: 20, query: $collectionQuery, sortKey: RELEVANCE) {
       nodes {
         id
         title
@@ -292,4 +318,34 @@ const SEARCH_PAGE_QUERY = gql(
   [PRODUCT_CARD_FRAGMENT],
 );
 
-export type SearchPageQuery = StorefrontApi.ResultOf<typeof SEARCH_PAGE_QUERY>;
+type SearchPageQuery = StorefrontApi.ResultOf<typeof SEARCH_PAGE_QUERY>;
+type SearchNode = SearchPageQuery["products"]["nodes"][number];
+type SearchProduct = Extract<SearchNode, { __typename: "Product" }>;
+
+export type SearchProducts = Omit<SearchPageQuery["products"], "nodes"> & {
+  nodes: SearchProduct[];
+};
+export type SearchArticle = Extract<
+  SearchPageQuery["articles"]["nodes"][number],
+  { __typename: "Article" }
+>;
+export type SearchPage = Extract<
+  SearchPageQuery["pages"]["nodes"][number],
+  { __typename: "Page" }
+>;
+
+function isProduct(node: SearchNode): node is SearchProduct {
+  return node.__typename === "Product";
+}
+
+function isArticle(
+  node: SearchPageQuery["articles"]["nodes"][number],
+): node is SearchArticle {
+  return node.__typename === "Article";
+}
+
+function isPage(
+  node: SearchPageQuery["pages"]["nodes"][number],
+): node is SearchPage {
+  return node.__typename === "Page";
+}

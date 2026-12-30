@@ -13,17 +13,20 @@ import type { ThemeSettings } from "~/types/weaverse";
 import { cn } from "~/utils/cn";
 import { isLightColor, isValidColor } from "~/utils/misc";
 import { isOptionIn, isSameOption, OPTIONS_AS_SWATCH } from "~/utils/product";
+import { searchResultQuery } from "~/utils/search-tracking";
 
 export function ProductCardOptions({
   product,
   selectedVariant,
   setSelectedVariant,
   className,
+  trackingParameters,
 }: {
   product: ProductCardFragment;
   selectedVariant: ProductVariantFragment;
   setSelectedVariant: (variant: ProductVariantFragment) => void;
   className?: string;
+  trackingParameters?: string | null;
 }) {
   const { pcardShowOptionValues, pcardOptionToShow, pcardMaxOptionValues } =
     useThemeSettings<ThemeSettings>();
@@ -113,7 +116,10 @@ export function ProductCardOptions({
           );
         })}
       {restCount > 0 && (
-        <Link to={`/products/${handle}`} className="mt-1 pl-0.5">
+        <Link
+          to={`/products/${handle}${searchResultQuery(trackingParameters)}`}
+          className="mt-1 pl-0.5"
+        >
           <RevealUnderline>+{restCount}</RevealUnderline>
         </Link>
       )}

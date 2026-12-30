@@ -5,6 +5,7 @@ import type {
   NormalizedPredictiveSearch,
   NormalizedPredictiveSearchResults,
 } from "~/types/predictive-search";
+import { searchResultQuery } from "~/utils/search-tracking";
 
 export const NO_PREDICTIVE_SEARCH_RESULTS: NormalizedPredictiveSearchResults = [
   { type: "queries", items: [] },
@@ -31,14 +32,6 @@ export function usePredictiveSearch(): NormalizedPredictiveSearch & {
     ...normalizePredictiveSearchResults(result, localePrefix),
     searchTerm: result.term,
   };
-}
-
-function withTrackingParams(
-  trackingParameters: string | null | undefined,
-  params?: string,
-) {
-  const query = [trackingParameters, params].filter(Boolean).join("&");
-  return query ? `?${query}` : "";
 }
 
 /**
@@ -87,7 +80,7 @@ function normalizePredictiveSearchResults(
           image: product.featuredImage,
           title: product.title,
           vendor: product.vendor,
-          url: `${localePrefix}/products/${product.handle}${withTrackingParams(
+          url: `${localePrefix}/products/${product.handle}${searchResultQuery(
             product.trackingParameters,
             firstVariantParams.toString(),
           )}`,
@@ -107,7 +100,7 @@ function normalizePredictiveSearchResults(
         id: collection.id,
         image: collection.image,
         title: collection.title,
-        url: `${localePrefix}/collections/${collection.handle}${withTrackingParams(collection.trackingParameters)}`,
+        url: `${localePrefix}/collections/${collection.handle}${searchResultQuery(collection.trackingParameters)}`,
       })),
     });
   }
@@ -121,7 +114,7 @@ function normalizePredictiveSearchResults(
         id: page.id,
         image: undefined,
         title: page.title,
-        url: `${localePrefix}/pages/${page.handle}${withTrackingParams(page.trackingParameters)}`,
+        url: `${localePrefix}/pages/${page.handle}${searchResultQuery(page.trackingParameters)}`,
       })),
     });
   }
@@ -135,7 +128,7 @@ function normalizePredictiveSearchResults(
         id: article.id,
         image: article.image,
         title: article.title,
-        url: `${localePrefix}/blogs/${article.blog.handle}/${article.handle}${withTrackingParams(article.trackingParameters)}`,
+        url: `${localePrefix}/blogs/${article.blog.handle}/${article.handle}${searchResultQuery(article.trackingParameters)}`,
       })),
     });
   }
