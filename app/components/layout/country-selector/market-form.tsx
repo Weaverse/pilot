@@ -1,3 +1,4 @@
+import { whenCartChangesSettle } from "~/components/cart/cart-store";
 import { CART_BUYER_IDENTITY_PATH } from "~/utils/cart";
 import type { Locale } from "~/utils/locale";
 
@@ -28,8 +29,22 @@ export function MarketForm({
   children: React.ReactNode;
   label: string;
 }) {
+  // A cart change that runs at the same time could undo the market switch, or be
+  // lost to it. `submit()` doesn't run this handler again.
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    const cartChanges = whenCartChangesSettle();
+    if (!cartChanges) return;
+    event.preventDefault();
+    const form = event.currentTarget;
+    cartChanges.then(() => form.submit());
+  }
+
   return (
-    <form method="post" action={CART_BUYER_IDENTITY_PATH}>
+    <form
+      method="post"
+      action={CART_BUYER_IDENTITY_PATH}
+      onSubmit={handleSubmit}
+    >
       <input type="hidden" name="redirectTo" value={redirectTo} />
       <input type="hidden" name="countryCode" value={locale.country} />
       <button

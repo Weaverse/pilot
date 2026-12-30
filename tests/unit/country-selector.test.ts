@@ -33,7 +33,12 @@ test("switches market with a full page load", async () => {
   // consent start once with the document's market. The native post moves the
   // cart and redirects; the endpoint's behavior is asserted in
   // `cart-market.test.ts`.
-  expect(form).not.toContain("onSubmit");
+  // The submit handler may only delay that post until the cart changes are
+  // saved, never replace it.
+  expect(form).toContain("cartChanges.then(() => form.submit())");
+  expect(form).not.toContain("fetch(");
+  expect(form).not.toContain("useFetcher");
+  expect(form).not.toContain("useSubmit");
   expect(form).not.toContain("navigate(");
   expect(form).toMatch(/method="post"\s+action=\{CART_BUYER_IDENTITY_PATH\}/);
   expect(form).toContain('name="redirectTo"');

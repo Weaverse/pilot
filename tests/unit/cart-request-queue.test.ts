@@ -5,7 +5,9 @@ const ORIGIN = "https://shop.example";
 
 test.beforeAll(() => {
   Object.assign(globalThis, {
-    window: { location: { origin: ORIGIN, href: `${ORIGIN}/products/a` } },
+    window: Object.assign(new EventTarget(), {
+      location: { origin: ORIGIN, href: `${ORIGIN}/products/a` },
+    }),
   });
 });
 
@@ -23,8 +25,8 @@ function controlledFetch() {
       release.push(() => resolve(new Response("{}")));
     });
   }) as typeof fetch;
-  const { fetch: queued, flush } = createCartRequestQueue(send);
-  return { sent, release, queued, flush };
+  const { fetch: queued, whenSettled } = createCartRequestQueue(send);
+  return { sent, release, queued, whenSettled };
 }
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
@@ -102,7 +104,7 @@ test("other sites and app proxy paths that end in /api/cart don't wait", async (
 });
 
 test("leaving the page sends the waiting changes at once, except replaced ones", async () => {
-  const { sent, queued, flush } = controlledFetch();
+  const { sent, queued } = controlledFetch();
   const replaced = new AbortController();
   queued("/api/cart", change("2"));
   queued("/api/cart", change("3", replaced.signal)).catch(() => {});
@@ -110,7 +112,7 @@ test("leaving the page sends the waiting changes at once, except replaced ones",
   await settle();
   replaced.abort();
   expect(sent).toEqual(["2"]);
-  flush();
+  window.dispatchEvent(new Event("pagehide"));
   await settle();
   expect(sent).toEqual(["2", "4"]);
 });
@@ -131,4 +133,23 @@ test("a Request that was aborted while it waited is never sent", async () => {
   release[0]();
   await settle();
   expect(sent).toEqual(["2"]);
+});
+
+test("a market switch can wait until the cart changes are done", async () => {
+  const { release, queued, whenSettled } = controlledFetch();
+  expect(whenSettled()).toBeNull();
+  queued("/api/cart", change("2"));
+  queued("/api/cart", change("3"));
+  let settled = false;
+  whenSettled()?.then(() => {
+    settled = true;
+  });
+  await settle();
+  release[0]();
+  await settle();
+  expect(settled).toBe(false);
+  release[1]();
+  await settle();
+  expect(settled).toBe(true);
+  expect(whenSettled()).toBeNull();
 });
