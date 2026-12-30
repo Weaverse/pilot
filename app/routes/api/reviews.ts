@@ -156,6 +156,10 @@ export const action: ActionFunction = async ({ request, context, params }) => {
         }),
       },
     );
+    if (!response.ok) {
+      console.error("[Judge.me rejected a review]", response.status);
+      return data({ review: null }, { status: 502 });
+    }
     const payload = await response.json<JudgeMeReviewType>();
     return data({ review: payload }, { status: 201 });
   } catch (err) {

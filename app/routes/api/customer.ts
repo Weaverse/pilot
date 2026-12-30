@@ -39,7 +39,9 @@ export const action: ActionFunction = async ({
   const { data: mutationData, errors: queryErrors } =
     await context.storefront.graphql(CUSTOMER_CREATE, {
       variables: {
-        input: { email, password: "5hopify" },
+        // Nobody is told this password, so nobody can sign in with it. The
+        // subscriber sets their own through the store's password reset.
+        input: { email, password: crypto.randomUUID() },
       },
     });
   const customerCreate = mutationData?.customerCreate;

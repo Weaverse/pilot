@@ -72,14 +72,17 @@ function AllProductsGrid(props: AllProductsGridProps) {
               gapY={gapY || 24}
             />
             {hasNextPage && (
-              <NextLink
-                ref={isInfiniteScroll ? inViewRef : undefined}
-                className={cn("mx-auto", variants({ variant: "outline" }))}
-              >
-                {isInfiniteScroll || isLoading
-                  ? t("pagination.loading")
-                  : loadMoreText}
-              </NextLink>
+              // Not on the link: React Router gives its anchor a new ref on every
+              // render, and the observer would start over each time.
+              <div ref={isInfiniteScroll ? inViewRef : undefined}>
+                <NextLink
+                  className={cn("mx-auto", variants({ variant: "outline" }))}
+                >
+                  {isInfiniteScroll || isLoading
+                    ? t("pagination.loading")
+                    : loadMoreText}
+                </NextLink>
+              </div>
             )}
           </div>
         )}

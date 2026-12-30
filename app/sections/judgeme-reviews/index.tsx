@@ -26,15 +26,6 @@ export default function JudgemeReviewSection(props: JudgemeReviewSectionProps) {
     triggerOnce: true,
   });
 
-  const setRefs = (node: HTMLDivElement) => {
-    if (ref && typeof ref === "object") {
-      ref.current = node;
-    } else if (typeof ref === "function") {
-      ref(node);
-    }
-    inViewRef(node);
-  };
-
   // Fetch when product handle, view state, or paging changes.
   useEffect(() => {
     if (product?.handle) {
@@ -110,7 +101,7 @@ export default function JudgemeReviewSection(props: JudgemeReviewSectionProps) {
   }
 
   return (
-    <div ref={setRefs}>
+    <div ref={inViewRef}>
       <Section as="div" ref={ref} {...rest} overflow="unset" id={sectionId}>
         {children}
       </Section>
