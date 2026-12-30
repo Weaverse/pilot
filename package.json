@@ -112,7 +112,7 @@
   "overrides": {
     "body-parser": "1.20.9",
     "eslint-plugin-sonarjs": {
-      "minimatch": "11.0.22"
+      "minimatch": "11.0.25"
     },
     "lodash": "4.18.1",
     "postcss-selector-parser": "6.1.6",
