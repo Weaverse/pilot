@@ -45,7 +45,15 @@ export default function ProductATCButtons(props: ProductATCButtonsProps) {
   const { product } = useLoaderData<typeof productRouteLoader>();
   const { quantity } = useProductQuantity(product?.id);
   const { setInView, setScrolledPast } = useATCVisibilityStore();
-  const { ref: inViewRef, inView, entry } = useInView({ threshold: 0 });
+  const {
+    ref: inViewRef,
+    inView,
+    entry,
+  } = useInView({
+    threshold: 0,
+    // Otherwise buttons that start below the screen aren't reported at first.
+    initialInView: true,
+  });
 
   useEffect(() => {
     setInView(inView);
@@ -53,11 +61,11 @@ export default function ProductATCButtons(props: ProductATCButtonsProps) {
 
   // The observer reports nothing when the page jumps over the buttons, such as
   // straight back to the top, so their position is read while the page scrolls.
-  const buttons = entry?.target;
   useEffect(() => {
+    const buttons = entry?.target;
     if (!buttons) return;
     function updateScrolledPast() {
-      const scrolledPast = buttons.getBoundingClientRect().bottom < 0;
+      const scrolledPast = (buttons?.getBoundingClientRect().bottom ?? 0) < 0;
       if (scrolledPast !== useATCVisibilityStore.getState().scrolledPast) {
         setScrolledPast(scrolledPast);
       }
@@ -65,7 +73,7 @@ export default function ProductATCButtons(props: ProductATCButtonsProps) {
     updateScrolledPast();
     window.addEventListener("scroll", updateScrolledPast, { passive: true });
     return () => window.removeEventListener("scroll", updateScrolledPast);
-  }, [buttons, setScrolledPast]);
+  }, [entry, setScrolledPast]);
 
   const selectedVariant = useSelectedVariant(product);
 
