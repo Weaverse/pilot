@@ -175,7 +175,7 @@ export function ShopifyInboxLauncher({
         position === "bottom_left" ? "left-5" : "right-5",
       )}
     >
-      <Icon name="sparkle-fill" className="size-6 shrink-0" />
+      <Icon name="sparkle" className="size-6 shrink-0" />
       {label && <span className="font-semibold">{label}</span>}
     </Button>
   );

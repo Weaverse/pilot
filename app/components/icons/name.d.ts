@@ -57,7 +57,7 @@ export type IconName =
   | "sliders"
   | "smiley-duotone"
   | "smiley"
-  | "sparkle-fill"
+  | "sparkle"
   | "star-duotone"
   | "star-fill"
   | "star-half-fill"
