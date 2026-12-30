@@ -8,7 +8,7 @@ import {
   type WeaverseProduct,
   type WeaverseVideo,
 } from "@weaverse/hydrogen/react-router";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Image } from "~/components/image";
 import { Link } from "~/components/link";
 import { Money } from "~/components/money";
@@ -73,6 +73,28 @@ export default function ShoppableVideoItem(props: ShoppableVideoItemProps) {
   let posterData =
     typeof poster === "string" ? { url: poster, altText: "" } : poster;
   let item = loaderData?.product;
+  let [isNear, setIsNear] = useState(false);
+
+  // Load nothing of the video until its section is one screen away. The section
+  // is watched, not the video: the row scrolls sideways, and a margin doesn't
+  // reach the videos it clips.
+  useEffect(() => {
+    let el = videoRef.current;
+    if (!el) {
+      return;
+    }
+    let observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsNear(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "100% 0px" },
+    );
+    observer.observe(el.closest("section") ?? el);
+    return () => observer.disconnect();
+  }, [src]);
 
   useEffect(() => {
     let el = videoRef.current;
@@ -116,7 +138,7 @@ export default function ShoppableVideoItem(props: ShoppableVideoItemProps) {
           muted
           loop
           playsInline
-          preload="metadata"
+          preload={isNear ? "metadata" : "none"}
           onClick={togglePlay}
           className="h-full w-full cursor-pointer object-cover"
         />
