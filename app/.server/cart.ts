@@ -1,5 +1,4 @@
 import {
-  createCartCookie,
   createCartServerHandlers,
   createShopifyRouteHandler,
   getCartId,
@@ -8,7 +7,6 @@ import {
   type ShopifyRouteHandlerResult,
 } from "@shopify/hydrogen";
 import type { CustomerSession } from "@shopify/hydrogen/customer-account";
-import { withCartRepair } from "~/.server/cart-repair";
 import type { Storefront } from "~/.server/storefront";
 import { CACHE_NONE } from "~/utils/cache";
 import { CART_BUYER_IDENTITY_PATH, CART_GIFT_CARDS_PATH } from "~/utils/cart";
@@ -265,52 +263,14 @@ function isMissingCartError(error: CartUserError) {
   return error.code === "INVALID" && Boolean(error.field?.includes("cartId"));
 }
 
-function withRepairableCart<T extends ShopifyRouteHandlerContext>(
-  context: T,
-): T {
-  return {
-    ...context,
-    storefrontClient: withCartRepair(context.storefrontClient as Storefront),
-  };
-}
-
-/**
- * The request's cart, read on the server. A line whose product was deleted or
- * unpublished is removed instead of failing the whole cart.
- */
-export async function loadCart(request: Request, storefront: Storefront) {
-  const { data } = await cartHandlers.get({
-    storefrontClient: withCartRepair(storefront),
-    request,
-  });
-  return data.cart;
-}
-
-/** `request`'s headers with `cartCookie` as its `cart` cookie, or with none. */
-function replaceCartCookie(request: Request, cartCookie?: string) {
+/** `request` without its `cart` cookie. */
+function withoutCartCookie(request: Request) {
   const headers = new Headers(request.headers);
   const cookies = (headers.get("Cookie") ?? "")
     .split(";")
-    .map((cookie) => cookie.trim())
-    .filter((cookie) => cookie && !cookie.startsWith("cart="));
-  if (cartCookie) cookies.push(cartCookie);
-  headers.set("Cookie", cookies.join("; "));
-  return headers;
-}
-
-function withoutCartCookie(request: Request) {
-  return new Request(request, { headers: replaceCartCookie(request) });
-}
-
-/**
- * A request that reads the cart `cartId`, for the visitor who sent `request`.
- * A change can name its cart in the body, which wins over the cookie.
- */
-function toCartRead(request: Request, cartId: string) {
-  const [cartCookie] = createCartCookie(cartId).split(";");
-  return new Request(request.url, {
-    headers: replaceCartCookie(request, cartCookie),
-  });
+    .filter((cookie) => !cookie.trim().startsWith("cart="));
+  headers.set("Cookie", cookies.join(";"));
+  return new Request(request, { headers });
 }
 
 function isFormRequest(request: Request) {
@@ -425,14 +385,6 @@ export function createPilotCartHandlers({
   }
 
   return {
-    /** Hydrogen's cart read, for a cart that may hold a deleted product. */
-    get: createShopifyRouteHandler(
-      CART_API_PATH,
-      "GET",
-      (context: ShopifyRouteHandlerContext) =>
-        hydrogenCartHandlers.get(withRepairableCart(context)),
-    ),
-
     post: createShopifyRouteHandler(
       CART_API_PATH,
       "POST",
@@ -450,20 +402,7 @@ export function createPilotCartHandlers({
         const request = userErrors.some(isMissingCartError)
           ? withoutCartCookie(normalized)
           : normalized;
-        return hydrogenCartHandlers.post({
-          ...context,
-          request,
-          storefrontClient: withCartRepair(
-            storefront,
-            async (cartId) =>
-              (
-                await hydrogenCartHandlers.get({
-                  ...context,
-                  request: toCartRead(request, cartId),
-                })
-              ).data.cart,
-          ),
-        });
+        return hydrogenCartHandlers.post({ ...context, request });
       },
     ),
 
