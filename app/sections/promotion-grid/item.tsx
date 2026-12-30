@@ -11,6 +11,7 @@ import type { OverlayProps } from "~/components/overlay";
 import { Overlay, overlayInputs } from "~/components/overlay";
 import { ScrollReveal } from "~/components/scroll-reveal";
 import { cn } from "~/utils/cn";
+import { elementAttributes } from "~/utils/element-attributes";
 
 const variants = cva(
   [
@@ -58,7 +59,7 @@ function PromotionGridItem(props: PromotionItemProps) {
   return (
     <ScrollReveal
       animation="clip-up"
-      {...rest}
+      {...elementAttributes(rest)}
       className={cn(variants({ contentPosition }))}
       data-tile={tileSize}
     >

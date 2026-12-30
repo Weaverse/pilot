@@ -2,6 +2,7 @@ import {
   createSchema,
   type WeaverseComponentProps,
 } from "@weaverse/hydrogen/react-router";
+import { elementAttributes } from "~/utils/element-attributes";
 
 interface ProductInfoProps extends WeaverseComponentProps {}
 
@@ -9,7 +10,7 @@ export default function ProductInfo(props: ProductInfoProps) {
   const { children, ...rest } = props;
 
   return (
-    <div {...rest}>
+    <div {...elementAttributes(rest)}>
       <div
         className="sticky flex flex-col justify-start gap-5"
         style={{ top: "calc(var(--height-nav) + 20px)" }}

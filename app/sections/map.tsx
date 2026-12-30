@@ -43,7 +43,6 @@ interface MapSectionProps
 
 export default function MapSection(props: MapSectionProps) {
   const {
-    ref,
     height,
     alignment,
     heading,

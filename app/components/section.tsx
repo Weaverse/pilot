@@ -10,6 +10,7 @@ import type { HTMLAttributes } from "react";
 import { useEffect, useRef, useState } from "react";
 import type { ThemeSettings } from "~/types/weaverse";
 import { cn } from "~/utils/cn";
+import { rootAttributes } from "~/utils/element-attributes";
 import type { BackgroundImageProps } from "./background-image";
 import { backgroundInputs } from "./background-image";
 import type { OverlayProps } from "./overlay";
@@ -132,8 +133,8 @@ export function Section(props: SectionProps) {
 
   return (
     <Component
+      {...rootAttributes(rest)}
       ref={setRefs}
-      {...rest}
       style={style}
       className={cn(
         variants({ padding: width, overflow, className }),

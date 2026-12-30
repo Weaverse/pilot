@@ -6,6 +6,7 @@ import { useLoaderData } from "react-router";
 import { useSelectedVariant } from "~/components/product/product-form";
 import type { loader as productRouteLoader } from "~/routes/products/product";
 import { cn } from "~/utils/cn";
+import { elementAttributes } from "~/utils/element-attributes";
 
 interface ProductAvailabilityProps extends WeaverseComponentProps {
   inStockText: string;
@@ -25,7 +26,7 @@ export default function ProductAvailability(props: ProductAvailabilityProps) {
   let color = available ? inStockColor : outOfStockColor;
 
   return (
-    <div {...rest} className={cn("flex items-center gap-2")}>
+    <div {...elementAttributes(rest)} className={cn("flex items-center gap-2")}>
       {available ? (
         <span className="relative mb-0.5 flex size-3">
           <span

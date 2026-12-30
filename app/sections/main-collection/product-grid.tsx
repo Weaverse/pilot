@@ -18,6 +18,7 @@ import { Pagination } from "~/components/pagination";
 import { ProductsLoadedOnScroll } from "~/components/product-grid/products-loaded-on-scroll";
 import type { AppliedFilter } from "~/types/others";
 import { cn } from "~/utils/cn";
+import { elementAttributes } from "~/utils/element-attributes";
 
 interface ProductGridData {
   minCardWidth: number;
@@ -82,7 +83,7 @@ function ProductGrid(props: ProductGridProps) {
 
   return (
     <div
-      {...rest}
+      {...elementAttributes(rest)}
       aria-busy={isBrowsing}
       className={cn(
         "grow space-y-6 overflow-hidden pt-6 pb-8 transition-opacity lg:pt-6 lg:pb-20",

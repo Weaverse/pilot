@@ -10,6 +10,7 @@ import { variants } from "~/components/link";
 import { Pagination } from "~/components/pagination";
 import { ProductsLoadedOnScroll } from "~/components/product-grid/products-loaded-on-scroll";
 import { cn } from "~/utils/cn";
+import { elementAttributes } from "~/utils/element-attributes";
 
 interface AllProductsGridData {
   minCardWidth: number;
@@ -40,7 +41,7 @@ function AllProductsGrid(props: AllProductsGridProps) {
   const isInfiniteScroll = loadMoreBehavior === "infinite-scroll";
 
   return (
-    <div {...rest} className="space-y-8 pt-6 pb-8 lg:pb-20">
+    <div {...elementAttributes(rest)} className="space-y-8 pt-6 pb-8 lg:pb-20">
       <Pagination connection={products}>
         {({
           nodes,

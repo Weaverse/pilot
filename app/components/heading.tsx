@@ -8,6 +8,7 @@ import { cva } from "class-variance-authority";
 import type { CSSProperties } from "react";
 import { ScrollReveal } from "~/components/scroll-reveal";
 import { cn } from "~/utils/cn";
+import { elementAttributes } from "~/utils/element-attributes";
 
 const fontSizeVariants = cva("", {
   variants: {
@@ -126,7 +127,7 @@ function Heading(props: HeadingProps & Partial<WeaverseComponentProps>) {
     return (
       <ScrollReveal
         as={Tag}
-        {...rest}
+        {...elementAttributes(rest)}
         style={style}
         className={cn(
           size === "custom" && fontSizeVariants({ mobileSize, desktopSize }),
@@ -140,7 +141,7 @@ function Heading(props: HeadingProps & Partial<WeaverseComponentProps>) {
 
   return (
     <Tag
-      {...rest}
+      {...elementAttributes(rest)}
       style={style}
       className={cn(
         size === "custom" && fontSizeVariants({ mobileSize, desktopSize }),

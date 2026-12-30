@@ -10,10 +10,13 @@ import { cva } from "class-variance-authority";
 import { Image } from "~/components/image";
 import { Overlay, type OverlayData, overlayInputs } from "~/components/overlay";
 import { ProductCard } from "~/components/product-card";
+import { ProductCardPlaceholder } from "~/components/product-card/placeholder";
 import type { SectionProps } from "~/components/section";
 import { Section } from "~/components/section";
 import { PRODUCT_CARD_FRAGMENT } from "~/graphql/fragments";
+import { useWeaverseStudioCheck } from "~/hooks/use-weaverse-studio-check";
 import { CACHE_DEFAULT } from "~/utils/cache";
+import { imageOrPlaceholder } from "~/utils/placeholder";
 import { unwrapStorefront } from "~/utils/storefront";
 
 const FEATURED_PRODUCT_QUERY = gql(
@@ -61,7 +64,7 @@ export default function FeaturedProductHero(props: FeaturedProductHeroProps) {
   let {
     loaderData,
     image,
-    product: _product,
+    product: selectedProduct,
     cardPosition,
     enableOverlay,
     overlayColor,
@@ -70,19 +73,17 @@ export default function FeaturedProductHero(props: FeaturedProductHeroProps) {
     children,
     ...rest
   } = props;
-  let data = typeof image === "string" ? { url: image, altText: "" } : image;
   let product = loaderData?.product;
+  let isDesignMode = useWeaverseStudioCheck();
 
   return (
     <Section {...rest} width="full" verticalPadding="none">
       <div className="absolute inset-0 isolate">
-        {data?.url && (
-          <Image
-            data={data}
-            sizes="100vw"
-            className="h-full w-full rounded-none object-cover"
-          />
-        )}
+        <Image
+          data={imageOrPlaceholder(image, IMAGES_PLACEHOLDERS.banner_1)}
+          sizes="100vw"
+          className="h-full w-full rounded-none object-cover"
+        />
         <Overlay
           enableOverlay={enableOverlay}
           overlayColor={overlayColor}
@@ -95,9 +96,13 @@ export default function FeaturedProductHero(props: FeaturedProductHeroProps) {
         <div className="flex max-w-2xl flex-col gap-4 text-white [&_.paragraph]:mx-[unset] [&>a]:self-start">
           {children}
         </div>
-        {product && (
+        {(product || (isDesignMode && !selectedProduct?.handle)) && (
           <div className="bg-background text-body w-full max-w-64 shrink-0 self-end p-3">
-            <ProductCard product={product} />
+            {product ? (
+              <ProductCard product={product} />
+            ) : (
+              <ProductCardPlaceholder />
+            )}
           </div>
         )}
       </div>

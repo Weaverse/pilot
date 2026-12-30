@@ -4,6 +4,7 @@ import {
 } from "@weaverse/hydrogen/react-router";
 import { useLoaderData } from "react-router";
 import type { loader as productRouteLoader } from "~/routes/products/product";
+import { elementAttributes } from "~/utils/element-attributes";
 
 interface ProductVendorProps extends WeaverseComponentProps {}
 
@@ -16,7 +17,7 @@ export default function ProductVendor(props: ProductVendorProps) {
   }
 
   return (
-    <div {...rest} className="empty:hidden">
+    <div {...elementAttributes(rest)} className="empty:hidden">
       <span className="text-body-subtle">{product.vendor}</span>
     </div>
   );

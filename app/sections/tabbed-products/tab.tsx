@@ -4,7 +4,10 @@ import {
 } from "@weaverse/hydrogen/react-router";
 import { useContext, useId } from "react";
 import { ProductCard } from "~/components/product-card";
+import { ProductCardPlaceholder } from "~/components/product-card/placeholder";
 import { Swimlane } from "~/components/swimlane";
+import { elementAttributes } from "~/utils/element-attributes";
+import { PLACEHOLDER_PRODUCTS } from "~/utils/placeholder";
 import {
   type FeaturedProductsLoaderData,
   type FeaturedProductsSectionData,
@@ -42,7 +45,7 @@ export default function Tab(props: TabProps) {
       <input type="radio" name={group} id={id} className="peer sr-only" />
       <label
         ref={ref}
-        {...rest}
+        {...elementAttributes(rest)}
         htmlFor={id}
         className="hover:text-body cursor-pointer pb-2 text-sm tracking-[0.15em] uppercase transition-colors peer-focus-visible:outline md:text-base"
       >
@@ -50,6 +53,14 @@ export default function Tab(props: TabProps) {
       </label>
       <div className="tab-panel">
         <Swimlane withArrows={false} className="gap-4">
+          {loaderData?.isPlaceholder &&
+            PLACEHOLDER_PRODUCTS.map((product) => (
+              <ProductCardPlaceholder
+                key={product.image}
+                product={product}
+                className="w-80 shrink-0 snap-start"
+              />
+            ))}
           {loaderData?.products?.nodes?.map((product) => (
             <ProductCard
               key={product.id}
@@ -78,5 +89,5 @@ export const schema = createSchema({
       ],
     },
   ],
-  presets: { label: "Tab", selectionMethod: "auto" },
+  presets: { label: "Tab", selectionMethod: "manual" },
 });

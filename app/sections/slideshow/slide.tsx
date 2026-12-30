@@ -11,6 +11,7 @@ import { overlayInputs } from "~/components/overlay";
 import type { OverlayAndBackgroundProps } from "~/components/overlay-and-background";
 import { OverlayAndBackground } from "~/components/overlay-and-background";
 import { layoutInputs } from "~/components/section";
+import { elementAttributes } from "~/utils/element-attributes";
 import { EagerSlideContext } from "./index";
 
 const variants = cva("flex h-full w-full flex-col [&_.paragraph]:mx-[unset]", {
@@ -119,7 +120,7 @@ export default function Slide(props: SlideProps) {
   const eagerSlide = useContext(EagerSlideContext);
   let showBackground = useDeferredBackground(eagerSlide);
   return (
-    <div {...rest} className="h-full w-full">
+    <div {...elementAttributes(rest)} className="h-full w-full">
       <OverlayAndBackground
         backgroundImage={showBackground ? backgroundImage : undefined}
         backgroundFit={backgroundFit}

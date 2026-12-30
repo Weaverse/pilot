@@ -6,6 +6,7 @@ import {
 import { useLoaderData } from "react-router";
 import { BundledVariants } from "~/components/product/bundled-variants";
 import type { loader as productRouteLoader } from "~/routes/products/product";
+import { elementAttributes } from "~/utils/element-attributes";
 
 interface ProductBundledVariantsProps extends WeaverseComponentProps {
   headingText: string;
@@ -25,7 +26,7 @@ export default function ProductBundledVariants(
   }
 
   return (
-    <div {...rest} className="space-y-3 empty:hidden">
+    <div {...elementAttributes(rest)} className="space-y-3 empty:hidden">
       <h4 className="text-2xl">{headingText}</h4>
       <BundledVariants
         variants={bundledVariants as ProductVariantComponent[]}

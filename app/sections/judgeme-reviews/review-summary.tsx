@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Button } from "~/components/button";
 import { Skeleton } from "~/components/skeleton";
 import { StarRating } from "~/components/star-rating";
+import { elementAttributes } from "~/utils/element-attributes";
 import { RatingProgressBar } from "./rating-progress-bar";
 import { ReviewForm } from "./review-form";
 import { useJudgemeStore } from "./store";
@@ -42,7 +43,7 @@ export default function JudgemeReviewSummary(props: JudgemeReviewSummaryProps) {
   const [showForm, setShowForm] = useState(false);
 
   return (
-    <div {...rest} className="py-4">
+    <div {...elementAttributes(rest)} className="py-4">
       {status === "initial-loading" || status === "idle" ? (
         // Loading skeleton
         <div className="space-y-8">

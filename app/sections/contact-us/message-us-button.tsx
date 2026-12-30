@@ -4,6 +4,7 @@ import {
 } from "@weaverse/hydrogen/react-router";
 import { Button } from "~/components/button";
 import { openShopifyInbox } from "~/components/shopify-inbox";
+import { elementAttributes } from "~/utils/element-attributes";
 
 interface MessageUsButtonProps extends WeaverseComponentProps {
   buttonText: string;
@@ -13,7 +14,7 @@ interface MessageUsButtonProps extends WeaverseComponentProps {
 function MessageUsButton(props: MessageUsButtonProps) {
   const { buttonText, variant, ...rest } = props;
   return (
-    <div {...rest}>
+    <div {...elementAttributes(rest)}>
       <Button onClick={openShopifyInbox} variant={variant}>
         {buttonText}
       </Button>

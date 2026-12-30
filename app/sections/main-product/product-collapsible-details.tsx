@@ -8,6 +8,7 @@ import { Icon } from "~/components/icon";
 import Link from "~/components/link";
 import type { loader as productLoader } from "~/routes/products/product";
 import { cn } from "~/utils/cn";
+import { elementAttributes } from "~/utils/element-attributes";
 
 function getExcerpt(text: string) {
   const regex = /<p.*>(.*?)<\/p>/;
@@ -42,7 +43,7 @@ export default function CollapsibleDetails(props: CollapsibleDetailsProps) {
   ].filter(Boolean);
 
   return (
-    <div {...rest}>
+    <div {...elementAttributes(rest)}>
       <Accordion.Root type="multiple" className="space-y-3">
         {details.map(({ title, content, learnMore }) => (
           <Accordion.Item

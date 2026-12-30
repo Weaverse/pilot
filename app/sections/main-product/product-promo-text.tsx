@@ -6,6 +6,7 @@ import {
 import { Icon } from "~/components/icon";
 import { ShopifyImage } from "~/components/shopify-image";
 import { cn } from "~/utils/cn";
+import { elementAttributes } from "~/utils/element-attributes";
 
 let ICONS = {
   none: null,
@@ -36,7 +37,7 @@ export default function ProductPromoText(props: ProductPromoTextProps) {
 
   return (
     <div
-      {...rest}
+      {...elementAttributes(rest)}
       className={cn("flex items-center gap-2 rounded-md px-4 py-3 font-medium")}
       style={{ color: textColor, backgroundColor }}
     >

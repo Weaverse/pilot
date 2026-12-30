@@ -6,6 +6,8 @@ import {
 } from "@weaverse/hydrogen/react-router";
 import { Image } from "~/components/image";
 import { Link } from "~/components/link";
+import { elementAttributes } from "~/utils/element-attributes";
+import { imageOrPlaceholder } from "~/utils/placeholder";
 
 interface LookbookItemProps extends WeaverseComponentProps {
   ref?: React.Ref<HTMLElement>;
@@ -18,21 +20,22 @@ interface LookbookItemProps extends WeaverseComponentProps {
 
 export default function LookbookItem(props: LookbookItemProps) {
   let { ref, image, aspectRatio, caption, link, linkText, ...rest } = props;
-  let data = typeof image === "string" ? { url: image, altText: "" } : image;
 
   return (
-    <figure ref={ref} {...rest} className="group shrink-0 snap-start">
+    <figure
+      ref={ref}
+      {...elementAttributes(rest)}
+      className="group shrink-0 snap-start"
+    >
       <div
         className="h-[55svh] overflow-hidden rounded-(--radius) md:h-[65svh]"
         style={{ aspectRatio: aspectRatio || "3/4" }}
       >
-        {data?.url && (
-          <Image
-            data={data}
-            sizes="(min-width: 768px) 40vw, 80vw"
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-          />
-        )}
+        <Image
+          data={imageOrPlaceholder(image)}
+          sizes="(min-width: 768px) 40vw, 80vw"
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
       </div>
       {(caption || link) && (
         // `w-0 min-w-full`: the caption never widens the look past its image.

@@ -14,6 +14,7 @@ import {
 } from "~/components/scroll-reveal";
 import { useWeaverseStudioCheck } from "~/hooks/use-weaverse-studio-check";
 import type { ThemeSettings } from "~/types/weaverse";
+import { elementAttributes } from "~/utils/element-attributes";
 import type { SlideshowArrowsProps } from "./arrows";
 import { Arrows } from "./arrows";
 import type { SlideshowDotsProps } from "./dots";
@@ -106,7 +107,7 @@ export default function Slideshow(
       key={Object.values(props)
         .filter((v) => typeof v !== "object")
         .join("-")}
-      {...rest}
+      {...elementAttributes(rest)}
       className={variants({ height, enableTransparentHeader })}
     >
       <Swiper

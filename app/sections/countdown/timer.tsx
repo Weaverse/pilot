@@ -5,6 +5,7 @@ import {
 import type { CSSProperties } from "react";
 import { useEffect, useState } from "react";
 import { ScrollReveal } from "~/components/scroll-reveal";
+import { elementAttributes } from "~/utils/element-attributes";
 
 const ONE_SEC = 1000;
 const ONE_MIN = ONE_SEC * 60;
@@ -64,7 +65,7 @@ function CountdownTimer(props: CountDownTimerData & WeaverseComponentProps) {
 
   return (
     <ScrollReveal
-      {...rest}
+      {...elementAttributes(rest)}
       className="countdown--timer flex py-3 text-(--timer-color) sm:py-0"
       style={
         {

@@ -15,6 +15,7 @@ import { ScrollReveal } from "~/components/scroll-reveal";
 import type { ThemeSettings } from "~/types/weaverse";
 import { isAppProxyPath } from "~/utils/app-proxy";
 import { cn } from "~/utils/cn";
+import { rootAttributes } from "~/utils/element-attributes";
 import { localizePath, resolveLocale } from "~/utils/locale";
 
 export const variants = cva(["inline-flex rounded-md transition-colors"], {
@@ -172,7 +173,7 @@ export function Link(props: LinkProps) {
     style,
     className: cn(variants({ variant }), className),
     target: target !== undefined ? target : isExternal ? "_blank" : undefined,
-    ...rest,
+    ...rootAttributes(rest),
     // An installed app serves the page, not the router.
     ...(path && isAppProxyPath(path)
       ? { reloadDocument: true, prefetch: "none" as const }

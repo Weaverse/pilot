@@ -116,8 +116,11 @@ implementations.
 
 ## Component rules
 
-**Root element.** Every section spreads `{...rest}` on its root and renders
-`{children}` when it accepts children. Omitting either breaks Studio selection.
+**Root element.** Every section spreads `{...rest}` on its root `Section`, or
+`{...elementAttributes(rest)}` (`~/utils/element-attributes`) on any other root
+element, and renders `{children}` when it accepts children. Omitting either
+breaks Studio selection; spreading `rest` on a plain element writes the
+merchant's settings into the HTML.
 
 ```tsx
 export default function MySection(props: MySectionProps & SectionProps) {
@@ -154,7 +157,7 @@ see `app/sections/countdown/timer.tsx`.
 | Removing focus outlines | Strands keyboard users | Style focus, never delete it |
 | Heading level chosen for size | Destroys document outline | Semantic level, visual styling |
 | Sequential `await` in a loader | Serial round trips | `Promise.all([...])` |
-| Missing `{...rest}` | Breaks Studio selection | Always spread |
+| Missing `{...rest}` | Breaks Studio selection | `<Section {...rest}>` or `{...elementAttributes(rest)}` |
 | Computed schema defaults | Non-deterministic manifest | Runtime fallback |
 
 ## Examples

@@ -2,6 +2,7 @@ import {
   createSchema,
   type WeaverseComponentProps,
 } from "@weaverse/hydrogen/react-router";
+import { elementAttributes } from "~/utils/element-attributes";
 import { Filters } from "./filters";
 
 interface CollectionFiltersData {
@@ -29,7 +30,7 @@ function CollectionFilters(props: CollectionFiltersProps) {
 
   return (
     <div
-      {...rest}
+      {...elementAttributes(rest)}
       className="hidden shrink-0 lg:block"
       style={{ width: `${sidebarWidth}px` }}
     >

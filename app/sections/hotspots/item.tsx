@@ -8,6 +8,7 @@ import type { CSSProperties } from "react";
 import { Icon } from "~/components/icon";
 import { PRODUCT_QUERY } from "~/graphql/queries";
 import { CACHE_DEFAULT } from "~/utils/cache";
+import { elementAttributes } from "~/utils/element-attributes";
 import { unwrapStorefront } from "~/utils/storefront";
 import { ProductPopup } from "./product-popup";
 
@@ -54,7 +55,7 @@ export default function HotspotsItem(props: HotspotsItemProps) {
 
   return (
     <div
-      {...rest}
+      {...elementAttributes(rest)}
       className="absolute -translate-x-1/2 -translate-y-1/2 hover:z-1"
       style={
         {

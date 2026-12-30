@@ -7,6 +7,7 @@ import { useLoaderData } from "react-router";
 import { create } from "zustand";
 import { Quantity } from "~/components/product/quantity";
 import type { loader as productRouteLoader } from "~/routes/products/product";
+import { elementAttributes } from "~/utils/element-attributes";
 
 /**
  * The quantity chosen on the product page, and the product it belongs to.
@@ -80,7 +81,7 @@ export default function ProductQuantitySelector(
   }
 
   return (
-    <div {...rest} className="empty:hidden">
+    <div {...elementAttributes(rest)} className="empty:hidden">
       <Quantity value={quantity} onChange={setQuantity} label={labelText} />
     </div>
   );

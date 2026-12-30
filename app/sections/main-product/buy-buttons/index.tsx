@@ -9,6 +9,7 @@ import { AddToCartButton } from "~/components/product/add-to-cart-button";
 import { ProductShopPayButton } from "~/components/product/shop-pay-button";
 import { useSelectedVariant } from "~/components/product/product-form";
 import type { loader as productRouteLoader } from "~/routes/products/product";
+import { elementAttributes } from "~/utils/element-attributes";
 import { useProductQuantity } from "../product-quantity-selector";
 import { StickyATCBar } from "./sticky-atc-bar";
 import { useATCVisibilityStore } from "./store";
@@ -87,7 +88,7 @@ export default function ProductATCButtons(props: ProductATCButtonsProps) {
   }
 
   return (
-    <div {...rest} ref={weaverseRef}>
+    <div {...elementAttributes(rest)} ref={weaverseRef}>
       <div ref={inViewRef} className="space-y-2">
         <AddToCartButton
           product={product}

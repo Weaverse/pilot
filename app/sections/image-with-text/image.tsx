@@ -10,6 +10,8 @@ import { Image } from "~/components/image";
 import { ScrollReveal } from "~/components/scroll-reveal";
 import type { ImageAspectRatio } from "~/types/others";
 import { cn } from "~/utils/cn";
+import { elementAttributes } from "~/utils/element-attributes";
+import { imageOrPlaceholder } from "~/utils/placeholder";
 
 const variants = cva("h-auto w-full", {
   variants: {
@@ -32,15 +34,8 @@ interface ImageWithTextImageProps
 }
 
 function ImageWithTextImage(props: ImageWithTextImageProps) {
-  const {
-    image = IMAGES_PLACEHOLDERS.image,
-    width,
-    imageAspectRatio,
-    objectFit,
-    ...rest
-  } = props;
-  const imageData: Partial<WeaverseImage> =
-    typeof image === "string" ? { url: image, altText: "Placeholder" } : image;
+  const { image, width, imageAspectRatio, objectFit, ...rest } = props;
+  const imageData = imageOrPlaceholder(image);
   let aspRt: string | undefined;
   if (imageAspectRatio === "adapt") {
     if (imageData.width && imageData.height) {
@@ -51,7 +46,7 @@ function ImageWithTextImage(props: ImageWithTextImageProps) {
   }
 
   return (
-    <div {...rest} className={cn(variants({ width }))}>
+    <div {...elementAttributes(rest)} className={cn(variants({ width }))}>
       <ScrollReveal animation="clip-up">
         <Image
           data={imageData}

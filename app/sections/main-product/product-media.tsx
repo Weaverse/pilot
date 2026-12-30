@@ -11,6 +11,7 @@ import { usePdpMediaOwnsImageExpand } from "~/components/product-media/image-exp
 import { useSelectedVariant } from "~/components/product/product-form";
 import type { loader as productRouteLoader } from "~/routes/products/product";
 import { cn } from "~/utils/cn";
+import { elementAttributes } from "~/utils/element-attributes";
 
 interface ProductMediaComponentProps
   extends
@@ -44,7 +45,7 @@ export default function ProductMediaComponent(
 
   return (
     <div
-      {...rest}
+      {...elementAttributes(rest)}
       className={cn(
         "relative min-w-0",
         mediaLayout === "slider" &&

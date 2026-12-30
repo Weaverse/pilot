@@ -26,7 +26,6 @@ interface FeaturedProductsProps
 
 export default function FeaturedProducts(props: FeaturedProductsProps) {
   const {
-    ref,
     loaderData,
     selectionMethod,
     collection,
@@ -75,7 +74,15 @@ export const loader = async ({
 }: WeaverseComponentLoaderArgs<FeaturedProductsSectionData>) => {
   const { selectionMethod = "auto", collection, products } = data;
 
-  if (selectionMethod === "collection" && collection?.handle) {
+  // Nothing selected yet: placeholder cards, never the store's own products.
+  if (
+    (selectionMethod === "collection" && !collection?.handle) ||
+    (selectionMethod === "manual" && !products?.length)
+  ) {
+    return { products: { nodes: [] }, isPlaceholder: true };
+  }
+
+  if (selectionMethod === "collection") {
     const result = unwrapStorefront(
       await weaverse.storefront.graphql(COLLECTION_PRODUCTS_QUERY, {
         // `$country`/`$language` are Hydrogen's to fill, from the storefront
@@ -90,10 +97,11 @@ export const loader = async ({
       products: {
         nodes: result.collection?.products.nodes || [],
       },
+      isPlaceholder: false,
     };
   }
 
-  if (selectionMethod === "manual" && products?.length) {
+  if (selectionMethod === "manual") {
     const ids = products.map(
       (product) => `gid://shopify/Product/${product.id}`,
     );
@@ -107,12 +115,13 @@ export const loader = async ({
       products: {
         nodes: nodes.filter(Boolean),
       },
+      isPlaceholder: false,
     };
   }
 
   // Default: auto selection (best selling products)
   const { featuredProducts } = await getFeaturedProducts(weaverse.storefront);
-  return { products: featuredProducts };
+  return { products: featuredProducts, isPlaceholder: false };
 };
 
 /** Shared with the tabbed products section's tabs. */
@@ -129,11 +138,13 @@ export const productSelectionInputs: InspectorGroup["inputs"] = [
       ],
     },
     defaultValue: "auto",
+    shouldRevalidate: true,
   },
   {
     type: "collection",
     name: "collection",
     label: "Select collection",
+    shouldRevalidate: true,
     condition: (data: FeaturedProductsSectionData) =>
       data.selectionMethod === "collection",
   },
@@ -141,6 +152,7 @@ export const productSelectionInputs: InspectorGroup["inputs"] = [
     type: "product-list",
     name: "products",
     label: "Select products",
+    shouldRevalidate: true,
     condition: (data: FeaturedProductsSectionData) =>
       data.selectionMethod === "manual",
   },
@@ -161,7 +173,7 @@ export const schema = createSchema({
   ],
   presets: {
     gap: 32,
-    selectionMethod: "auto",
+    selectionMethod: "manual",
     children: [
       { type: "heading", content: "Featured products" },
       { type: "featured-products-items" },

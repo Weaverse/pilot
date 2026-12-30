@@ -5,6 +5,7 @@ import {
 import { useLoaderData } from "react-router";
 import { Link } from "~/components/link";
 import type { loader as productRouteLoader } from "~/routes/products/product";
+import { elementAttributes } from "~/utils/element-attributes";
 
 interface ProductBreadcrumbProps extends WeaverseComponentProps {
   homeText: string;
@@ -28,7 +29,7 @@ export default function ProductBreadcrumb(props: ProductBreadcrumbProps) {
   );
 
   return (
-    <div {...rest} className="flex items-center gap-1.5">
+    <div {...elementAttributes(rest)} className="flex items-center gap-1.5">
       <Link
         to="/"
         className="text-body-subtle underline-offset-4 hover:underline"

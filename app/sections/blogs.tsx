@@ -13,6 +13,7 @@ import type { ImageAspectRatio } from "~/types/others";
 import { cn } from "~/utils/cn";
 import { calculateAspectRatio, getImageLoadingPriority } from "~/utils/image";
 import { formatDate } from "~/utils/misc";
+import { searchResultQuery } from "~/utils/search-tracking";
 
 interface BlogsProps
   extends
@@ -21,7 +22,6 @@ interface BlogsProps
 
 export default function Blogs(props: BlogsProps) {
   const {
-    ref,
     showExcerpt,
     showAuthor,
     showDate,
@@ -77,6 +77,8 @@ export interface ArticleCardProps {
   showReadmore: boolean;
   imageAspectRatio: ImageAspectRatio;
   className?: string;
+  /** Set on search results: goes on every link to the article. */
+  trackingParameters?: string | null;
 }
 
 const PLACEHOLDER_IMAGE = {
@@ -96,15 +98,14 @@ export function ArticleCard({
   showReadmore,
   imageAspectRatio,
   className,
+  trackingParameters,
 }: ArticleCardProps) {
+  const articlePath = `/blogs/${blogHandle}/${article.handle}${searchResultQuery(trackingParameters)}`;
   const image = article.image || PLACEHOLDER_IMAGE;
 
   return (
     <div className={cn("flex flex-col gap-5", className)}>
-      <Link
-        to={`/blogs/${blogHandle}/${article.handle}`}
-        className="flex flex-col gap-5"
-      >
+      <Link to={articlePath} className="flex flex-col gap-5">
         <Image
           alt={image.altText || article.title}
           data={image}
@@ -114,10 +115,7 @@ export function ArticleCard({
         />
       </Link>
       <div className="space-y-2.5">
-        <Link
-          to={`/blogs/${blogHandle}/${article.handle}`}
-          className="inline-block"
-        >
+        <Link to={articlePath} className="inline-block">
           <RevealUnderline className="text-xl leading-6">
             {article.title}
           </RevealUnderline>
@@ -134,10 +132,7 @@ export function ArticleCard({
         )}
         {showReadmore && (
           <div>
-            <Link
-              to={`/blogs/${blogHandle}/${article.handle}`}
-              variant="underline"
-            >
+            <Link to={articlePath} variant="underline">
               Read more →
             </Link>
           </div>

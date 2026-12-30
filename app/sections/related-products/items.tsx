@@ -7,6 +7,7 @@ import { Await, useLoaderData } from "react-router";
 import type { ProductCardFragment } from "~/graphql/fragments";
 import { ProductCard } from "~/components/product-card";
 import { Swimlane } from "~/components/swimlane";
+import { elementAttributes } from "~/utils/element-attributes";
 
 interface RelatedProductsItemsProps extends WeaverseComponentProps {
   ref?: React.Ref<HTMLDivElement>;
@@ -20,11 +21,11 @@ function RelatedProductsItems(props: RelatedProductsItemsProps) {
   }>();
 
   if (!recommended) {
-    return <div ref={ref} {...rest} />;
+    return <div ref={ref} {...elementAttributes(rest)} />;
   }
 
   return (
-    <div ref={ref} {...rest}>
+    <div ref={ref} {...elementAttributes(rest)}>
       <Suspense>
         <Await
           errorElement="There was a problem loading related products"

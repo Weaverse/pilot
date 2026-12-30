@@ -6,6 +6,7 @@ import { useLoaderData } from "react-router";
 import { useSelectedVariant } from "~/components/product/product-form";
 import { VariantPrices } from "~/components/product/variant-prices";
 import type { loader as productRouteLoader } from "~/routes/products/product";
+import { elementAttributes } from "~/utils/element-attributes";
 
 interface ProductPricesProps extends WeaverseComponentProps {
   showCompareAtPrice: boolean;
@@ -17,7 +18,7 @@ export default function ProductPrices(props: ProductPricesProps) {
   const selectedVariant = useSelectedVariant(product);
 
   return (
-    <div {...rest}>
+    <div {...elementAttributes(rest)}>
       <VariantPrices
         variant={selectedVariant}
         showCompareAtPrice={showCompareAtPrice}

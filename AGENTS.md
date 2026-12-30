@@ -118,16 +118,19 @@ Routes are defined in `app/routes.ts` using React Router 8's programmatic routin
   ```typescript
   // app/sections/my-section/index.tsx
   import { createSchema, type WeaverseComponentProps } from '@weaverse/hydrogen/react-router';
-  import type { ComponentRef } from 'react';
+  import { elementAttributes } from '~/utils/element-attributes';
 
   interface MyProps extends WeaverseComponentProps {
     heading: string;
     ref?: React.Ref<HTMLDivElement>;
   }
 
-  const MySection = ({ ref, ...props }: MyProps) => {
-    // Component implementation
-  };
+  const MySection = ({ heading, children, ...rest }: MyProps) => (
+    <div {...elementAttributes(rest)}>
+      <h2>{heading}</h2>
+      {children}
+    </div>
+  );
 
   export default MySection;
 
@@ -259,7 +262,8 @@ export let loader = async (args: WeaverseComponentLoaderArgs<DataType>) => { ...
 ```
 
 **Key rules:**
-- **Spread `{...rest}`** on root element — required for Weaverse Studio interaction
+- **Spread `{...elementAttributes(rest)}`** (`~/utils/element-attributes`) on the root element: it carries what Studio needs to select, outline and reorder the item (`ref`, `data-wv-*`, `id`/`elementId`, `aria-*`) and keeps the merchant's settings out of the HTML. A `<Section {...rest}>` root does this itself. `tests/unit/studio-attributes.test.ts` checks every registered component
+- **Placeholders only**: images in presets and defaults come from `IMAGES_PLACEHOLDERS`, and a section with nothing selected renders placeholders (`~/utils/placeholder`), never the store's own products or another image. Placeholder products and people render in Studio only
 - **Render `{children}`** if the component accepts child components
 - **`type` must be unique**, use kebab-case (e.g., `hero-banner`)
 - **React 19**: use `ref` prop directly — `forwardRef` is deprecated
@@ -269,6 +273,7 @@ export let loader = async (args: WeaverseComponentLoaderArgs<DataType>) => { ...
 
 ```tsx
 import { createSchema, type WeaverseComponentProps } from '@weaverse/hydrogen/react-router';
+import { elementAttributes } from '~/utils/element-attributes';
 
 interface BannerProps extends WeaverseComponentProps {
   heading: string;
@@ -277,7 +282,7 @@ interface BannerProps extends WeaverseComponentProps {
 
 function Banner({ heading, description, children, ...rest }: BannerProps) {
   return (
-    <section {...rest} className="py-16 px-4 text-center">
+    <section {...elementAttributes(rest)} className="py-16 px-4 text-center">
       <h2 className="text-3xl font-bold">{heading}</h2>
       <p className="mt-4 text-lg text-gray-600">{description}</p>
       {children}
@@ -398,7 +403,7 @@ type Props = WeaverseComponentProps<Awaited<ReturnType<typeof loader>>> & MyData
 
 function MyComponent({ loaderData, collectionHandle, ...rest }: Props) {
   let collection = loaderData?.collection;
-  return <section {...rest}>{collection?.title}</section>;
+  return <section {...elementAttributes(rest)}>{collection?.title}</section>;
 }
 export default MyComponent;
 ```
@@ -471,7 +476,7 @@ export async function loader({ context, params }: LoaderFunctionArgs) {
 |---------|-----------|
 | `import MySection from '~/sections/...'` | `import * as MySection from '~/sections/...'` |
 | Using `inspector` in schema | Use `settings` |
-| Missing `{...rest}` on root element | Always spread rest props |
+| Missing `{...rest}` on root element, or spreading it on a plain element | `{...elementAttributes(rest)}`, or `<Section {...rest}>` |
 | Skipping `{children}` for parent components | Render children |
 | `forwardRef` in React 19 | Use `ref` prop directly |
 | Import from `'react-router-dom'` | Import from `'react-router'` |

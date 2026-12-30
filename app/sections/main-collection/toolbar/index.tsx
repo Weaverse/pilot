@@ -18,6 +18,7 @@ import { ScrollArea } from "~/components/scroll-area";
 import { ShopifyInboxOverlayGuard } from "~/components/shopify-inbox";
 import { usePrefixPathWithLocale } from "~/hooks/use-prefix-path-with-locale";
 import { cn } from "~/utils/cn";
+import { elementAttributes } from "~/utils/element-attributes";
 import { Filters, type FiltersProps } from "../filters/filters";
 
 const SORT_OPTIONS = [
@@ -150,7 +151,10 @@ function CollectionToolbar(props: CollectionToolbarProps) {
   }
 
   return (
-    <div {...rest} className="col-span-full border-y border-gray-300 py-4">
+    <div
+      {...elementAttributes(rest)}
+      className="col-span-full border-y border-gray-300 py-4"
+    >
       <div className="flex w-full items-center">
         <div className="hidden items-center gap-2 md:flex">
           {showBreadcrumb && <BreadCrumb page={collection.title} />}

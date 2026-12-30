@@ -219,16 +219,16 @@ Add a file under `app/sections/`, export a component (it **must** accept `ref` a
 ```tsx
 // app/sections/video/index.tsx
 import { createSchema, type WeaverseComponentProps } from '@weaverse/hydrogen/react-router';
+import { elementAttributes } from '~/utils/element-attributes';
 
 interface VideoProps extends WeaverseComponentProps {
-  ref: React.Ref<HTMLElement>;
   heading: string;
   videoUrl: string;
 }
 
-export default function Video({ ref, heading, videoUrl, ...rest }: VideoProps) {
+export default function Video({ heading, videoUrl, ...rest }: VideoProps) {
   return (
-    <section ref={ref} {...rest}>
+    <section {...elementAttributes(rest)}>
       <h2>{heading}</h2>
       <iframe src={videoUrl} title="Video" allowFullScreen />
     </section>

@@ -4,6 +4,7 @@ import {
 } from "@weaverse/hydrogen/react-router";
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router";
+import { elementAttributes } from "~/utils/element-attributes";
 import { priceLocaleFor, resolveLocale } from "~/utils/locale";
 
 const DURATION = 1600;
@@ -78,7 +79,11 @@ export default function StatItem(props: StatItemProps) {
   }, [target, decimals, locale]);
 
   return (
-    <div ref={ref} {...rest} className="stat px-2 text-center md:px-4">
+    <div
+      ref={ref}
+      {...elementAttributes(rest)}
+      className="stat px-2 text-center md:px-4"
+    >
       <div className="font-serif text-4xl leading-none tabular-nums md:text-6xl">
         {prefix}
         <span ref={numberRef}>{display}</span>

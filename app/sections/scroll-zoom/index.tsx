@@ -8,6 +8,8 @@ import type { CSSProperties } from "react";
 import { Image } from "~/components/image";
 import { Overlay, type OverlayData, overlayInputs } from "~/components/overlay";
 import { cn } from "~/utils/cn";
+import { elementAttributes } from "~/utils/element-attributes";
+import { imageOrPlaceholder } from "~/utils/placeholder";
 import { variants } from "../hero-video/styles";
 
 type ContentPosition = NonNullable<
@@ -40,26 +42,23 @@ export default function ScrollZoom(props: ScrollZoomProps) {
     children,
     ...rest
   } = props;
-  let data = typeof image === "string" ? { url: image, altText: "" } : image;
   // `startSize` is the share of the screen the image covers at first.
   let inset = (100 - (startSize ?? 60)) / 2;
 
   return (
     <section
       ref={ref}
-      {...rest}
+      {...elementAttributes(rest)}
       className="scroll-zoom relative"
       style={{ "--scroll-zoom-inset": `${inset}%` } as CSSProperties}
     >
       <div className="sticky top-0 h-svh overflow-hidden">
         <div className="scroll-zoom-media absolute inset-0 isolate">
-          {data?.url && (
-            <Image
-              data={data}
-              sizes="100vw"
-              className="h-full w-full object-cover"
-            />
-          )}
+          <Image
+            data={imageOrPlaceholder(image, IMAGES_PLACEHOLDERS.banner_1)}
+            sizes="100vw"
+            className="h-full w-full object-cover"
+          />
           <Overlay
             enableOverlay={enableOverlay}
             overlayColor={overlayColor}

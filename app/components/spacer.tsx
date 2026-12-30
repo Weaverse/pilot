@@ -2,6 +2,7 @@ import {
   createSchema,
   type WeaverseComponentProps,
 } from "@weaverse/hydrogen/react-router";
+import { elementAttributes } from "~/utils/element-attributes";
 
 interface SpacerData extends WeaverseComponentProps {
   mobileHeight: number;
@@ -23,7 +24,7 @@ export default function Spacer(props: SpacerData) {
 
   return (
     <div
-      {...rest}
+      {...elementAttributes(rest)}
       className="flex h-(--mobile-height) w-full items-center justify-center md:h-(--desktop-height)"
       style={
         {
