@@ -127,6 +127,95 @@ test("a buy-now cart is created on the shopper's market", async () => {
   });
 });
 
+/** Opens a buy-now link; `shopperCart` answers the read of their own cart. */
+async function openBuyNowLink(
+  pathPrefix: string,
+  {
+    cookie,
+    shopperCart,
+  }: { cookie?: string; shopperCart?: () => unknown } = {},
+) {
+  const url = `https://shop.test${pathPrefix}/cart/41007289663544:1?discount=SALE&gclid=abc`;
+  const { loader } = await loadAppModule<{
+    loader: (args: LoaderFunctionArgs) => Promise<Response>;
+  }>("routes/cart/lines.tsx");
+  const { result, calls } = await recordStorefrontCalls(
+    async () => {
+      const context = await createTestContext(url);
+      return loader({
+        request: new Request(url, {
+          headers: cookie ? { Cookie: cookie } : {},
+        }),
+        context,
+        params: { lines: "41007289663544:1" },
+      } as unknown as LoaderFunctionArgs);
+    },
+    (call) =>
+      call.operation === "PilotCartQuantity"
+        ? { cart: shopperCart?.() }
+        : respond(call),
+  );
+  const created = calls.find(({ operation }) => operation === "CartCreate");
+  return {
+    location: result.headers.get("Location"),
+    savedCart: result.headers.get("Set-Cookie")?.split(";")[0] ?? null,
+    discountCodes: (created?.variables.input as { discountCodes?: string[] })
+      ?.discountCodes,
+  };
+}
+
+const LINK_CHECKOUT = {
+  location: "https://checkout.test/c/1?gclid=abc",
+  discountCodes: ["SALE"],
+};
+
+for (const pathPrefix of ["", "/fr-ca"]) {
+  test(`a buy-now link on "${pathPrefix}/" keeps a cart with items`, async () => {
+    expect(
+      await openBuyNowLink(pathPrefix, {
+        cookie: "cart=shopper",
+        shopperCart: () => ({ totalQuantity: 3 }),
+      }),
+    ).toEqual({ ...LINK_CHECKOUT, savedCart: null });
+  });
+}
+
+test("a buy-now link becomes the cart of a shopper who has nothing in theirs", async () => {
+  const saved = { ...LINK_CHECKOUT, savedCart: "cart=1" };
+
+  // No cart yet, an empty one, and one Shopify no longer has.
+  expect(await openBuyNowLink("")).toEqual(saved);
+  expect(
+    await openBuyNowLink("", {
+      cookie: "cart=shopper",
+      shopperCart: () => ({ totalQuantity: 0 }),
+    }),
+  ).toEqual(saved);
+  expect(
+    await openBuyNowLink("", {
+      cookie: "cart=shopper",
+      shopperCart: () => null,
+    }),
+  ).toEqual(saved);
+});
+
+test("a buy-now link keeps a cart that can't be read", async () => {
+  expect(
+    await openBuyNowLink("", {
+      cookie: "cart=shopper",
+      shopperCart: () => ({}),
+    }),
+  ).toEqual({ ...LINK_CHECKOUT, savedCart: null });
+  expect(
+    await openBuyNowLink("", {
+      cookie: "cart=shopper",
+      shopperCart: () => {
+        throw new Error("Shopify is down");
+      },
+    }),
+  ).toEqual({ ...LINK_CHECKOUT, savedCart: null });
+});
+
 test("an implicitly created discount cart keeps the shopper's market", async () => {
   // With no cart cookie Hydrogen's discount link creates a cart. The link's
   // market prefix must reach `@inContext`, which gives the cart its country.

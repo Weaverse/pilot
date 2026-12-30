@@ -1,8 +1,48 @@
-import { cartQueries, createCartCookie } from "@shopify/hydrogen";
+import {
+  cartQueries,
+  createCartCookie,
+  getCartId,
+  gql,
+} from "@shopify/hydrogen";
 import type { LoaderFunctionArgs } from "react-router";
 import { redirect } from "react-router";
+import type { Storefront } from "~/.server/storefront";
+import { CACHE_NONE } from "~/utils/cache";
 import { appendForwardedAttribution } from "~/utils/checkout-attribution";
 import { getRequestUrl } from "~/utils/request-url";
+
+const CART_QUANTITY_QUERY = gql(`
+  query PilotCartQuantity(
+    $cartId: ID!
+    $country: CountryCode
+    $language: LanguageCode
+  ) @inContext(country: $country, language: $language) {
+    cart(id: $cartId) {
+      totalQuantity
+    }
+  }
+`);
+
+/**
+ * Whether the shopper already has a cart the link must not replace. A cart
+ * that can't be read counts as one: losing it can't be undone.
+ */
+async function hasCartToKeep(request: Request, storefront: Storefront) {
+  const cartId = getCartId(request);
+  if (!cartId) return false;
+  try {
+    const { data, errors } = await storefront.graphql(CART_QUANTITY_QUERY, {
+      variables: { cartId },
+      cache: CACHE_NONE,
+    });
+    if (errors?.length) return true;
+    // Only a clear answer lets the cart go: Shopify no longer has it, or it is
+    // empty.
+    return data?.cart !== null && data?.cart?.totalQuantity !== 0;
+  } catch {
+    return true;
+  }
+}
 
 /**
  * Automatically creates a new cart based on the URL and redirects straight to checkout.
@@ -14,10 +54,13 @@ import { getRequestUrl } from "~/utils/request-url";
  * More than one `<variant_id>:<quantity>` separated by a comma, can be supplied in the URL, for
  * carts with more than one product variant.
  *
- * Hydrogen answers unprefixed permalinks itself (it hands them to Shopify's
- * own permalink, query included) before the router runs; this route serves
- * the market-prefixed ones (`/fr-ca/cart/...`), creating the cart in that
- * market.
+ * This route serves permalinks with and without a market prefix, creating the
+ * cart in that market. Hydrogen answers only the unprefixed ones that carry a
+ * `payment` param, such as the Shop Pay button's (see `server.ts`).
+ *
+ * The link's cart becomes the shopper's cart only when they have nothing in
+ * theirs. Otherwise it is used for this checkout alone, and their own cart is
+ * still there when they come back.
  *
  * @param `?discount` an optional discount code to apply to the cart
  * @example
@@ -46,22 +89,26 @@ export async function loader({ request, context, params }: LoaderFunctionArgs) {
   const discount = url.searchParams.get("discount");
 
   //! create a cart
-  const result = await storefront.graphql(cartQueries.cartCreate, {
-    variables: {
-      input: {
-        lines: linesMap,
-        discountCodes: discount ? [discount] : [],
-        buyerIdentity: {
-          countryCode: storefront.locale.country,
-          // Classic Hydrogen's `cart.create` attached the signed-in
-          // customer, so checkout knows them.
-          customerAccessToken: await context.customerAccount
-            .getAccessToken()
-            .catch(() => undefined),
+  const customerAccessToken = await context.customerAccount
+    .getAccessToken()
+    .catch(() => undefined);
+  const [result, keepsCart] = await Promise.all([
+    storefront.graphql(cartQueries.cartCreate, {
+      variables: {
+        input: {
+          lines: linesMap,
+          discountCodes: discount ? [discount] : [],
+          buyerIdentity: {
+            countryCode: storefront.locale.country,
+            // Classic Hydrogen's `cart.create` attached the signed-in
+            // customer, so checkout knows them.
+            customerAccessToken,
+          },
         },
       },
-    },
-  });
+    }),
+    hasCartToKeep(request, storefront),
+  ]);
   const payload = result.data?.cartCreate;
   const cartResult = payload?.cart;
 
@@ -71,10 +118,10 @@ export async function loader({ request, context, params }: LoaderFunctionArgs) {
     });
   }
 
-  // Update cart id in cookie
-  const headers = new Headers({
-    "Set-Cookie": createCartCookie(cartResult.id),
-  });
+  const headers = new Headers();
+  if (!keepsCart) {
+    headers.set("Set-Cookie", createCartCookie(cartResult.id));
+  }
 
   //! redirect to checkout
   if (cartResult.checkoutUrl) {
