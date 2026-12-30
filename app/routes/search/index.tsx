@@ -8,7 +8,7 @@ import { Icon } from "~/components/icon";
 import { SearchView } from "~/components/root/analytics-views";
 import { Section } from "~/components/section";
 import { PRODUCT_CARD_FRAGMENT } from "~/graphql/fragments";
-import { CACHE_DEFAULT } from "~/utils/cache";
+import { CACHE_NONE } from "~/utils/cache";
 import { getFeaturedProducts } from "~/utils/featured-products";
 import { getPaginationVariables } from "~/utils/pagination";
 import { seoMetaFromMatches } from "~/utils/seo";
@@ -53,7 +53,9 @@ export async function loader({
           searchTerm,
           ...getPaginationVariables(request, { pageBy: 16 }),
         },
-        cache: CACHE_DEFAULT,
+        // Shopify only records searches that reach it, and ties each one to the
+        // shopper's session.
+        cache: CACHE_NONE,
       }),
     );
 

@@ -240,6 +240,7 @@ export function ProductCard({
             showOnHover={pcardShowQuickShopOnHover}
             buttonType={pcardQuickShopButtonType}
             panelType={pcardQuickShopPanelType}
+            trackingParameters={trackingParameters}
           />
         )}
       </div>

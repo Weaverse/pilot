@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { createElement, type ReactElement } from "react";
+import { CACHE_NONE } from "../../app/utils/cache";
+import { getFullPageCacheControl } from "../../app/utils/full-page-cache";
 import { withTrackingParams } from "../../app/utils/search-tracking";
 import {
   loadAppModule,
@@ -30,8 +32,8 @@ const PRODUCT = {
 };
 
 interface SearchCall {
-  query: string;
   variables: Record<string, unknown>;
+  cache: unknown;
 }
 
 /** Runs the search page's loader against a store answering `searchPage`. */
@@ -47,15 +49,11 @@ async function search(path: string) {
   }>("routes/search/index.tsx");
   const calls: SearchCall[] = [];
   const storefront = {
-    graphql: async (
-      document: unknown,
-      { variables }: { variables: Record<string, unknown> },
-    ) => {
-      const query = JSON.stringify(document) + String(document);
+    graphql: async (_document: unknown, { variables, cache }: SearchCall) => {
       if (!("searchTerm" in (variables ?? {}))) {
         return { data: { featuredProducts: { nodes: [] } } };
       }
-      calls.push({ query, variables });
+      calls.push({ variables, cache });
       return {
         data: {
           products: { totalCount: 49, nodes: [PRODUCT], pageInfo: PAGE_INFO },
@@ -79,6 +77,16 @@ test("searches Shopify with the shopper's own term", async () => {
 
   expect(calls).toHaveLength(1);
   expect(calls[0].variables.searchTerm).toBe("jackets");
+});
+
+test("every search reaches Shopify, so it is recorded", async () => {
+  const { calls } = await search("/search?q=jackets");
+
+  expect(calls[0].cache).toEqual(CACHE_NONE);
+  for (const path of ["/search?q=jackets", "/de-de/search?q=jackets"]) {
+    const request = new Request(`https://shop.test${path}`);
+    expect(getFullPageCacheControl(request, 200)).toBeNull();
+  }
 });
 
 test("counts every matching product, not only the first page", async () => {
