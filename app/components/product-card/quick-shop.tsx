@@ -84,6 +84,7 @@ function QuickShopContent({
   panelType: "modal" | "drawer";
   trackingParameters?: string | null;
 }) {
+  const { t } = useTranslation();
   const [quantity, setQuantity] = useState<number>(1);
   const selectedVariant = useSelectedVariant(product);
 
@@ -158,7 +159,8 @@ function QuickShopContent({
             <VariantPrices variant={selectedVariant} />
             <JudgemeStarsRating
               productHandle={product.handle}
-              ratingText="{{rating}} ({{total_reviews}} reviews)"
+              ratingText={t("review.ratingSummary")}
+              noReviewsText={t("review.noReviews")}
               errorText=""
             />
             {product.summary && (
@@ -180,7 +182,11 @@ function QuickShopContent({
             data-test="add-to-cart"
             className="w-full uppercase"
           >
-            {selectedVariant?.availableForSale ? "Add to cart" : "Sold out"}
+            {t(
+              selectedVariant?.availableForSale
+                ? "product.addToCart"
+                : "product.soldOut",
+            )}
           </AddToCartButton>
           {selectedVariant?.availableForSale && (
             <ProductShopPayButton
@@ -196,7 +202,7 @@ function QuickShopContent({
             variant="underline"
             className="w-fit"
           >
-            View full details →
+            {t("product.viewFullDetails")}
           </Link>
         </div>
       </div>
@@ -257,8 +263,12 @@ export function QuickShopTrigger({
           {buttonType === "icon" ? (
             <>
               <Icon name="handbag-simple" size={16} className="h-4 w-4" />
-              <span className="w-0 overflow-hidden pl-0 text-base transition-all group-hover/quick-shop:w-9.5 group-hover/quick-shop:pl-2">
-                Add
+              {/* `0fr` to `1fr` opens to the width of the word, whose length
+                  depends on the language. */}
+              <span className="grid grid-cols-[0fr] text-base transition-all group-hover/quick-shop:grid-cols-[1fr]">
+                <span className="overflow-hidden whitespace-nowrap">
+                  <span className="pl-2">{t("product.add")}</span>
+                </span>
               </span>
             </>
           ) : (
@@ -301,7 +311,7 @@ export function QuickShopTrigger({
               <Dialog.Close asChild>
                 <Button
                   className="absolute top-3 right-3 z-20 rounded-full p-2"
-                  aria-label="Close"
+                  aria-label={t("accessibility.close")}
                   variant="secondary"
                 >
                   <Icon name="x" size={18} />
@@ -309,7 +319,7 @@ export function QuickShopTrigger({
               </Dialog.Close>
             )}
             <VisuallyHidden.Root asChild>
-              <Dialog.Title>Quick shop modal</Dialog.Title>
+              <Dialog.Title>{t("accessibility.quickShopModal")}</Dialog.Title>
             </VisuallyHidden.Root>
             {data?.product ? (
               <QuickShop

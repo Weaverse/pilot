@@ -1,5 +1,6 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import * as VisuallyHidden from "@radix-ui/react-visually-hidden";
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import clsx from "clsx";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "~/components/button";
@@ -35,6 +36,7 @@ export function ZoomModal({
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
+  const { t } = useTranslation();
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const [isImageLoading, setIsImageLoading] = useState(false);
   const [previousMediaId, setPreviousMediaId] = useState(zoomMediaId);
@@ -117,7 +119,7 @@ export function ZoomModal({
           <ShopifyInboxOverlayGuard />
           <div className="bg-background relative flex h-full w-full items-center justify-center">
             <VisuallyHidden.Root asChild>
-              <Dialog.Title>Product media zoom</Dialog.Title>
+              <Dialog.Title>{t("accessibility.mediaZoom")}</Dialog.Title>
             </VisuallyHidden.Root>
             <div className="absolute top-10 left-8 hidden lg:block">
               <ScrollArea ref={scrollAreaRef} className="max-h-175" size="sm">
@@ -138,7 +140,7 @@ export function ZoomModal({
                         <Image
                           data={{
                             ...previewImage,
-                            altText: alt || "Product image zoom",
+                            altText: alt || t("product.image"),
                           }}
                           loading="lazy"
                           width={200}
@@ -175,7 +177,7 @@ export function ZoomModal({
             </div>
             <Dialog.Close
               className="absolute top-4 right-4 z-1"
-              aria-label="Close"
+              aria-label={t("accessibility.close")}
             >
               <Icon name="x" className="h-6 w-6" />
             </Dialog.Close>
@@ -183,7 +185,7 @@ export function ZoomModal({
               <Button
                 variant="secondary"
                 className="border-line-subtle"
-                aria-label="Previous media"
+                aria-label={t("accessibility.previousMedia")}
                 onClick={() => {
                   setZoomMediaId(prevMedia.id);
                   scrollToMedia(prevMedia.id);
@@ -194,7 +196,7 @@ export function ZoomModal({
               <Button
                 variant="secondary"
                 className="border-line-subtle"
-                aria-label="Next media"
+                aria-label={t("accessibility.nextMedia")}
                 onClick={() => {
                   setZoomMediaId(nextMedia.id);
                   scrollToMedia(nextMedia.id);
@@ -217,6 +219,7 @@ function ZoomMedia({
   media: MediaFragment | undefined;
   onImageLoad?: () => void;
 }) {
+  const { t } = useTranslation();
   if (!media) {
     return null;
   }
@@ -224,7 +227,7 @@ function ZoomMedia({
     const { image, alt } = media as Media_MediaImage_Fragment;
     return (
       <Image
-        data={{ ...image, altText: alt || "Product image zoom" }}
+        data={{ ...image, altText: alt || t("product.image") }}
         loading="lazy"
         className="h-auto w-auto object-cover md:h-full lg:max-w-[calc(100vw-16rem)] [&>img]:max-h-screen"
         width={4096}
@@ -281,6 +284,7 @@ function isVisibleInParent(child: HTMLElement, parent: HTMLElement) {
 export interface ZoomButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {}
 
 export function ZoomButton({ className, ...props }: ZoomButtonProps) {
+  const { t } = useTranslation();
   return (
     <button
       type="button"
@@ -290,7 +294,7 @@ export function ZoomButton({ className, ...props }: ZoomButtonProps) {
         "bg-white text-gray-900 hover:bg-gray-800 hover:text-white",
         className,
       )}
-      aria-label="Zoom product media"
+      aria-label={t("accessibility.zoomMedia")}
       {...props}
     >
       <Icon name="arrows-out-simple" className="h-5 w-5" />

@@ -1,6 +1,7 @@
 import {
   createSchema,
   type WeaverseComponentProps,
+  useTranslation,
 } from "@weaverse/hydrogen/react-router";
 import { useEffect } from "react";
 import { Icon } from "~/components/icon";
@@ -43,6 +44,7 @@ function getVisiblePages(
 }
 
 export function ReviewsPagination() {
+  const { t } = useTranslation();
   const { status, paging, data, setPaging } = useJudgemeStore();
 
   if (status !== "ok" || !data || data.totalPage <= 1) {
@@ -64,7 +66,7 @@ export function ReviewsPagination() {
     <div className="mt-6 flex items-center justify-center gap-1.5">
       <button
         type="button"
-        aria-label="First page"
+        aria-label={t("accessibility.firstPage")}
         onClick={() => handlePageChange(1)}
         disabled={currentPage === 1}
         className="px-1 py-2 disabled:cursor-not-allowed disabled:opacity-50"
@@ -74,7 +76,7 @@ export function ReviewsPagination() {
 
       <button
         type="button"
-        aria-label="Previous page"
+        aria-label={t("accessibility.previousPage")}
         onClick={() => handlePageChange(currentPage - 1)}
         disabled={currentPage === 1}
         className="px-1 py-2 disabled:cursor-not-allowed disabled:opacity-50"
@@ -106,7 +108,7 @@ export function ReviewsPagination() {
 
       <button
         type="button"
-        aria-label="Next page"
+        aria-label={t("accessibility.nextPage")}
         onClick={() => handlePageChange(currentPage + 1)}
         disabled={currentPage === totalPage}
         className="px-1 py-2 disabled:cursor-not-allowed disabled:opacity-50"
@@ -116,7 +118,7 @@ export function ReviewsPagination() {
 
       <button
         type="button"
-        aria-label="Last page"
+        aria-label={t("accessibility.lastPage")}
         onClick={() => handlePageChange(totalPage)}
         disabled={currentPage === totalPage}
         className="px-1 py-2 disabled:cursor-not-allowed disabled:opacity-50"

@@ -1,5 +1,6 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import * as VisuallyHidden from "@radix-ui/react-visually-hidden";
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import { useState } from "react";
 import { Icon } from "~/components/icon";
 import { Image } from "~/components/image";
@@ -39,6 +40,7 @@ export function ReviewItem({
   showReviewTitle = true,
   showReviewDate = true,
 }: ReviewItemProps) {
+  const { t } = useTranslation();
   const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(
     null,
   );
@@ -101,7 +103,7 @@ export function ReviewItem({
                       image.urls.compact ||
                       image.urls.original
                     }
-                    alt={`Review image ${ind + 1}`}
+                    alt={t("review.imageAlt", { index: ind + 1 })}
                     className="size-32 brightness-100 transition-all hover:brightness-75"
                     sizes="(min-width: 45em) 50vw, 100vw"
                     width={500}
@@ -136,6 +138,7 @@ export function ReviewImagesModal({
   setSelectedImageIndex: (index: number | null) => void;
   images: JudgemeReviewImage[];
 }) {
+  const { t } = useTranslation();
   let open = selectedImageIndex !== null && images.length > 0;
   let currentImage = open ? images[selectedImageIndex] : null;
 
@@ -163,13 +166,13 @@ export function ReviewImagesModal({
         >
           <ShopifyInboxOverlayGuard />
           <VisuallyHidden.Root asChild>
-            <Dialog.Title>Review image gallery</Dialog.Title>
+            <Dialog.Title>{t("review.imageGalleryAriaLabel")}</Dialog.Title>
           </VisuallyHidden.Root>
 
           {/* Close button */}
           <Dialog.Close
             className="fixed top-4 right-4 z-10 rounded-md bg-white p-2 text-gray-900 transition-colors hover:bg-gray-100"
-            aria-label="Close"
+            aria-label={t("review.closeImageAriaLabel")}
           >
             <Icon name="x" className="h-5 w-5" />
           </Dialog.Close>
@@ -186,7 +189,7 @@ export function ReviewImagesModal({
                   goTo((selectedImageIndex - 1 + images.length) % images.length)
                 }
                 className="absolute top-1/2 left-4 z-1 -translate-y-1/2 rounded-md bg-white/90 p-2 transition-colors hover:bg-white"
-                aria-label="Previous image"
+                aria-label={t("review.previousImageAriaLabel")}
               >
                 <Icon name="arrow-left" className="h-5 w-5" />
               </button>
@@ -200,7 +203,7 @@ export function ReviewImagesModal({
                   currentImage.urls.original ||
                   currentImage.urls.small
                 }
-                alt="Review image"
+                alt={t("review.reviewImageAlt")}
                 className="max-h-[85vh] max-w-[85vw] object-contain"
                 width="auto"
                 height="auto"
@@ -214,7 +217,7 @@ export function ReviewImagesModal({
                 type="button"
                 onClick={() => goTo((selectedImageIndex + 1) % images.length)}
                 className="absolute top-1/2 right-4 z-1 -translate-y-1/2 rounded-md bg-white/90 p-2 transition-colors hover:bg-white"
-                aria-label="Next image"
+                aria-label={t("review.nextImageAriaLabel")}
               >
                 <Icon name="arrow-right" className="h-5 w-5" />
               </button>

@@ -2,6 +2,7 @@ import * as Accordion from "@radix-ui/react-accordion";
 import { isFilterInputActive } from "@shopify/hydrogen";
 import { useCollection } from "@shopify/hydrogen/react";
 import type { Filter } from "@shopify/hydrogen/storefront-api-types";
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import clsx from "clsx";
 import { useState } from "react";
 import { useLoaderData } from "react-router";
@@ -132,6 +133,7 @@ function FilterValues({
   showFiltersCount: boolean;
   limit: number;
 }) {
+  const { t } = useTranslation();
   const [expanded, setExpanded] = useState(false);
   const activeFilters = useCollection((state) => state.filters);
   const hasMore = options.length > limit;
@@ -167,8 +169,8 @@ function FilterValues({
             onClick={() => setExpanded(!expanded)}
           >
             {expanded
-              ? "Show less"
-              : `Show more (+${options.length - visibleOptions.length})`}
+              ? t("collection.showLess")
+              : `${t("collection.showMore")} (+${options.length - visibleOptions.length})`}
           </Button>
         </div>
       )}

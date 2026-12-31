@@ -18,7 +18,9 @@
       "estimatedTotal": "अनुमानित कुल:",
       "taxesDiscountsShipping": "कर, छूट और {{link}} की गणना चेकआउट पर की जाएगी।",
       "shipping": "शिपिंग",
-      "viewCart": "कार्ट देखें"
+      "viewCart": "कार्ट देखें",
+      "discount": "छूट",
+      "giftCard": "गिफ़्ट कार्ड"
     },
     "actions": {
       "addNote": "नोट जोड़ें",
@@ -28,7 +30,9 @@
       "cancel": "रद्द करें",
       "saveNote": "नोट सहेजें",
       "apply": "लागू करें",
-      "redeem": "रिडीम करें"
+      "redeem": "रिडीम करें",
+      "note": "नोट",
+      "applyDiscountCode": "छूट कोड लागू करें"
     },
     "messages": {
       "noteSaved": "कार्ट नोट सफलतापूर्वक सहेजा गया 🎉",
@@ -54,14 +58,24 @@
     "remove": "हटाएँ",
     "pictureOf": "{{name}} की तस्वीर",
     "secondPictureOf": "{{name}} की दूसरी तस्वीर",
-    "combinationUnavailable": "आपके लिंक वाला विकल्प उपलब्ध नहीं है। इसकी जगह आप {{variant}} देख रहे हैं।"
+    "combinationUnavailable": "आपके लिंक वाला विकल्प उपलब्ध नहीं है। इसकी जगह आप {{variant}} देख रहे हैं।",
+    "quantity": "मात्रा",
+    "notAvailable": "{{name}} (उपलब्ध नहीं)",
+    "addFailed": "इसे कार्ट में नहीं जोड़ा जा सका। कृपया फिर से कोशिश करें।",
+    "featuredProducts": "चुनिंदा प्रोडक्ट",
+    "image": "प्रोडक्ट की इमेज",
+    "video": "प्रोडक्ट का वीडियो",
+    "addBundleToCart": "बंडल को कार्ट में जोड़ें",
+    "unavailable": "उपलब्ध नहीं",
+    "bundledProducts": "बंडल में शामिल प्रोडक्ट"
   },
   "newsletter": {
     "popup": {
       "heading": "जुड़े रहिए!",
       "description": "हमारे न्यूज़लेटर की सदस्यता लें और विशेष ऑफ़र, नए उत्पादों की जानकारी और बहुत कुछ पाएँ।",
       "buttonText": "पहले ऑर्डर पर 15% छूट पाएँ",
-      "placeholder": "अपना ईमेल दर्ज करें"
+      "placeholder": "अपना ईमेल दर्ज करें",
+      "dontShowAgain": "इसे दोबारा न दिखाएं"
     }
   },
   "search": {
@@ -74,7 +88,20 @@
     "trendingProducts": "ट्रेंडिंग उत्पाद",
     "problemLoadingProducts": "संबंधित उत्पाद लोड करने में समस्या हुई",
     "popularKeywords": "धूप का चश्मा, टोपी, जैकेट, जूते",
-    "popularSearches": "लोकप्रिय खोजें:"
+    "popularSearches": "लोकप्रिय खोजें:",
+    "types": {
+      "queries": "सुझाव",
+      "products": "प्रोडक्ट",
+      "articles": "लेख",
+      "pages": "पेज",
+      "collections": "कलेक्शन"
+    },
+    "noneAvailable": "कोई {{type}} उपलब्ध नहीं है।",
+    "noneFound": "कोई {{type}} नहीं मिला",
+    "noneMatching": "\"{{term}}\" से मेल खाने वाला कोई {{type}} नहीं मिला",
+    "checkSpelling": "वर्तनी जांचें या दूसरे कीवर्ड आज़माएं",
+    "byVendor": "{{vendor}} की ओर से",
+    "viewPage": "पेज देखें →"
   },
   "footer": {
     "bio": "<p>हम डिज़ाइनरों, डेवलपर्स और रचनात्मक लोगों की एक टीम हैं, जो सुंदर और उपयोगी उत्पाद बनाने के लिए समर्पित हैं।</p>",
@@ -105,7 +132,38 @@
     "removeDiscount": "डिस्काउंट कोड {{code}} हटाएँ",
     "predictiveSearch": "प्रेडिक्टिव खोज",
     "quickShopModal": "क्विक शॉप मोडल",
-    "skipToContent": "सामग्री पर जाएँ"
+    "skipToContent": "सामग्री पर जाएँ",
+    "cartWithOneItem": "कार्ट, {{count}} आइटम",
+    "cartWithItems": "कार्ट, {{count}} आइटम",
+    "loadingCart": "कार्ट लोड हो रहा है",
+    "itemsIncluded": "{{name}} के साथ शामिल आइटम",
+    "dismissError": "गड़बड़ी का मैसेज बंद करें",
+    "decreaseQuantity": "मात्रा घटाएं",
+    "increaseQuantity": "मात्रा बढ़ाएं",
+    "stickyAddToCart": "कार्ट में जोड़ने का स्थिर बार",
+    "clearSearch": "खोज साफ़ करें",
+    "openMenu": "मेन्यू खोलें",
+    "closeMenu": "मेन्यू बंद करें",
+    "selectCountry": "देश चुनें",
+    "selectMarket": "{{country}} चुनें",
+    "selectMarketLanguage": "{{country}} ({{language}}) चुनें",
+    "loadingAccount": "खाता लोड हो रहा है",
+    "accountModal": "खाता डायलॉग",
+    "closeAccountModal": "खाता डायलॉग बंद करें",
+    "newsletterSignup": "न्यूज़लेटर साइनअप",
+    "previousSlide": "पिछली स्लाइड",
+    "nextSlide": "अगली स्लाइड",
+    "previousMedia": "पिछला मीडिया",
+    "nextMedia": "अगला मीडिया",
+    "zoomMedia": "प्रोडक्ट मीडिया ज़ूम करें",
+    "mediaZoom": "प्रोडक्ट मीडिया ज़ूम",
+    "scrollLeft": "बाईं ओर स्क्रॉल करें",
+    "scrollRight": "दाईं ओर स्क्रॉल करें",
+    "firstPage": "पहला पेज",
+    "previousPage": "पिछला पेज",
+    "nextPage": "अगला पेज",
+    "lastPage": "आखिरी पेज",
+    "viewCollection": "{{title}} कलेक्शन देखें"
   },
   "account": {
     "signOut": "साइन आउट",
@@ -163,7 +221,32 @@
       "country": "देश",
       "countryPlaceholder": "देश (क्षेत्र) कोड",
       "phone": "फ़ोन",
-      "setDefault": "डिफ़ॉल्ट पते के रूप में सेट करें"
+      "setDefault": "डिफ़ॉल्ट पते के रूप में सेट करें",
+      "countryHint": "दो अक्षर का देश कोड, जैसे IN या US"
+    },
+    "myAccount": "मेरा खाता",
+    "order": {
+      "title": "ऑर्डर की जानकारी",
+      "back": "मेरे खाते पर वापस जाएं",
+      "placedOn": "{{date}} को ऑर्डर किया गया",
+      "product": "प्रोडक्ट",
+      "price": "मौजूदा कीमत",
+      "shippingAddress": "शिपिंग पता",
+      "noShippingAddress": "कोई शिपिंग पता नहीं दिया गया",
+      "status": "स्थिति",
+      "subtotal": "उप-योग",
+      "tax": "टैक्स",
+      "shipping": "शिपिंग",
+      "total": "कुल",
+      "totalSavings": "कुल बचत"
+    },
+    "orderStatus": {
+      "success": "सफल",
+      "pending": "लंबित",
+      "open": "खुला",
+      "failure": "विफल",
+      "error": "गड़बड़ी",
+      "cancelled": "रद्द"
     }
   },
   "collection": {
@@ -188,7 +271,9 @@
       "minPrice": "न्यूनतम मूल्य",
       "maxPrice": "अधिकतम मूल्य",
       "to": "से"
-    }
+    },
+    "showMore": "और दिखाएं",
+    "showLess": "कम दिखाएं"
   },
   "productDetails": {
     "description": "विवरण",
@@ -224,6 +309,23 @@
     "closeImageAriaLabel": "तस्वीर बंद करें",
     "previousImageAriaLabel": "पिछली तस्वीर",
     "nextImageAriaLabel": "अगली तस्वीर",
-    "reviewImageAlt": "समीक्षा की तस्वीर"
+    "reviewImageAlt": "समीक्षा की तस्वीर",
+    "rateOneStar": "{{count}} स्टार दें",
+    "rateStars": "{{count}} स्टार दें",
+    "ratingSummary": "{{rating}} ({{total_reviews}} समीक्षाएं)",
+    "noReviews": "कोई समीक्षा नहीं"
+  },
+  "navigation": {
+    "home": "होम",
+    "menu": "मेन्यू",
+    "allProducts": "सभी प्रोडक्ट",
+    "policies": "नीतियां",
+    "backToPolicies": "नीतियों पर वापस जाएं"
+  },
+  "countdown": {
+    "days": "दिन",
+    "hours": "घंटे",
+    "minutes": "मिनट",
+    "seconds": "सेकंड"
   }
 }

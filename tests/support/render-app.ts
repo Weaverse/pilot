@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
+import { TranslationProvider } from "@weaverse/hydrogen/react-router";
 import { build, type Plugin } from "esbuild";
 import {
   type ComponentType,
@@ -13,6 +14,7 @@ import {
   createStaticRouter,
   StaticRouterProvider,
 } from "react-router";
+import englishContent from "../../app/i18n/en.json" with { type: "json" };
 
 const APP_DIR = new URL("../../app/", import.meta.url);
 const CACHE_DIR = new URL(
@@ -160,6 +162,9 @@ export async function loadAppModule<T>(
  * `useThemeSettings` reads `weaverseTheme` from the root route's loader data,
  * so a component can only be exercised inside a router that actually has one.
  *
+ * The tree sits in the translation provider the app always has. Text comes from
+ * `weaverseTheme.staticContent`, or Pilot's English when a test passes none.
+ *
  * `pathname` is the URL the router renders at. It matters for anything reading
  * `useLocation` — with a `url-path` locale strategy that includes every
  * component deriving a market-aware link or API path, which cannot be
@@ -170,12 +175,24 @@ export async function renderInApp(
   children: (() => ReactElement) | ReactNode,
   pathname = "/",
 ): Promise<string> {
+  const theme = rootData.weaverseTheme as
+    | {
+        staticContent?: Record<string, unknown>;
+        merchantOverrides?: Record<string, unknown> | null;
+      }
+    | undefined;
+  const Subject = typeof children === "function" ? children : () => children;
   const routes = [
     {
       id: "root",
       path: "*",
       loader: () => rootData,
-      Component: typeof children === "function" ? children : () => children,
+      Component: () =>
+        createElement(TranslationProvider, {
+          staticContent: theme?.staticContent ?? englishContent,
+          merchantOverrides: theme?.merchantOverrides ?? null,
+          children: createElement(Subject),
+        }),
     },
   ];
   const handler = createStaticHandler(routes);

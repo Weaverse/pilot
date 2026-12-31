@@ -7,6 +7,7 @@ import { useCollection, useCollectionActions } from "@shopify/hydrogen/react";
 import {
   createSchema,
   type WeaverseComponentProps,
+  useTranslation,
 } from "@weaverse/hydrogen/react-router";
 import type { MouseEvent } from "react";
 import { useInView } from "react-intersection-observer";
@@ -57,6 +58,7 @@ function ProductGrid(props: ProductGridProps) {
   // Stale products stay visible while new filters or sort load.
   const isBrowsing = useCollection((state) => state.status === "loading");
   const activeFilters = useCollection((state) => state.filters);
+  const { t } = useTranslation();
   const { toggleFilter, reset } = useCollectionActions();
 
   // Removing filters goes through the store, which sends Shopify's collection
@@ -114,11 +116,11 @@ function ProductGrid(props: ProductGridProps) {
             <Link
               to={pathname}
               variant="underline"
-              aria-label="Clear all applied filters"
+              aria-label={t("collection.clearAllFiltersAriaLabel")}
               preventScrollReset
               onClick={handleClearAll}
             >
-              Clear all filters
+              {t("collection.clearAllFilters")}
             </Link>
           ) : null}
         </div>
@@ -140,7 +142,7 @@ function ProductGrid(props: ProductGridProps) {
                 <PreviousLink
                   className={cn("mx-auto", variants({ variant: "outline" }))}
                 >
-                  {isLoading ? "Loading..." : loadPrevText}
+                  {isLoading ? t("pagination.loading") : loadPrevText}
                 </PreviousLink>
               )}
               <ProductsLoadedOnScroll
@@ -162,7 +164,7 @@ function ProductGrid(props: ProductGridProps) {
                     className={cn("mx-auto", variants({ variant: "outline" }))}
                   >
                     {isInfiniteScroll || isLoading
-                      ? "Loading..."
+                      ? t("pagination.loading")
                       : loadMoreText}
                   </NextLink>
                 </div>
@@ -173,7 +175,9 @@ function ProductGrid(props: ProductGridProps) {
       ) : (
         <div className="flex flex-col items-center justify-center gap-3 pt-20">
           <Icon name="funnel-x-light" size={50} />
-          <div className="text-lg">No products matched your filters.</div>
+          <div className="text-lg">
+            {t("collection.noProductsMatchedFilters")}
+          </div>
         </div>
       )}
     </div>

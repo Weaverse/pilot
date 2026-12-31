@@ -1,3 +1,4 @@
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import { useState } from "react";
 import { Icon } from "~/components/icon";
 import { cn } from "~/utils/cn";
@@ -10,6 +11,7 @@ import { useCart } from "./cart-store";
  * in the cart render next to that line instead.
  */
 export function CartErrorBanner({ className }: { className?: string }) {
+  const { t } = useTranslation();
   const errors = useCart((state) => state.errors);
   const lines = useCart((state) => state.data.lines.nodes);
   const [dismissedAt, setDismissedAt] = useState(0);
@@ -46,7 +48,7 @@ export function CartErrorBanner({ className }: { className?: string }) {
       <button
         type="button"
         onClick={() => setDismissedAt(errors.lastUpdatedAt)}
-        aria-label="Dismiss error"
+        aria-label={t("accessibility.dismissError")}
       >
         <Icon name="x" className="h-3.5 w-3.5" />
       </button>

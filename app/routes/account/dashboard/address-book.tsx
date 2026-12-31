@@ -1,3 +1,4 @@
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import { Form } from "react-router";
 import { Button } from "~/components/button";
 import { Link } from "~/components/link";
@@ -13,16 +14,15 @@ export function AddressBook({
   customer: CustomerDetailsFragment;
   addresses: AddressPartialFragment[];
 }) {
+  const { t } = useTranslation();
   return (
     <div className="space-y-4">
-      <h2 className="text-base font-bold">Address Book</h2>
+      <h2 className="text-base font-bold">{t("account.address.title")}</h2>
       <div className="space-y-3">
-        {!addresses?.length && (
-          <div>You haven&apos;t saved any addresses yet.</div>
-        )}
+        {!addresses?.length && <div>{t("account.address.empty")}</div>}
         <div className="">
           <Link to="/account/address/add" className="mb-5" variant="outline">
-            Add an Address
+            {t("account.address.add")}
           </Link>
         </div>
         {addresses?.length > 0 ? (
@@ -49,12 +49,13 @@ function Address({
   address: AddressPartialFragment;
   defaultAddress?: boolean;
 }) {
+  const { t } = useTranslation();
   return (
     <div className="border-line-subtle flex flex-col rounded-xl border p-5">
       {defaultAddress && (
         <div className="mb-3 flex flex-row">
           <span className="bg-body-subtle text-body-inverse rounded px-3 py-1 text-sm font-medium">
-            Default
+            {t("account.address.default")}
           </span>
         </div>
       )}
@@ -78,7 +79,7 @@ function Address({
           prefetch="intent"
           variant="underline"
         >
-          Edit
+          {t("account.address.edit")}
         </Link>
         <Form action="address/delete" method="delete">
           <input type="hidden" name="addressId" value={address.id} />
@@ -88,7 +89,7 @@ function Address({
             className="text-body-subtle after:bg-body-subtle ml-6"
             animate={false}
           >
-            Remove
+            {t("account.address.remove")}
           </Button>
         </Form>
       </div>

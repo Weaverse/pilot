@@ -1,4 +1,5 @@
 import { gql } from "@shopify/hydrogen";
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import type { LoaderFunctionArgs, MetaArgs } from "react-router";
 import { useLoaderData } from "react-router";
 import invariant from "tiny-invariant";
@@ -54,12 +55,13 @@ export const meta = ({ matches }: MetaArgs<typeof loader>) => {
 };
 
 export default function Policies() {
+  const { t } = useTranslation();
   const { policies } = useLoaderData<typeof loader>();
 
   return (
     <Section width="fixed" verticalPadding="medium">
-      <BreadCrumb page="Policies" className="mb-4" />
-      <h4 className="mb-8 font-medium lg:mb-20">Policies</h4>
+      <BreadCrumb page={t("navigation.policies")} className="mb-4" />
+      <h4 className="mb-8 font-medium lg:mb-20">{t("navigation.policies")}</h4>
       <div className="flex flex-col gap-3">
         {policies.map((policy) => {
           if (policy) {

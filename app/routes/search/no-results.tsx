@@ -1,3 +1,4 @@
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import { Suspense } from "react";
 import { Await } from "react-router";
 import { ProductCard } from "~/components/product-card";
@@ -11,16 +12,17 @@ export function NoResults({
   searchTerm: string;
   recommendations: Promise<null | FeaturedProductsData>;
 }) {
+  const { t } = useTranslation();
   return (
     <>
       {searchTerm && (
         <h3 className="my-10 flex flex-col items-center justify-center text-xl lg:my-16">
-          No results for "{searchTerm}", try a different search.
+          {t("search.noResults", { term: searchTerm })}
         </h3>
       )}
       <Suspense>
         <Await
-          errorElement="There was a problem loading related products"
+          errorElement={t("search.problemLoadingProducts")}
           resolve={recommendations}
         >
           {(data) => {
@@ -30,7 +32,7 @@ export function NoResults({
             const { featuredProducts } = data;
             return (
               <div className="space-y-6 pt-20">
-                <h5>Trending Products</h5>
+                <h5>{t("search.trendingProducts")}</h5>
                 <Swimlane>
                   {featuredProducts.nodes.map((product) => (
                     <ProductCard

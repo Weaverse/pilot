@@ -88,6 +88,38 @@ export function resolveThemeContent(
 }
 
 /**
+ * `overrides` without the strings that are still the theme's English source.
+ *
+ * Studio fills every language with the project's default-language text, and it
+ * imports all of `en.json` as that text the first time the Translation Manager
+ * opens. Those strings would hide the theme's own translation of every key the
+ * merchant never touched. Text the merchant did change differs from the source,
+ * so it stays, an empty string included.
+ */
+function withoutSourceText(
+  overrides: Translations,
+  source: Translations,
+): Translations {
+  const published: Translations = {};
+  for (const [key, value] of Object.entries(overrides)) {
+    if (key === "__proto__") {
+      continue;
+    }
+    const sourceValue = source[key];
+    if (isGroup(value) && isGroup(sourceValue)) {
+      published[key] = withoutSourceText(value, sourceValue);
+    } else if (value !== sourceValue) {
+      published[key] = value;
+    }
+  }
+  return published;
+}
+
+function isGroup(value: unknown): value is Translations {
+  return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+}
+
+/**
  * The `weaverseTheme` payload the root loader sends to the client.
  *
  * The SDK splits this into `TranslationProvider`'s two inputs and resolves a
@@ -95,6 +127,9 @@ export function resolveThemeContent(
  * `staticContent` is theme-owned copy for the active market, `merchantOverrides`
  * is only what the merchant published. Collapsing the two makes bundled demo
  * text look merchant-published.
+ *
+ * In a market with a bundle, an override that repeats the English source is not
+ * the merchant's text either: see {@link withoutSourceText}.
  */
 export function localizedThemePayload<
   T extends {
@@ -102,9 +137,14 @@ export function localizedThemePayload<
     merchantOverrides?: Translations;
   },
 >(theme: T, locale: Locale): T {
+  const { staticContent, merchantOverrides } = theme;
+  const hasBundle = Boolean(BUNDLED[bundleLocaleFor(locale)]);
   return {
     ...theme,
-    staticContent: resolveThemeContent(locale, theme.staticContent),
-    merchantOverrides: theme.merchantOverrides,
+    staticContent: resolveThemeContent(locale, staticContent),
+    merchantOverrides:
+      hasBundle && staticContent && merchantOverrides
+        ? withoutSourceText(merchantOverrides, staticContent)
+        : merchantOverrides,
   };
 }

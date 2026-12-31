@@ -1,4 +1,5 @@
 import { gql, type StorefrontApi } from "@shopify/hydrogen";
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import { useEffect, useState } from "react";
 import type { LoaderFunctionArgs, MetaArgs } from "react-router";
 import { data, Form, useLoaderData } from "react-router";
@@ -130,6 +131,7 @@ export default function Search() {
     counts,
     recommendations,
   } = useLoaderData<typeof loader>();
+  const { t } = useTranslation();
   const [searchKey, setSearchKey] = useState(searchTerm);
   const [activeTab, setActiveTab] = useState<SearchType>("products");
 
@@ -177,8 +179,10 @@ export default function Search() {
 
   return (
     <Section width="fixed" verticalPadding="medium">
-      <BreadCrumb className="justify-center" page="Search" />
-      <h4 className="mt-4 mb-2.5 text-center font-medium">Search</h4>
+      <BreadCrumb className="justify-center" page={t("search.title")} />
+      <h4 className="mt-4 mb-2.5 text-center font-medium">
+        {t("search.title")}
+      </h4>
       <Form
         method="get"
         className="border-line mx-auto mt-6 mb-4 flex w-175 max-w-[90vw] items-center gap-3 rounded-xl border px-3"
@@ -192,20 +196,20 @@ export default function Search() {
           value={searchKey}
           onChange={(e) => setSearchKey(e.target.value)}
           name="q"
-          placeholder="Search our store..."
+          placeholder={t("search.placeholder")}
           type="search"
         />
         <button
           type="button"
           className="shrink-0 p-1 text-gray-500"
-          aria-label="Clear search"
+          aria-label={t("accessibility.clearSearch")}
           onClick={() => setSearchKey("")}
         >
           <Icon name="x" className="h-5 w-5" />
         </button>
         <button
           type="submit"
-          aria-label="Search"
+          aria-label={t("search.title")}
           className="shrink-0 rounded-full p-1.5 text-gray-700 hover:bg-gray-100 focus-visible:bg-gray-100"
         >
           <Icon name="arrow-elbow-down-left" className="h-5 w-5" />

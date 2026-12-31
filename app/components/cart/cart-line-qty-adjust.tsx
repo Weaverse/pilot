@@ -1,3 +1,4 @@
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import clsx from "clsx";
 import { useId } from "react";
 import { Icon } from "~/components/icon";
@@ -20,6 +21,7 @@ export function CartLineQuantityAdjust({
   isPending?: boolean;
   errorId?: string;
 }) {
+  const { t } = useTranslation();
   const { formProps, register } = useCartForm();
   // The drawer and the `/cart` page can render the same line at once.
   const inputId = useId();
@@ -29,13 +31,13 @@ export function CartLineQuantityAdjust({
       <button type="submit" {...register("set")} />
       <input type="hidden" {...register("lineId", { value: line.id })} />
       <label htmlFor={inputId} className="sr-only">
-        Quantity, {line.quantity}
+        {t("product.quantity")}, {line.quantity}
       </label>
       <div className="border-line-subtle flex min-w-30 items-center justify-evenly rounded-md border">
         <button
           type="submit"
           {...register("decrease")}
-          aria-label="Decrease quantity"
+          aria-label={t("accessibility.decreaseQuantity")}
           className="disabled:text-body-subtle inline-flex size-9 items-center justify-center transition disabled:cursor-not-allowed"
           disabled={line.quantity <= 1 || disabled}
         >
@@ -56,7 +58,7 @@ export function CartLineQuantityAdjust({
         <button
           type="submit"
           {...register("increase")}
-          aria-label="Increase quantity"
+          aria-label={t("accessibility.increaseQuantity")}
           className="disabled:text-body-subtle inline-flex size-9 items-center justify-center transition disabled:cursor-not-allowed"
           disabled={disabled}
         >

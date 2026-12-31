@@ -1,5 +1,8 @@
 import * as Popover from "@radix-ui/react-popover";
-import { useThemeSettings } from "@weaverse/hydrogen/react-router";
+import {
+  useThemeSettings,
+  useTranslation,
+} from "@weaverse/hydrogen/react-router";
 import { Fragment, useState } from "react";
 import ReactCountryFlag from "react-country-flag";
 import { Icon } from "~/components/icon";
@@ -10,6 +13,7 @@ import { MarketForm } from "./market-form";
 import { useCountrySelector } from "./use-country-selector";
 
 export function HeaderCountrySelector() {
+  const { t } = useTranslation();
   const { selectedLocale, groupedCountries, getRedirectUrl } =
     useCountrySelector();
   const [open, setOpen] = useState(false);
@@ -22,7 +26,7 @@ export function HeaderCountrySelector() {
           <button
             type="button"
             className="flex cursor-pointer items-center gap-2 p-1.5 outline-hidden"
-            aria-label="Select country"
+            aria-label={t("accessibility.selectCountry")}
           >
             <ReactCountryFlag
               svg
@@ -59,7 +63,9 @@ export function HeaderCountrySelector() {
                       key={locale.pathPrefix}
                       locale={locale}
                       redirectTo={getRedirectUrl(locale)}
-                      label={`Select ${locale.label}`}
+                      label={t("accessibility.selectMarket", {
+                        country: locale.label,
+                      })}
                       className="flex w-full cursor-pointer items-center gap-2 px-4 py-2 text-left transition hover:bg-neutral-200"
                     >
                       <ReactCountryFlag
@@ -127,7 +133,10 @@ export function HeaderCountrySelector() {
                             <MarketForm
                               locale={locale}
                               redirectTo={getRedirectUrl(locale)}
-                              label={`Select ${locale.label} in ${locale.languageLabel}`}
+                              label={t("accessibility.selectMarketLanguage", {
+                                country: locale.label,
+                                language: locale.languageLabel,
+                              })}
                               className={cn(
                                 "cursor-pointer underline-offset-4 transition",
                                 isSelected

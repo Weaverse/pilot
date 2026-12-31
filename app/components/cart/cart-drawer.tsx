@@ -1,4 +1,5 @@
 import * as Dialog from "@radix-ui/react-dialog";
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import clsx from "clsx";
 import { useEffect } from "react";
 import { useLocation } from "react-router";
@@ -75,6 +76,7 @@ function publishSidecartViewed(cart: CartData) {
 }
 
 export function CartDrawer() {
+  const { t } = useTranslation();
   const isOpen = useCartDrawerStore((state) => state.isOpen);
   const cart = useCart((state) => state.data);
   // Returning shoppers have a cart cookie, but the store holds an empty cart
@@ -107,8 +109,13 @@ export function CartDrawer() {
         className="focus:ring-border relative flex h-8 w-8 items-center justify-center"
         aria-label={
           cart.totalQuantity > 0
-            ? `Cart, ${cart.totalQuantity} ${cart.totalQuantity === 1 ? "item" : "items"}`
-            : "Cart"
+            ? t(
+                cart.totalQuantity === 1
+                  ? "accessibility.cartWithOneItem"
+                  : "accessibility.cartWithItems",
+                { count: cart.totalQuantity },
+              )
+            : t("cart.title")
         }
       >
         <Icon name="handbag" className="h-5 w-5" />
@@ -154,7 +161,7 @@ export function CartDrawer() {
                   className="group/cart-title flex items-center gap-1.5 font-serif text-lg font-semibold hover:underline"
                   onClick={closeCartDrawer}
                 >
-                  Cart
+                  {t("cart.title")}
                   {cartReady && ` (${cart.totalQuantity || 0})`}
                   <Icon
                     name="arrow-right"
@@ -166,7 +173,7 @@ export function CartDrawer() {
                 <button
                   type="button"
                   className="translate-x-2 p-2"
-                  aria-label="Close cart drawer"
+                  aria-label={t("accessibility.closeCartDrawer")}
                 >
                   <Icon name="x" className="h-4 w-4" />
                 </button>
@@ -179,7 +186,7 @@ export function CartDrawer() {
               <div
                 className="relative grow"
                 role="status"
-                aria-label="Loading cart"
+                aria-label={t("accessibility.loadingCart")}
               >
                 <Spinner />
               </div>

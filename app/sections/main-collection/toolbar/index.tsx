@@ -4,6 +4,7 @@ import {
   createSchema,
   useItemInstance,
   type WeaverseComponentProps,
+  useTranslation,
 } from "@weaverse/hydrogen/react-router";
 import clsx from "clsx";
 import { useEffect, useState } from "react";
@@ -22,11 +23,11 @@ import { elementAttributes } from "~/utils/element-attributes";
 import { Filters, type FiltersProps } from "../filters/filters";
 
 const SORT_OPTIONS = [
-  { label: "Featured", value: getSortByValue("COLLECTION_DEFAULT", false) },
-  { label: "Price, (low to high)", value: getSortByValue("PRICE", false) },
-  { label: "Price, (high to low)", value: getSortByValue("PRICE", true) },
-  { label: "Best selling", value: getSortByValue("BEST_SELLING", false) },
-  { label: "Newest", value: getSortByValue("CREATED", true) },
+  { key: "featured", value: getSortByValue("COLLECTION_DEFAULT", false) },
+  { key: "priceLowHigh", value: getSortByValue("PRICE", false) },
+  { key: "priceHighLow", value: getSortByValue("PRICE", true) },
+  { key: "bestSelling", value: getSortByValue("BEST_SELLING", false) },
+  { key: "newest", value: getSortByValue("CREATED", true) },
 ];
 
 /**
@@ -51,6 +52,7 @@ function DrawerFilters() {
 }
 
 function FiltersDrawer() {
+  const { t } = useTranslation();
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>
@@ -60,7 +62,7 @@ function FiltersDrawer() {
           animate={false}
         >
           <Icon name="sliders" size={18} />
-          <span>Filter</span>
+          <span>{t("collection.filter")}</span>
         </Button>
       </Dialog.Trigger>
       <Dialog.Portal>
@@ -84,13 +86,13 @@ function FiltersDrawer() {
           <div className="space-y-1">
             <div className="flex items-center justify-between gap-2 px-4">
               <Dialog.Title asChild className="py-2.5 font-bold">
-                <span>Filters</span>
+                <span>{t("collection.filters")}</span>
               </Dialog.Title>
               <Dialog.Close asChild>
                 <button
                   type="button"
                   className="translate-x-2 p-2"
-                  aria-label="Close filters drawer"
+                  aria-label={t("collection.closeFilters")}
                 >
                   <Icon name="x" className="h-4 w-4" />
                 </button>
@@ -126,6 +128,7 @@ function CollectionToolbar(props: CollectionToolbarProps) {
     enableFilter = true,
     ...rest
   } = props;
+  const { t } = useTranslation();
   const { collection } = useLoaderData<CollectionQuery>();
   let displayedCount = useProductGridStore((s) => s.displayedCount);
   let [totalCount, setTotalCount] = useState<number | string | null>(null);
@@ -147,7 +150,7 @@ function CollectionToolbar(props: CollectionToolbarProps) {
       .replace("{{displayed_products}}", String(displayedCount))
       .replace("{{total}}", String(totalCount));
   } else if (displayedCount > 0) {
-    formattedCount = `${displayedCount} products`;
+    formattedCount = t("collection.productsCount", { count: displayedCount });
   }
 
   return (
@@ -167,7 +170,10 @@ function CollectionToolbar(props: CollectionToolbarProps) {
         </div>
         {enableSort && (
           <SortDropdown
-            options={SORT_OPTIONS}
+            options={SORT_OPTIONS.map(({ key, value }) => ({
+              label: t(`collection.sortOptions.${key}`),
+              value,
+            }))}
             className={cn("md:ml-auto", enableFilter && "md:mr-4")}
           />
         )}

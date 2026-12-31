@@ -83,3 +83,25 @@ test("bundled copy is never mistaken for merchant provenance", () => {
 
   expect(payload.merchantOverrides ?? {}).toEqual({});
 });
+
+test("the English that Studio fills in doesn't hide the bundled translation", () => {
+  // The Translation Manager imports all of `en.json` as the project's default
+  // text, and Studio sends the defaults for every language.
+  const payload = themePayload("/de-de/products/hoodie", {
+    ...staticContent,
+    footer: { ...staticContent.footer, storeEmail: "hello@example.test" },
+  });
+
+  expect(rendered("cart.title", payload)).toBe("Warenkorb");
+  expect(rendered("collection.sortOptions.newest", payload)).toBe("Neueste");
+  // The merchant's own text still wins, whatever language it is in.
+  expect(rendered("footer.storeEmail", payload)).toBe("hello@example.test");
+});
+
+test("an English market gets the published text as Studio sent it", () => {
+  const published = { cart: { title: "Cart" }, footer: { storeEmail: "" } };
+
+  expect(themePayload("/products/hoodie", published).merchantOverrides).toBe(
+    published,
+  );
+});

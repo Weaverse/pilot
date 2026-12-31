@@ -1,4 +1,5 @@
 import { canAddToCart, type ProductFormErrors } from "@shopify/hydrogen";
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import { useState } from "react";
 import { Button, type ButtonProps } from "~/components/button";
 import { openCartDrawer } from "~/components/cart/cart-drawer";
@@ -34,6 +35,7 @@ export function AddToCartButton({
   disabled,
   ...props
 }: AddToCartButtonProps) {
+  const { t } = useTranslation();
   const { options, register, formProps, pending, errors } = useProductForm();
   const [addError, setAddError] = useState<string | null>(null);
   const [wasPending, setWasPending] = useState(false);
@@ -45,7 +47,9 @@ export function AddToCartButton({
   // (the drawer, another form) never surface under this button.
   if (pending !== wasPending) {
     setWasPending(pending);
-    setAddError(pending ? null : getAddErrorMessage(errors));
+    setAddError(
+      pending ? null : getAddErrorMessage(errors, t("product.addFailed")),
+    );
   }
 
   return (
@@ -68,7 +72,7 @@ export function AddToCartButton({
         aria-busy={pending || undefined}
       >
         <span className={cn(pending && "invisible")}>
-          {children || "Add to cart"}
+          {children || t("product.addToCart")}
         </span>
         {pending && <Spinner className="z-0" size={20} duration={400} />}
       </Button>
@@ -81,16 +85,17 @@ export function AddToCartButton({
   );
 }
 
-const ADD_FAILED_MESSAGE = "Couldn't add this to your cart. Please try again.";
-
 /**
  * An add can fail two ways: Shopify `userErrors` (cart-level, or on the line
  * that holds the variant), or a failed request recorded as a network error.
  */
-function getAddErrorMessage(errors: ProductFormErrors): string | null {
+function getAddErrorMessage(
+  errors: ProductFormErrors,
+  fallback: string,
+): string | null {
   const firstError = errors.userErrors[0] ?? errors.networkErrors[0];
   if (!firstError) {
     return null;
   }
-  return firstError.message || ADD_FAILED_MESSAGE;
+  return firstError.message || fallback;
 }

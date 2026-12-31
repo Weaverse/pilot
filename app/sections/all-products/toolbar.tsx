@@ -51,7 +51,9 @@ function AllProductsToolbar(props: AllProductsToolbarProps) {
       <div className="border-b border-gray-400 py-4">
         <div className="flex w-full items-center justify-between gap-4 md:gap-8">
           <div className="hidden items-center gap-2 md:flex">
-            {showBreadcrumb && <BreadCrumb page="All Products" />}
+            {showBreadcrumb && (
+              <BreadCrumb page={t("navigation.allProducts")} />
+            )}
             {showProductsCount && displayedCount > 0 && (
               <>
                 <span className="text-foreground/60">·</span>

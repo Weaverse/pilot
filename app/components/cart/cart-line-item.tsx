@@ -1,3 +1,4 @@
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import clsx from "clsx";
 import { useId } from "react";
 import { Icon } from "~/components/icon";
@@ -32,6 +33,7 @@ export function CartLineItem({
   layout: CartLayoutType;
   onClose?: () => void;
 }) {
+  const { t } = useTranslation();
   const errorId = useId();
   const isNew = isOptimisticLine(line);
   const isPending = useCart((state) => state.pending.lines.has(line.id));
@@ -89,7 +91,9 @@ export function CartLineItem({
             {childLines?.length ? (
               <ul
                 className="space-y-0.5 text-sm text-gray-500"
-                aria-label={`Items included with ${product.title}`}
+                aria-label={t("accessibility.itemsIncluded", {
+                  name: product.title,
+                })}
               >
                 {childLines.map((child) => (
                   <li key={child.id}>
@@ -150,6 +154,7 @@ function ItemRemoveButton({
   disabled?: boolean;
 }) {
   const { formProps, register } = useCartForm();
+  const { t } = useTranslation();
 
   return (
     <form {...formProps()}>
@@ -163,7 +168,7 @@ function ItemRemoveButton({
         {...register("remove")}
         disabled={disabled}
       >
-        <span className="sr-only">Remove</span>
+        <span className="sr-only">{t("product.remove")}</span>
         <Icon name="trash" aria-hidden="true" className="size-4.5" />
       </button>
     </form>

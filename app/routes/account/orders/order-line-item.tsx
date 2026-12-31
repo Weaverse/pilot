@@ -1,3 +1,4 @@
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import { Icon } from "~/components/icon";
 import { Image } from "~/components/image";
 import { Money } from "~/components/money";
@@ -8,6 +9,7 @@ export function OrderLineItem({
 }: {
   lineItem: OrderLineItemFullFragment;
 }) {
+  const { t } = useTranslation();
   let hasDiscount = false;
   if (lineItem.currentTotalPrice?.amount !== lineItem.totalPrice?.amount) {
     hasDiscount = true;
@@ -20,16 +22,16 @@ export function OrderLineItem({
         </div>
       )}
       <dl className="flex flex-col">
-        <dt className="sr-only">Product</dt>
+        <dt className="sr-only">{t("account.order.product")}</dt>
         <dd className="truncate">
           <div className="">{lineItem.title}</div>
           <div className="text-body-subtle text-sm">
             {lineItem.variantTitle}
           </div>
         </dd>
-        <dt className="sr-only">Quantity</dt>
+        <dt className="sr-only">{t("product.quantity")}</dt>
         <dd className="mt-1 grow truncate">x{lineItem.quantity}</dd>
-        <dt className="sr-only">Discount</dt>
+        <dt className="sr-only">{t("cart.summary.discount")}</dt>
         <dd className="flex flex-wrap gap-2 truncate">
           {lineItem.discountAllocations.map((discount, index) => {
             const discountApp = discount.discountApplication as any;
@@ -49,7 +51,7 @@ export function OrderLineItem({
             );
           })}
         </dd>
-        <dt className="sr-only">Current Price</dt>
+        <dt className="sr-only">{t("account.order.price")}</dt>
         <dd className="mt-2 flex gap-2 truncate">
           {hasDiscount && (
             <span className="text-body-subtle line-through">

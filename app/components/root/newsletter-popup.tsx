@@ -4,6 +4,7 @@ import {
   getThemeElementProps,
   useStudioSelection,
   useThemeSettings,
+  useTranslation,
 } from "@weaverse/hydrogen/react-router";
 import { useEffect, useState } from "react";
 import { useFetcher, useLocation } from "react-router";
@@ -43,6 +44,7 @@ export function NewsletterPopup() {
     newsletterPopupPosition = "bottom-right",
   } = useThemeSettings<ThemeSettings>();
 
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const fetcher = useFetcher<{ ok: boolean; error: string }>();
   const isDesignMode = useWeaverseStudioCheck();
@@ -56,10 +58,10 @@ export function NewsletterPopup() {
   const isModal = newsletterPopupType === "modal";
 
   // Compute message and error from fetcher data
-  const message = fetcher.data?.ok ? "Thank you for signing up! 🎉" : "";
+  const message = fetcher.data?.ok ? t("footer.newsletterSuccess") : "";
   const error =
     fetcher.data && !fetcher.data.ok
-      ? fetcher.data.error || "An error occurred while signing up."
+      ? fetcher.data.error || t("footer.newsletterError")
       : "";
 
   // Close popup after successful submission
@@ -162,14 +164,14 @@ export function NewsletterPopup() {
             )}
           >
             <VisuallyHidden.Root asChild>
-              <Dialog.Title>Newsletter Signup</Dialog.Title>
+              <Dialog.Title>{t("accessibility.newsletterSignup")}</Dialog.Title>
             </VisuallyHidden.Root>
 
             <Dialog.Close asChild>
               <button
                 type="button"
                 className="absolute top-3 right-3 z-10 flex h-7 w-7 items-center justify-center rounded-2xl border border-gray-300 bg-white/80 backdrop-blur transition-colors hover:bg-gray-100 focus-visible:outline-0"
-                aria-label="Close"
+                aria-label={t("accessibility.close")}
               >
                 <Icon name="x" size={14} />
               </button>
@@ -240,7 +242,7 @@ export function NewsletterPopup() {
                     name="email"
                     type="email"
                     required
-                    placeholder="Enter your email"
+                    placeholder={t("newsletter.popup.placeholder")}
                     className="w-full px-4 py-2.5"
                   />
                   <Button
@@ -279,7 +281,7 @@ export function NewsletterPopup() {
                     }}
                     className="text-body-subtle hover:text-body mt-4 text-sm underline underline-offset-4"
                   >
-                    Don't show this again
+                    {t("newsletter.popup.dontShowAgain")}
                   </button>
                 )}
               </div>

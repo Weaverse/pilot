@@ -279,7 +279,7 @@ export const Layout = withWeaverse(function RootLayout({
               >
                 <div className="">
                   <a href="#mainContent" className="sr-only">
-                    Skip to content
+                    {t("accessibility.skipToContent")}
                   </a>
                 </div>
                 <ScrollingAnnouncement />

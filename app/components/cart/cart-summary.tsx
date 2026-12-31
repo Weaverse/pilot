@@ -1,5 +1,8 @@
 import * as Dialog from "@radix-ui/react-dialog";
-import { useThemeSettings } from "@weaverse/hydrogen/react-router";
+import {
+  useThemeSettings,
+  useTranslation,
+} from "@weaverse/hydrogen/react-router";
 import clsx from "clsx";
 import { useState } from "react";
 import { useLocation } from "react-router";
@@ -34,6 +37,7 @@ type AppliedGiftCard = CartData["appliedGiftCards"][number];
  * hydration: `/api/cart/gift-cards` then redirects back to this page.
  */
 function GiftCardRemoveButton({ giftCard }: { giftCard: AppliedGiftCard }) {
+  const { t } = useTranslation();
   const { refresh } = useCartActions();
   const { pathname, search } = useLocation();
   const [removing, setRemoving] = useState(false);
@@ -61,7 +65,9 @@ function GiftCardRemoveButton({ giftCard }: { giftCard: AppliedGiftCard }) {
       <button
         type="submit"
         className="relative ml-1 size-4 transition-colors hover:text-red-600"
-        aria-label={`Remove gift card code ${giftCard.id}`}
+        aria-label={t("accessibility.removeGiftCard", {
+          code: giftCard.lastCharacters,
+        })}
         disabled={removing}
       >
         {removing ? (
@@ -75,6 +81,7 @@ function GiftCardRemoveButton({ giftCard }: { giftCard: AppliedGiftCard }) {
 }
 
 function DiscountRemoveButton({ code }: { code: string }) {
+  const { t } = useTranslation();
   const { formProps, register } = useCartForm();
   const removing = useCart((state) => state.pending.discountCodes.has(code));
 
@@ -85,7 +92,7 @@ function DiscountRemoveButton({ code }: { code: string }) {
         type="submit"
         {...register("discount-remove")}
         className="relative ml-1 size-4 transition-colors hover:text-red-600"
-        aria-label={`Remove discount code ${code}`}
+        aria-label={t("accessibility.removeDiscount", { code })}
       >
         {removing ? (
           <Spinner size={16} />
@@ -113,6 +120,7 @@ export function CartSummary({
     giftCardButtonText,
     checkoutButtonText,
   } = useThemeSettings<ThemeSettings>();
+  const { t } = useTranslation();
   const checkoutRoute = usePrefixPathWithLocale("/cart/checkout");
   const { search } = useLocation();
   // The storefront query rides along so `/cart/checkout` can forward ad
@@ -127,6 +135,12 @@ export function CartSummary({
   const isCartUpdating = useCart(
     (state) => state.pending.cost === true || state.revalidating === true,
   );
+  // Each language places the shipping link where its own sentence needs it, and
+  // a merchant's own sentence may have no link.
+  const [beforeShippingLink, afterShippingLink] = t(
+    "cart.summary.taxesDiscountsShipping",
+  ).split("{{link}}");
+
   return (
     <div
       className={clsx(
@@ -136,7 +150,7 @@ export function CartSummary({
       )}
     >
       <h2 id="summary-heading" className="sr-only">
-        Order summary
+        {t("cart.summary.orderSummary")}
       </h2>
       {appliedGiftCards?.length > 0 && (
         <div className="mb-4 flex flex-wrap justify-end gap-2">
@@ -177,7 +191,7 @@ export function CartSummary({
         <div className="mb-4 flex items-center justify-between gap-2">
           <span className="flex items-center gap-1.5">
             <Icon name="tag" className="h-4.5 w-4.5" aria-hidden="true" />
-            Discount
+            {t("cart.summary.discount")}
           </span>
           <span className="inline-flex items-center">
             -<Money data={cartDiscount} />
@@ -187,7 +201,7 @@ export function CartSummary({
       {layout === "page" && (
         <dl className="mb-4 grid">
           <div className="flex items-center justify-between text-xl font-medium">
-            <dt>Estimated total:</dt>
+            <dt>{t("cart.summary.estimatedTotal")}</dt>
             {isCartUpdating ? (
               <Skeleton className="h-4 w-20 rounded-md" />
             ) : (
@@ -210,8 +224,8 @@ export function CartSummary({
                 <button type="button" className="flex items-center gap-1.5">
                   <Icon name="note-pencil" className="size-4" />
                   {layout === "drawer"
-                    ? cartNoteButtonText || "Note"
-                    : cartNoteButtonText || "Add a note"}
+                    ? cartNoteButtonText || t("cart.actions.note")
+                    : cartNoteButtonText || t("cart.actions.addNote")}
                 </button>
               </Dialog.Trigger>
               <NoteDialog />
@@ -226,8 +240,8 @@ export function CartSummary({
                 <button type="button" className="flex items-center gap-1.5">
                   <Icon name="tag" className="size-4" />
                   {layout === "drawer"
-                    ? discountCodeButtonText || "Discount"
-                    : discountCodeButtonText || "Add a discount code"}
+                    ? discountCodeButtonText || t("cart.summary.discount")
+                    : discountCodeButtonText || t("cart.actions.discountCode")}
                 </button>
               </Dialog.Trigger>
               <DiscountDialog />
@@ -242,8 +256,8 @@ export function CartSummary({
                 <button type="button" className="flex items-center gap-1.5">
                   <Icon name="gift" className="size-4" />
                   {layout === "drawer"
-                    ? giftCardButtonText || "Gift card"
-                    : giftCardButtonText || "Redeem a gift card"}
+                    ? giftCardButtonText || t("cart.summary.giftCard")
+                    : giftCardButtonText || t("cart.actions.giftCard")}
                 </button>
               </Dialog.Trigger>
               <GiftCardDialog />
@@ -263,7 +277,7 @@ export function CartSummary({
               disabled={isCartUpdating}
               aria-busy={isCartUpdating || undefined}
             >
-              <span>{checkoutButtonText || "Continue to Checkout"}</span>
+              <span>{checkoutButtonText || t("cart.actions.checkout")}</span>
               {layout === "drawer" && (
                 <>
                   <span className="mx-1.5">·</span>
@@ -285,16 +299,21 @@ export function CartSummary({
               layout === "page" && "text-right",
             )}
           >
-            * Taxes, discounts and{" "}
-            <Link
-              target="_blank"
-              to="/policies/shipping-policy"
-              variant="underline"
-              className="text-current after:bg-current"
-            >
-              shipping
-            </Link>{" "}
-            calculated at checkout.
+            * {beforeShippingLink}
+            {afterShippingLink !== undefined && (
+              <Link
+                target="_blank"
+                to="/policies/shipping-policy"
+                // Waiting to reveal, a link this low in the drawer sits below the
+                // screen's edge, so it would never come into view.
+                animate={false}
+                variant="underline"
+                className="text-current after:bg-current"
+              >
+                {t("cart.summary.shipping")}
+              </Link>
+            )}
+            {afterShippingLink}
           </div>
         </div>
       )}

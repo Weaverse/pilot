@@ -1,4 +1,5 @@
 import { gql } from "@shopify/hydrogen";
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import type { LoaderFunctionArgs } from "react-router";
 import { useLoaderData } from "react-router";
 import invariant from "tiny-invariant";
@@ -46,14 +47,15 @@ export async function loader({ request, params, context }: LoaderFunctionArgs) {
 }
 
 export default function Policies() {
+  const { t } = useTranslation();
   const { policy } = useLoaderData<typeof loader>();
 
   return (
     <Section verticalPadding="medium" width="fixed">
-      <BreadCrumb page="Policies" className="mb-4" />
-      <h4 className="mb-4 font-medium">Policies</h4>
+      <BreadCrumb page={t("navigation.policies")} className="mb-4" />
+      <h4 className="mb-4 font-medium">{t("navigation.policies")}</h4>
       <Link variant="underline" to="/policies">
-        &larr; Back to Policies
+        &larr; {t("navigation.backToPolicies")}
       </Link>
       <div className="mt-8 lg:mt-20">
         <div

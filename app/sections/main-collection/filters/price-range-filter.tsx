@@ -1,6 +1,6 @@
 import * as Slider from "@radix-ui/react-slider";
-import * as VisuallyHidden from "@radix-ui/react-visually-hidden";
 import { useCollection, useCollectionActions } from "@shopify/hydrogen/react";
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import clsx from "clsx";
 import { useRef, useState } from "react";
 import { useMoney } from "~/components/money";
@@ -11,6 +11,7 @@ export function PriceRangeFilter({
 }: {
   collection: CollectionQuery["collection"];
 }) {
+  const { t } = useTranslation();
   const filters = useCollection((state) => state.filters);
   const { setFilters } = useCollectionActions();
   const thumbRef = useRef<"from" | "to" | null>(null);
@@ -92,14 +93,10 @@ export function PriceRangeFilter({
       </Slider.Root>
       <div className="flex items-center gap-4">
         <div className="border-line-subtle flex shrink items-center gap-1 rounded-md border bg-gray-50 px-4">
-          <VisuallyHidden.Root asChild>
-            <label htmlFor="minPrice" aria-label="Min price">
-              Min price
-            </label>
-          </VisuallyHidden.Root>
           <span>{currencySymbol}</span>
           <input
             name="minPrice"
+            aria-label={t("collection.priceRange.minPrice")}
             type="number"
             value={minPrice ?? ""}
             min={minVariantPrice}
@@ -115,16 +112,12 @@ export function PriceRangeFilter({
             className="w-full border-none bg-transparent py-3 text-right focus:ring-0 focus:outline-hidden focus-visible:outline-hidden"
           />
         </div>
-        <span>To</span>
+        <span>{t("collection.priceRange.to")}</span>
         <div className="border-line-subtle flex items-center gap-1 rounded-md border bg-gray-50 px-4">
-          <VisuallyHidden.Root asChild>
-            <label htmlFor="maxPrice" aria-label="Max price">
-              Max price
-            </label>
-          </VisuallyHidden.Root>
           <span>{currencySymbol}</span>
           <input
             name="maxPrice"
+            aria-label={t("collection.priceRange.maxPrice")}
             type="number"
             value={maxPrice ?? ""}
             max={maxVariantPrice}

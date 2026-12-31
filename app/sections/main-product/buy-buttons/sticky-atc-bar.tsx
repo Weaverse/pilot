@@ -1,5 +1,6 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import * as VisuallyHidden from "@radix-ui/react-visually-hidden";
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import { useEffect, useState } from "react";
 import { useLoaderData } from "react-router";
 import { Image } from "~/components/image";
@@ -45,6 +46,7 @@ export function StickyATCBar({
   barWidth = "narrow",
   showImage = true,
 }: StickyATCBarProps) {
+  const { t } = useTranslation();
   const { product } = useLoaderData<typeof productRouteLoader>();
   const { quantity } = useProductQuantity(product?.id);
   const { inView, scrolledPast } = useATCVisibilityStore();
@@ -133,7 +135,7 @@ export function StickyATCBar({
           aria-describedby={undefined}
         >
           <VisuallyHidden.Root asChild>
-            <Dialog.Title>Sticky add to cart bar</Dialog.Title>
+            <Dialog.Title>{t("accessibility.stickyAddToCart")}</Dialog.Title>
           </VisuallyHidden.Root>
           <div
             onClick={handleBarClick}
