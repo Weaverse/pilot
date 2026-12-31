@@ -64,6 +64,7 @@ export function ReviewsPagination() {
     <div className="mt-6 flex items-center justify-center gap-1.5">
       <button
         type="button"
+        aria-label="First page"
         onClick={() => handlePageChange(1)}
         disabled={currentPage === 1}
         className="px-1 py-2 disabled:cursor-not-allowed disabled:opacity-50"
@@ -73,6 +74,7 @@ export function ReviewsPagination() {
 
       <button
         type="button"
+        aria-label="Previous page"
         onClick={() => handlePageChange(currentPage - 1)}
         disabled={currentPage === 1}
         className="px-1 py-2 disabled:cursor-not-allowed disabled:opacity-50"
@@ -104,6 +106,7 @@ export function ReviewsPagination() {
 
       <button
         type="button"
+        aria-label="Next page"
         onClick={() => handlePageChange(currentPage + 1)}
         disabled={currentPage === totalPage}
         className="px-1 py-2 disabled:cursor-not-allowed disabled:opacity-50"
@@ -113,6 +116,7 @@ export function ReviewsPagination() {
 
       <button
         type="button"
+        aria-label="Last page"
         onClick={() => handlePageChange(totalPage)}
         disabled={currentPage === totalPage}
         className="px-1 py-2 disabled:cursor-not-allowed disabled:opacity-50"

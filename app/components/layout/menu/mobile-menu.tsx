@@ -49,8 +49,8 @@ export function MobileMenu() {
           <Dialog.Title asChild>
             <div className="px-4">Menu</div>
           </Dialog.Title>
-          <Dialog.Close asChild>
-            <Icon name="x" className="fixed top-4 right-4 h-5 w-5" />
+          <Dialog.Close className="fixed top-4 right-4" aria-label="Close menu">
+            <Icon name="x" className="h-5 w-5" />
           </Dialog.Close>
           <div className="border-line-subtle mt-4 border-t" />
           <div className="py-2">
@@ -109,7 +109,7 @@ function MenuTrigger(
 ) {
   const { ...rest } = props;
   return (
-    <button type="button" {...rest}>
+    <button type="button" aria-label="Open menu" {...rest}>
       <Icon name="list" className="h-5 w-5" />
     </button>
   );

@@ -31,7 +31,7 @@ export function PredictiveSearchButton() {
         asChild
         className="hidden h-8 w-8 items-center justify-center focus-visible:outline-hidden lg:flex"
       >
-        <button type="button">
+        <button type="button" aria-label="Search">
           <Icon name="magnifying-glass" className="h-5 w-5" />
         </button>
       </Dialog.Trigger>
@@ -101,6 +101,7 @@ export function PredictiveSearchButton() {
                       <button
                         type="button"
                         className="shrink-0 p-1 text-gray-500"
+                        aria-label="Clear search"
                         onClick={() => {
                           if (inputRef.current) {
                             inputRef.current.value = "";

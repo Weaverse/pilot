@@ -105,6 +105,11 @@ export function CartDrawer() {
       <Dialog.Trigger
         onClick={() => publishSidecartViewed(cart)}
         className="focus:ring-border relative flex h-8 w-8 items-center justify-center"
+        aria-label={
+          cart.totalQuantity > 0
+            ? `Cart, ${cart.totalQuantity} ${cart.totalQuantity === 1 ? "item" : "items"}`
+            : "Cart"
+        }
       >
         <Icon name="handbag" className="h-5 w-5" />
         {cart.totalQuantity > 0 && (

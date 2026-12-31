@@ -173,13 +173,17 @@ export function ZoomModal({
                 onImageLoad={() => setIsImageLoading(false)}
               />
             </div>
-            <Dialog.Close className="absolute top-4 right-4 z-1">
+            <Dialog.Close
+              className="absolute top-4 right-4 z-1"
+              aria-label="Close"
+            >
               <Icon name="x" className="h-6 w-6" />
             </Dialog.Close>
             <div className="absolute right-10 bottom-10 left-10 flex items-center justify-center gap-2 md:left-auto">
               <Button
                 variant="secondary"
                 className="border-line-subtle"
+                aria-label="Previous media"
                 onClick={() => {
                   setZoomMediaId(prevMedia.id);
                   scrollToMedia(prevMedia.id);
@@ -190,6 +194,7 @@ export function ZoomModal({
               <Button
                 variant="secondary"
                 className="border-line-subtle"
+                aria-label="Next media"
                 onClick={() => {
                   setZoomMediaId(nextMedia.id);
                   scrollToMedia(nextMedia.id);

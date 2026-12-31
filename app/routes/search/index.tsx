@@ -198,6 +198,7 @@ export default function Search() {
         <button
           type="button"
           className="shrink-0 p-1 text-gray-500"
+          aria-label="Clear search"
           onClick={() => setSearchKey("")}
         >
           <Icon name="x" className="h-5 w-5" />

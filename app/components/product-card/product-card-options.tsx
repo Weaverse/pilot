@@ -63,6 +63,7 @@ export function ProductCardOptions({
                 <TooltipTrigger>
                   <button
                     type="button"
+                    aria-label={name}
                     className={cn(
                       "flex aspect-square size-4.5 rounded-full",
                       "border border-transparent transition-all",
