@@ -135,7 +135,8 @@ export function CartSummary({
   const isCartUpdating = useCart(
     (state) => state.pending.cost === true || state.revalidating === true,
   );
-  // Each language places the shipping link where its own sentence needs it.
+  // Each language places the shipping link where its own sentence needs it, and
+  // a merchant's own sentence may have no link.
   const [beforeShippingLink, afterShippingLink] = t(
     "cart.summary.taxesDiscountsShipping",
   ).split("{{link}}");
@@ -299,17 +300,19 @@ export function CartSummary({
             )}
           >
             * {beforeShippingLink}
-            <Link
-              target="_blank"
-              to="/policies/shipping-policy"
-              // Waiting to reveal, a link this low in the drawer sits below the
-              // screen's edge, so it would never come into view.
-              animate={false}
-              variant="underline"
-              className="text-current after:bg-current"
-            >
-              {t("cart.summary.shipping")}
-            </Link>
+            {afterShippingLink !== undefined && (
+              <Link
+                target="_blank"
+                to="/policies/shipping-policy"
+                // Waiting to reveal, a link this low in the drawer sits below the
+                // screen's edge, so it would never come into view.
+                animate={false}
+                variant="underline"
+                className="text-current after:bg-current"
+              >
+                {t("cart.summary.shipping")}
+              </Link>
+            )}
             {afterShippingLink}
           </div>
         </div>

@@ -18,7 +18,7 @@ export function SearchTabs({
   const { t } = useTranslation();
   return (
     <div className="border-line-subtle border-b">
-      <div className="flex gap-8">
+      <div className="hidden-scroll flex gap-8 overflow-x-auto overflow-y-hidden">
         {TABS.map((type) => (
           <button
             key={type}

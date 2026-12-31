@@ -114,7 +114,7 @@ function DialogActions({
   return (
     <div className="flex items-center justify-end gap-3">
       <Dialog.Close asChild>
-        <Button variant="custom" className="w-24 border-none">
+        <Button variant="custom" className="min-w-24 border-none px-2">
           {t("cart.actions.cancel")}
         </Button>
       </Dialog.Close>
@@ -123,7 +123,7 @@ function DialogActions({
         {...submitProps}
         loading={loading}
         disabled={loading}
-        className="w-24 leading-tight! [--spinner-duration:400ms]"
+        className="min-w-24 px-2 leading-tight! [--spinner-duration:400ms]"
       >
         {submitLabel}
       </Button>

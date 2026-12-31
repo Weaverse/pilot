@@ -176,7 +176,10 @@ export async function renderInApp(
   pathname = "/",
 ): Promise<string> {
   const theme = rootData.weaverseTheme as
-    | { staticContent?: Record<string, unknown> }
+    | {
+        staticContent?: Record<string, unknown>;
+        merchantOverrides?: Record<string, unknown> | null;
+      }
     | undefined;
   const Subject = typeof children === "function" ? children : () => children;
   const routes = [
@@ -187,6 +190,7 @@ export async function renderInApp(
       Component: () =>
         createElement(TranslationProvider, {
           staticContent: theme?.staticContent ?? englishContent,
+          merchantOverrides: theme?.merchantOverrides ?? null,
           children: createElement(Subject),
         }),
     },
