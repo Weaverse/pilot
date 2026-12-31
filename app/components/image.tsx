@@ -71,7 +71,7 @@ export function Image({ className, onLoad, style, ...rest }: ImageProps) {
       <ShopifyImage
         ref={hydrogenImageRef}
         className={cn(
-          "[transition:filter_500ms_cubic-bezier(.4,0,.2,1)]",
+          "[transition:filter_150ms_cubic-bezier(.4,0,.2,1)]",
           "h-full max-h-full w-full object-cover object-center",
           loaded ? "blur-0" : "blur-xl",
         )}
