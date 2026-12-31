@@ -302,6 +302,9 @@ export function CartSummary({
             <Link
               target="_blank"
               to="/policies/shipping-policy"
+              // Waiting to reveal, a link this low in the drawer sits below the
+              // screen's edge, so it would never come into view.
+              animate={false}
               variant="underline"
               className="text-current after:bg-current"
             >
