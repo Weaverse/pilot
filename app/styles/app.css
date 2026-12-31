@@ -1,4 +1,6 @@
 @import "swiper/css/bundle" layer(base);
+@import "@fontsource-variable/cabin"; /* Supports weights 400-700 */
+@import "@fontsource-variable/newsreader"; /* Supports weights 200-900 */
 @import "tailwindcss" source("../../app");
 @plugin "@tailwindcss/typography";
 

@@ -1,5 +1,3 @@
-import "@fontsource-variable/cabin"; // Supports weights 400-700
-import "@fontsource-variable/newsreader"; // Supports weights 200-900
 import { TooltipProvider } from "@radix-ui/react-tooltip";
 import { ShopifyScripts } from "@shopify/hydrogen/react";
 import type { WeaverseImage } from "@weaverse/hydrogen/react-router";
@@ -36,6 +34,7 @@ import {
 } from "./components/layout/scrolling-announcement";
 import { PwaInstallHint } from "./components/pwa-install-hint";
 import { CartAnalytics, PageView } from "./components/root/analytics-views";
+import { AppStyles } from "./components/root/app-styles";
 import { CustomAnalytics } from "./components/root/custom-analytics";
 import { GenericError, WeaverseFailure } from "./components/root/generic-error";
 import { GlobalLoading } from "./components/root/global-loading";
@@ -45,7 +44,6 @@ import {
 } from "./components/root/newsletter-popup";
 import { NotFound } from "./components/root/not-found";
 import { ShopifyInbox, ShopifyInboxLauncher } from "./components/shopify-inbox";
-import styles from "./styles/app.css?url";
 import { rootHeaders } from "./utils/cache";
 import { DEFAULT_LOCALE } from "./utils/locale";
 import { cdnSize } from "./utils/pwa";
@@ -242,7 +240,7 @@ export const Layout = withWeaverse(function RootLayout({
                 'if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then((rs)=>rs.forEach((r)=>{const w=r.active||r.waiting||r.installing;if(w&&new URL(w.scriptURL).pathname==="/sw.js"){r.unregister()}}))}',
           }}
         />
-        <link rel="stylesheet" href={styles} />
+        <AppStyles />
         <Meta />
         <Links />
         <GlobalStyle />
