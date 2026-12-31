@@ -31,13 +31,18 @@ test("footer social links are named after their network", async () => {
   }
 });
 
-test("the quantity input is named by its visible label", async () => {
+test("the quantity input keeps a name when its visible label is cleared", async () => {
   const { Quantity } = await loadComponent<{ Quantity: Component }>(
     "components/product/quantity.tsx",
   );
-  const html = await renderInApp(ROOT_DATA, () =>
-    createElement(Quantity, { value: 1, onChange: () => {}, label: "Menge" }),
-  );
+  for (const [label, name] of [
+    ["Menge", "Menge"],
+    ["", "Quantity"],
+  ]) {
+    const html = await renderInApp(ROOT_DATA, () =>
+      createElement(Quantity, { value: 1, onChange: () => {}, label }),
+    );
 
-  expect(html).toMatch(/<input [^>]*aria-label="Menge"/);
+    expect(html).toMatch(new RegExp(`<input [^>]*aria-label="${name}"`));
+  }
 });

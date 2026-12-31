@@ -71,7 +71,7 @@ function TeamMembers(props: TeamMembersProps) {
                       <Link
                         to={linkedin_url}
                         target="_blank"
-                        aria-label={`${name} on LinkedIn`}
+                        aria-label="LinkedIn"
                         className="text-gray-500 hover:text-gray-900"
                       >
                         <Icon name="linkedin-logo" className="h-6 w-6" />
@@ -83,7 +83,7 @@ function TeamMembers(props: TeamMembersProps) {
                       <Link
                         to={github_url}
                         target="_blank"
-                        aria-label={`${name} on GitHub`}
+                        aria-label="GitHub"
                         className="text-gray-500 hover:text-gray-900"
                       >
                         <Icon name="github-logo" className="h-6 w-6" />
@@ -95,7 +95,7 @@ function TeamMembers(props: TeamMembersProps) {
                       <Link
                         to={x_url}
                         target="_blank"
-                        aria-label={`${name} on X`}
+                        aria-label="X"
                         className="text-gray-500 hover:text-gray-900"
                       >
                         <Icon name="x-logo" className="h-6 w-6" />
