@@ -129,6 +129,8 @@ The minimum variables needed to render a storefront (the rest are feature-comple
 | `PRIVATE_STOREFRONT_API_TOKEN` | no | Injected by Oxygen for a linked storefront; enables the private Storefront client |
 | `SHOP_ID`, customer-account, checkout, analytics, reviews | no | Shopify / integrations, add after first success |
 
+The Storefront API token needs the `unauthenticated_read_product_inventory` access scope. Without it, Shopify rejects the product queries and sections such as Featured products show no products. The page itself shows no error: look for `Item loader run failed` in the terminal running `npm run dev`.
+
 If your store is already linked to a Hydrogen channel, `npx shopify hydrogen env pull` fills these in. See [`.env.example`](.env.example) for the full list.
 
 To enable Customer Account login, register `<origin>/account/authorize` as the callback URI and `<origin>/account/signed-out` as the logout URI in **Hydrogen > Storefront > Customer Account API settings**. Every sign-out lands on that one logout URI, which returns the shopper to their market's home page. For local HTTPS setup, see [Customer Account local development](https://weaverse.io/docs/development-guide/customer-account-local-dev).
