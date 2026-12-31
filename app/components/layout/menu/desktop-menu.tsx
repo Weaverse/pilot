@@ -166,7 +166,7 @@ function MegaMenu({ items }: { items: SingleMenuItem[] }) {
               <Link
                 to={to}
                 prefetch="intent"
-                className="inline-block max-w-full font-serif text-lg leading-snug transition-none"
+                className="inline-block max-w-full font-serif text-xl leading-snug font-medium transition-none"
               >
                 <RevealUnderline className="bg-position-[left_100%] [--underline-color:currentColor]">
                   {title}
