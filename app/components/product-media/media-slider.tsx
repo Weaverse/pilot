@@ -223,12 +223,14 @@ export function MediaSlider({
           <div className="absolute right-6 bottom-6 z-1 hidden items-center gap-2 md:flex">
             <button
               type="button"
+              aria-label="Previous media"
               className="media_slider__prev disabled:text-body-subtle left-6 rounded-md border border-transparent bg-white p-2 text-center text-gray-900 transition-all duration-200 hover:bg-gray-800 hover:text-white disabled:cursor-not-allowed"
             >
               <Icon name="arrow-left" className="size-5" />
             </button>
             <button
               type="button"
+              aria-label="Next media"
               className="media_slider__next disabled:text-body-subtle right-6 rounded-md border border-transparent bg-white p-2 text-center text-gray-900 transition-all duration-200 hover:bg-gray-800 hover:text-white disabled:cursor-not-allowed"
             >
               <Icon name="arrow-right" className="size-5" />

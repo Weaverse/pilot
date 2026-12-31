@@ -36,6 +36,7 @@ export function Quantity(props: QuantityProps) {
         </button>
         <input
           className="w-12 border-none px-1 py-2.5 text-center focus:ring-0 focus:outline-hidden"
+          aria-label={label || "Quantity"}
           value={value}
           onKeyDown={handleKeyDown}
           onChange={(e) => onChange(Number(e.currentTarget.value))}

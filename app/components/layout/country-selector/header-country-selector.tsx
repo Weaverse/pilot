@@ -26,6 +26,7 @@ export function HeaderCountrySelector() {
           >
             <ReactCountryFlag
               svg
+              alt=""
               countryCode={selectedLocale.country}
               className="rounded-xs"
               style={{ width: "24px", height: "16px" }}
@@ -63,6 +64,7 @@ export function HeaderCountrySelector() {
                     >
                       <ReactCountryFlag
                         svg
+                        alt=""
                         countryCode={locale.country}
                         className="shrink-0 rounded-xs"
                         style={{ width: "24px", height: "16px" }}
@@ -90,6 +92,7 @@ export function HeaderCountrySelector() {
                     <div className="flex items-center gap-2">
                       <ReactCountryFlag
                         svg
+                        alt=""
                         countryCode={group.country}
                         className="shrink-0 rounded-xs"
                         style={{ width: "24px", height: "16px" }}

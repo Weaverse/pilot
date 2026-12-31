@@ -301,6 +301,7 @@ export function QuickShopTrigger({
               <Dialog.Close asChild>
                 <Button
                   className="absolute top-3 right-3 z-20 rounded-full p-2"
+                  aria-label="Close"
                   variant="secondary"
                 >
                   <Icon name="x" size={18} />

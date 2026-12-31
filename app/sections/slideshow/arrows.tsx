@@ -94,6 +94,7 @@ export function Arrows(props: SlideshowArrowsProps) {
           }),
         )}
         disabled={!canPrev}
+        aria-label="Previous slide"
       >
         {arrowsIcon === "caret" ? (
           <Icon
@@ -120,6 +121,7 @@ export function Arrows(props: SlideshowArrowsProps) {
           }),
         )}
         disabled={!canNext}
+        aria-label="Next slide"
       >
         {arrowsIcon === "caret" ? (
           <Icon

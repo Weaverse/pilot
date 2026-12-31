@@ -167,7 +167,10 @@ export function ReviewImagesModal({
           </VisuallyHidden.Root>
 
           {/* Close button */}
-          <Dialog.Close className="fixed top-4 right-4 z-10 rounded-md bg-white p-2 text-gray-900 transition-colors hover:bg-gray-100">
+          <Dialog.Close
+            className="fixed top-4 right-4 z-10 rounded-md bg-white p-2 text-gray-900 transition-colors hover:bg-gray-100"
+            aria-label="Close"
+          >
             <Icon name="x" className="h-5 w-5" />
           </Dialog.Close>
 

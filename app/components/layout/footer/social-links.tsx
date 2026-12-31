@@ -37,6 +37,7 @@ export function SocialLinks({
           to={to}
           target="_blank"
           className="flex items-center gap-2 text-lg"
+          aria-label={name}
         >
           <Icon name={icon} className="size-6" />
         </Link>
