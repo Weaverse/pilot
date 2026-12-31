@@ -1,6 +1,7 @@
 import {
   createSchema,
   type WeaverseComponentProps,
+  useTranslation,
 } from "@weaverse/hydrogen/react-router";
 import type { CSSProperties } from "react";
 import { useEffect, useState } from "react";
@@ -32,6 +33,7 @@ interface CountDownTimerData {
 }
 
 function CountdownTimer(props: CountDownTimerData & WeaverseComponentProps) {
+  const { t } = useTranslation();
   const { textColor, endTime: configuredEndTime, ...rest } = props;
   // The schema cannot carry a "tomorrow" default: a time-based default value is
   // recomputed on every module load, which makes the generated component
@@ -80,7 +82,9 @@ function CountdownTimer(props: CountDownTimerData & WeaverseComponentProps) {
           </h5>
           <div className="h-6 border-r border-(--timer-color)" />
         </div>
-        <div className="text-center text-sm capitalize md:text-base">Days</div>
+        <div className="text-center text-sm capitalize md:text-base">
+          {t("countdown.days")}
+        </div>
       </div>
       <div className="space-y-1">
         <div className="flex items-center">
@@ -89,7 +93,9 @@ function CountdownTimer(props: CountDownTimerData & WeaverseComponentProps) {
           </h5>
           <div className="h-6 border-r border-(--timer-color)" />
         </div>
-        <div className="text-center text-sm capitalize md:text-base">hours</div>
+        <div className="text-center text-sm capitalize md:text-base">
+          {t("countdown.hours")}
+        </div>
       </div>
       <div className="space-y-1">
         <div className="flex items-center">
@@ -99,7 +105,7 @@ function CountdownTimer(props: CountDownTimerData & WeaverseComponentProps) {
           <div className="h-6 border-r border-(--timer-color)" />
         </div>
         <div className="text-center text-sm capitalize md:text-base">
-          minutes
+          {t("countdown.minutes")}
         </div>
       </div>
       <div className="space-y-1">
@@ -109,7 +115,7 @@ function CountdownTimer(props: CountDownTimerData & WeaverseComponentProps) {
           </h5>
         </div>
         <div className="text-center text-sm capitalize md:text-base">
-          seconds
+          {t("countdown.seconds")}
         </div>
       </div>
     </ScrollReveal>

@@ -3,6 +3,7 @@ import type { MoneyV2 } from "@shopify/hydrogen/storefront-api-types";
 import {
   IMAGES_PLACEHOLDERS,
   useThemeSettings,
+  useTranslation,
 } from "@weaverse/hydrogen/react-router";
 import clsx from "clsx";
 import { useState } from "react";
@@ -97,6 +98,7 @@ export function ProductCard({
     `/products/${product.handle}`,
   );
   const isTransitioning = useViewTransitionState(productPageHref);
+  const { t } = useTranslation();
   const claimImageExpand = useClaimImageExpandForCard();
 
   const { images, badges, priceRange } = product;
@@ -132,7 +134,7 @@ export function ProductCard({
     image = {
       id: "placeholder",
       url: IMAGES_PLACEHOLDERS.image,
-      altText: `Picture of ${product.title}`,
+      altText: t("product.pictureOf", { name: product.title }),
       width: 800,
       height: 600,
     };
@@ -177,7 +179,9 @@ export function ProductCard({
             ])}
             sizes="(min-width: 64em) 25vw, (min-width: 48em) 30vw, 45vw"
             data={image}
-            alt={image.altText || `Picture of ${product.title}`}
+            alt={
+              image.altText || t("product.pictureOf", { name: product.title })
+            }
             loading={aboveTheFold ? "eager" : "lazy"}
             onLoad={() => setIsImageLoading(false)}
           />
@@ -191,7 +195,10 @@ export function ProductCard({
               ])}
               sizes="(min-width: 64em) 25vw, (min-width: 48em) 30vw, 45vw"
               data={secondImage}
-              alt={secondImage.altText || `Second picture of ${product.title}`}
+              alt={
+                secondImage.altText ||
+                t("product.secondPictureOf", { name: product.title })
+              }
               loading="lazy"
             />
           )}
@@ -261,7 +268,8 @@ export function ProductCard({
         {pcardShowReviews && (
           <JudgemeStarsRating
             productHandle={product.handle}
-            ratingText="{{rating}} ({{total_reviews}} reviews)"
+            ratingText={t("review.ratingSummary")}
+            noReviewsText={t("review.noReviews")}
             errorText=""
           />
         )}
@@ -291,7 +299,7 @@ export function ProductCard({
           </Link>
           {pcardShowLowestPrice ? (
             <div className="flex gap-1">
-              <span>From</span>
+              <span>{t("product.from")}</span>
               <Money withoutTrailingZeros data={minVariantPrice} />
             </div>
           ) : (

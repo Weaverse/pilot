@@ -1,3 +1,4 @@
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import type React from "react";
 import { useRef, useState } from "react";
 import { useLoaderData } from "react-router";
@@ -20,6 +21,7 @@ export function ReviewForm({
   setShowForm,
   className,
 }: ReviewFormProps) {
+  const { t } = useTranslation();
   const { product } = useLoaderData<typeof productRouteLoader>();
   const [rating, setRating] = useState(0);
   const [formState, setFormState] = useState<FormState>("idle");
@@ -44,7 +46,7 @@ export function ReviewForm({
 
     // Check if rating is selected first
     if (rating === 0) {
-      alert("Please select a rating");
+      alert(t("review.selectRating"));
       return;
     }
 
@@ -97,14 +99,11 @@ export function ReviewForm({
           <Icon name="check" className="h-8 w-8 text-green-600" />
         </div>
         <h3 className="mb-2 text-xl font-semibold text-green-900">
-          Review Submitted Successfully!
+          {t("review.successTitle")}
         </h3>
-        <p className="text-gray-600">
-          Thank you for your feedback. Your review is being processed in the
-          background, it will be published shortly in a few minutes.
-        </p>
+        <p className="text-gray-600">{t("review.successMessage")}</p>
         <Button type="button" onClick={resetForm} className="mt-4">
-          Write Another Review
+          {t("review.writeAnother")}
         </Button>
       </div>
       <div
@@ -119,17 +118,15 @@ export function ReviewForm({
           <Icon name="warning-circle" className="h-8 w-8 text-red-600" />
         </div>
         <h3 className="mb-2 text-xl font-semibold text-red-900">
-          Submission Failed
+          {t("review.errorTitle")}
         </h3>
-        <p className="text-gray-600">
-          There was an error submitting your review. Please try again.
-        </p>
+        <p className="text-gray-600">{t("review.errorMessage")}</p>
         <Button
           type="button"
           onClick={() => setFormState("idle")}
           className="mt-4"
         >
-          Try Again
+          {t("review.tryAgain")}
         </Button>
       </div>
       <form
@@ -145,10 +142,10 @@ export function ReviewForm({
       >
         <div className="space-y-2">
           <h2 className="text-center text-2xl font-bold text-gray-900">
-            Write Your Review
+            {t("review.writeYourReview")}
           </h2>
           <p className="text-center text-gray-600">
-            Share your experience with other customers
+            {t("review.shareExperience")}
           </p>
         </div>
 
@@ -163,7 +160,7 @@ export function ReviewForm({
 
         {/* Rating */}
         <RatingInput
-          label="Rating"
+          label={t("review.rating")}
           required
           name="rating"
           rating={rating}
@@ -176,7 +173,7 @@ export function ReviewForm({
             htmlFor="judgeme-reviewer-name"
             className="block text-sm font-medium text-gray-700"
           >
-            Your Name
+            {t("review.yourName")}
             <span className="ml-1 text-red-500">*</span>
           </label>
           <input
@@ -184,7 +181,7 @@ export function ReviewForm({
             name="name"
             id="judgeme-reviewer-name"
             defaultValue=""
-            placeholder="Enter your name"
+            placeholder={t("review.enterName")}
             required
             className="w-full border border-gray-300 px-4 py-3 text-gray-900 focus:border-gray-500 focus:ring-1 focus:ring-gray-500 focus:outline-none"
           />
@@ -196,7 +193,7 @@ export function ReviewForm({
             htmlFor="judgeme-reviewer-email"
             className="block text-sm font-medium text-gray-700"
           >
-            Email Address
+            {t("review.emailAddress")}
             <span className="ml-1 text-red-500">*</span>
           </label>
           <input
@@ -204,7 +201,7 @@ export function ReviewForm({
             name="email"
             id="judgeme-reviewer-email"
             defaultValue=""
-            placeholder="Enter your email"
+            placeholder={t("review.enterEmail")}
             required
             className="w-full border border-gray-300 px-4 py-3 text-gray-900 focus:border-gray-500 focus:ring-1 focus:ring-gray-500 focus:outline-none"
           />
@@ -216,14 +213,14 @@ export function ReviewForm({
             htmlFor="judgeme-review-title"
             className="block text-sm font-medium text-gray-700"
           >
-            Review Title
+            {t("review.reviewTitle")}
           </label>
           <input
             type="text"
             name="title"
             id="judgeme-review-title"
             defaultValue=""
-            placeholder="Give your review a title"
+            placeholder={t("review.giveTitle")}
             className="w-full border border-gray-300 px-4 py-3 text-gray-900 focus:border-gray-500 focus:ring-1 focus:ring-gray-500 focus:outline-none"
           />
         </div>
@@ -234,7 +231,7 @@ export function ReviewForm({
             htmlFor="judgeme-review-body"
             className="block text-sm font-medium text-gray-700"
           >
-            Your Review
+            {t("review.yourReview")}
             <span className="ml-1 text-red-500">*</span>
           </label>
           <textarea
@@ -242,7 +239,7 @@ export function ReviewForm({
             id="judgeme-review-body"
             defaultValue=""
             required
-            placeholder="Share your experience with this product"
+            placeholder={t("review.shareExperienceProduct")}
             rows={5}
             className="w-full border border-gray-300 px-4 py-3 text-gray-900 focus:border-gray-500 focus:ring-1 focus:ring-gray-500 focus:outline-none"
           />
@@ -255,10 +252,12 @@ export function ReviewForm({
             type="button"
             onClick={() => setShowForm(false)}
           >
-            Cancel
+            {t("review.cancel")}
           </Button>
           <Button type="submit" disabled={formState === "submitting"}>
-            {formState === "submitting" ? "Submitting..." : "Submit Review"}
+            {formState === "submitting"
+              ? t("review.submitting")
+              : t("review.submit")}
           </Button>
         </div>
       </form>

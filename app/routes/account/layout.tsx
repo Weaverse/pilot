@@ -5,6 +5,7 @@ import {
   type InferResult,
   type SourceOf,
 } from "@shopify/hydrogen/customer-account";
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import { clsx } from "clsx";
 import type { LoaderFunctionArgs } from "react-router";
 import { data, Outlet, useLoaderData, useMatches } from "react-router";
@@ -31,13 +32,9 @@ export async function loader({ context }: LoaderFunctionArgs) {
     throw await context.customerAccount.logout();
   }
 
-  const customer = d?.customer;
-  const heading = customer ? "My Account" : "Account Details";
-
   return data(
     {
-      customer,
-      heading,
+      customer: d.customer,
       featuredProducts: getFeaturedProducts(context.storefront),
     },
     { headers: { "Cache-Control": cacheControlHeader(CACHE_NONE) } },
@@ -45,6 +42,7 @@ export async function loader({ context }: LoaderFunctionArgs) {
 }
 
 export default function AccountLayout() {
+  const { t } = useTranslation();
   const loaderData = useLoaderData<typeof loader>();
   const matches = useMatches();
 
@@ -75,14 +73,14 @@ export default function AccountLayout() {
               <ShopifyInboxOverlayGuard />
               <div className="bg-background relative w-125 max-w-[90vw] rounded-lg px-6 py-3">
                 <VisuallyHidden.Root asChild>
-                  <Dialog.Title>Account modal</Dialog.Title>
+                  <Dialog.Title>{t("accessibility.accountModal")}</Dialog.Title>
                 </VisuallyHidden.Root>
                 <Outlet context={loaderData} />
                 <Dialog.Close asChild>
                   <Link
                     to="/account"
                     className="absolute top-5 right-4 p-2"
-                    aria-label="Close account modal"
+                    aria-label={t("accessibility.closeAccountModal")}
                   >
                     <Icon name="x" className="h-4 w-4" />
                   </Link>

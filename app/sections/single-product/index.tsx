@@ -1,6 +1,7 @@
 import type { ProductVariantComponent } from "@shopify/hydrogen/storefront-api-types";
 import {
   createSchema,
+  useTranslation,
   type WeaverseComponentProps,
   type WeaverseProduct,
 } from "@weaverse/hydrogen/react-router";
@@ -85,18 +86,19 @@ function SingleProductContent({
 }: Omit<SingleProductProps, "product" | "loaderData"> & {
   product: ProductFormData;
 }) {
+  let { t } = useTranslation();
   let [quantity, setQuantity] = useState<number>(1);
   let selectedVariant = useSelectedVariant(product);
 
   let isBundle = Boolean(product?.isBundle?.requiresComponents);
   let bundledVariants = isBundle ? product?.isBundle?.components.nodes : null;
-  let atcText = "Add to Cart";
+  let atcText = t("product.addToCart");
   if (selectedVariant?.availableForSale) {
-    atcText = isBundle ? "Add bundle to cart" : "Add to Cart";
+    atcText = t(isBundle ? "product.addBundleToCart" : "product.addToCart");
   } else if (selectedVariant?.quantityAvailable === -1) {
-    atcText = "Unavailable";
+    atcText = t("product.unavailable");
   } else {
-    atcText = "Sold Out";
+    atcText = t("product.soldOut");
   }
 
   return (
@@ -134,7 +136,8 @@ function SingleProductContent({
               <VariantPrices variant={selectedVariant} />
               <JudgemeStarsRating
                 productHandle={product.handle}
-                ratingText="{{rating}} ({{total_reviews}} reviews)"
+                ratingText={t("review.ratingSummary")}
+                noReviewsText={t("review.noReviews")}
                 errorText=""
               />
               <p
@@ -144,7 +147,7 @@ function SingleProductContent({
               />
               {isBundle && (
                 <div className="space-y-3">
-                  <h4 className="text-2xl">Bundled Products</h4>
+                  <h4 className="text-2xl">{t("product.bundledProducts")}</h4>
                   <BundledVariants
                     variants={bundledVariants as ProductVariantComponent[]}
                   />
@@ -176,7 +179,7 @@ function SingleProductContent({
               variant="underline"
               className="w-fit"
             >
-              View full details →
+              {t("product.viewFullDetails")}
             </Link>
           </ScrollReveal>
         </div>

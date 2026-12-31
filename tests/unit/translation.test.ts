@@ -226,3 +226,22 @@ test("English markets are served from staticContent, not a second copy", () => {
     expect(resolveThemeContent(locale, undefined)).toBeUndefined();
   }
 });
+
+test("every key the theme asks for exists in the English source", async () => {
+  // A missing key renders as the key itself, such as "cart.title".
+  const appDir = new URL("../../app/", import.meta.url);
+  const files = (await readdir(appDir, { recursive: true })).filter((name) =>
+    /\.tsx?$/.test(name),
+  );
+  const missing: string[] = [];
+  for (const file of files) {
+    const code = await readFile(new URL(file, appDir), "utf8");
+    for (const [, key] of code.matchAll(/\bt\(\s*"([^"]+)"/g)) {
+      if (!(key in SOURCE)) {
+        missing.push(`${file}: ${key}`);
+      }
+    }
+  }
+
+  expect(missing).toEqual([]);
+});

@@ -1,6 +1,7 @@
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { getSortByValue } from "@shopify/hydrogen";
 import { useCollection, useCollectionActions } from "@shopify/hydrogen/react";
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import { Icon } from "~/components/icon";
 import { cn } from "~/utils/cn";
 
@@ -15,6 +16,7 @@ interface SortDropdownProps {
 
 /** Sort control for a `CollectionBrowseProvider` listing. */
 export function SortDropdown({ options, className }: SortDropdownProps) {
+  const { t } = useTranslation();
   const sortByValue = useCollection((state) =>
     state.sortKey ? getSortByValue(state.sortKey, state.reverse) : null,
   );
@@ -31,9 +33,10 @@ export function SortDropdown({ options, className }: SortDropdownProps) {
         )}
       >
         <span className="hidden lg:inline">
-          Sort by: <span className="font-semibold">{currentSort.label}</span>
+          {t("collection.sortBy")}{" "}
+          <span className="font-semibold">{currentSort.label}</span>
         </span>
-        <span className="lg:hidden">Sort</span>
+        <span className="lg:hidden">{t("collection.sort")}</span>
         <Icon name="caret-down" />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>

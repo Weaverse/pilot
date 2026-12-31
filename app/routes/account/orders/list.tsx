@@ -99,6 +99,7 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
 }
 
 export default function Orders() {
+  const { t } = useTranslation();
   const { customer } = useLoaderData<{ customer: CustomerOrdersFragment }>();
   const { orders } = customer;
   return (
@@ -109,7 +110,7 @@ export default function Orders() {
     >
       <div className="space-y-6">
         <div className="space-y-4">
-          <h1 className="h4 font-medium">Orders</h1>
+          <h1 className="h4 font-medium">{t("account.orders.title")}</h1>
         </div>
         {orders.nodes.length ? (
           <PaginatedOrders connection={orders}>
@@ -117,14 +118,12 @@ export default function Orders() {
           </PaginatedOrders>
         ) : (
           <div className="space-y-4 text-center">
-            <p className="text-body-subtle">
-              You haven&apos;t placed any orders yet.
-            </p>
+            <p className="text-body-subtle">{t("account.orders.empty")}</p>
             <Link
               to="/collections"
               className="text-primary inline-block underline-offset-4 hover:underline"
             >
-              Start Shopping →
+              {t("account.orders.startShopping")}
             </Link>
           </div>
         )}
@@ -179,6 +178,7 @@ function PaginatedOrders<NodesType>({
 }
 
 function OrderItem({ order }: { order: OrderItemFragment }) {
+  const { t } = useTranslation();
   const fulfillmentStatus = flattenConnection(order.fulfillments)[0]?.status;
   const orderId = order.id.split("/").pop();
   return (
@@ -213,7 +213,7 @@ function OrderItem({ order }: { order: OrderItemFragment }) {
             to={`/account/orders/${orderId}`}
             className="text-primary text-sm underline-offset-4 hover:underline"
           >
-            View Order →
+            {t("account.orders.viewOrder")}
           </Link>
         </div>
       </div>

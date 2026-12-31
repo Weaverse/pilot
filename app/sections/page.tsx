@@ -1,4 +1,4 @@
-import { createSchema } from "@weaverse/hydrogen/react-router";
+import { createSchema, useTranslation } from "@weaverse/hydrogen/react-router";
 import { useLoaderData } from "react-router";
 import { Link } from "~/components/link";
 import { layoutInputs, Section, type SectionProps } from "~/components/section";
@@ -7,6 +7,7 @@ import type { PageDetailsQuery } from "~/routes/pages/regular-page";
 interface PageProps extends SectionProps {}
 
 export default function Page(props: PageProps) {
+  const { t } = useTranslation();
   const { ...rest } = props;
   const { page } = useLoaderData<PageDetailsQuery>();
 
@@ -15,7 +16,7 @@ export default function Page(props: PageProps) {
       <Section {...rest}>
         <div className="text-body-subtle mb-4 flex items-center justify-center gap-2">
           <Link to="/" className="underline-offset-4 hover:underline">
-            Home
+            {t("navigation.home")}
           </Link>
           <span>/</span>
           <span>pages</span>

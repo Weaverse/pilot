@@ -46,7 +46,6 @@ async function journey(steps: BrowseStep[], { listing = false } = {}) {
     props: { steps, listing },
     rootData: LOADER_DATA,
     pathname: "/collections/shoes",
-    wrapInTranslationProvider: false,
     click: [...steps.map(() => "#next"), "#next"],
     modules: {
       "https://cdn.shopify.com/storefront/standard-events.js": STANDARD_EVENTS,

@@ -1,6 +1,7 @@
 import * as Accordion from "@radix-ui/react-accordion";
 import {
   createSchema,
+  useTranslation,
   type WeaverseComponentProps,
 } from "@weaverse/hydrogen/react-router";
 import { useLoaderData } from "react-router";
@@ -23,20 +24,21 @@ interface CollapsibleDetailsProps extends WeaverseComponentProps {
 
 export default function CollapsibleDetails(props: CollapsibleDetailsProps) {
   const { showShippingPolicy, showRefundPolicy, ...rest } = props;
+  const { t } = useTranslation();
   const { shop, product } = useLoaderData<typeof productLoader>();
   const { description } = product;
   const { shippingPolicy, refundPolicy } = shop;
   const details = [
-    { title: "Description", content: description },
+    { title: t("productDetails.description"), content: description },
     showShippingPolicy &&
       shippingPolicy?.body && {
-        title: "Shipping",
+        title: t("productDetails.shipping"),
         content: getExcerpt(shippingPolicy.body),
         learnMore: `/policies/${shippingPolicy.handle}`,
       },
     showRefundPolicy &&
       refundPolicy?.body && {
-        title: "Returns",
+        title: t("productDetails.returns"),
         content: getExcerpt(refundPolicy.body),
         learnMore: `/policies/${refundPolicy.handle}`,
       },
@@ -80,7 +82,7 @@ export default function CollapsibleDetails(props: CollapsibleDetailsProps) {
                 />
                 {learnMore && (
                   <Link variant="underline" to={learnMore}>
-                    Learn more →
+                    {t("productDetails.learnMore")} →
                   </Link>
                 )}
               </div>

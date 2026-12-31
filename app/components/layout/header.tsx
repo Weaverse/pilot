@@ -1,6 +1,7 @@
 import {
   getThemeElementProps,
   useThemeSettings,
+  useTranslation,
 } from "@weaverse/hydrogen/react-router";
 import { cva } from "class-variance-authority";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -230,6 +231,7 @@ function useHideOnScrollDown(enabled: boolean) {
 }
 
 export function Header() {
+  const { t } = useTranslation();
   const {
     enableTransparentHeader,
     hideHeaderOnScroll,
@@ -290,7 +292,11 @@ export function Header() {
         {/* Left: hamburger + search on mobile, logo on desktop */}
         <div className="flex items-center gap-1">
           <MobileMenu />
-          <Link to="/search" className="p-1.5 lg:hidden" aria-label="Search">
+          <Link
+            to="/search"
+            className="p-1.5 lg:hidden"
+            aria-label={t("search.title")}
+          >
             <Icon name="magnifying-glass" className="h-5 w-5" />
           </Link>
           <div className="hidden lg:block">
@@ -317,6 +323,7 @@ export function Header() {
 }
 
 function ShopifyAccountButton() {
+  const { t } = useTranslation();
   const { pathname, search } = useLocation();
   // The web component navigates to this URL itself (a full document load, as
   // Hydrogen's unprefixed login handler needs), so it must already carry the
@@ -416,7 +423,11 @@ function ShopifyAccountButton() {
           <button
             type="button"
             className="flex h-8 w-8 items-center justify-center focus-visible:outline-hidden"
-            aria-label={isLoading ? "Loading account" : "Account"}
+            aria-label={t(
+              isLoading
+                ? "accessibility.loadingAccount"
+                : "account.details.title",
+            )}
             aria-busy={isLoading || undefined}
             onClick={() => warmAccountComponents(true)}
             onFocus={() => warmAccountComponents()}

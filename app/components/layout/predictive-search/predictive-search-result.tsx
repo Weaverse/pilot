@@ -1,4 +1,5 @@
 import type { MoneyV2 } from "@shopify/hydrogen/storefront-api-types";
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import clsx from "clsx";
 import { Image } from "~/components/image";
 import { Link } from "~/components/link";
@@ -16,12 +17,13 @@ type SearchResultTypeProps = {
 };
 
 export function PredictiveSearchResult({ items, type }: SearchResultTypeProps) {
-  const isSuggestions = type === "queries";
+  const { t } = useTranslation();
+  const typeLabel = t(`search.types.${type}`);
 
   return (
     <div key={type} className="predictive-search-result flex flex-col gap-4">
       <div className="border-line-subtle border-b pb-3 font-bold uppercase">
-        {isSuggestions ? "Suggestions" : type}
+        {typeLabel}
       </div>
       {items?.length ? (
         <ul
@@ -37,7 +39,7 @@ export function PredictiveSearchResult({ items, type }: SearchResultTypeProps) {
         </ul>
       ) : (
         <div className="text-body-subtle">
-          No {isSuggestions ? "suggestions" : type} available.
+          {t("search.noneAvailable", { type: typeLabel })}
         </div>
       )}
     </div>
@@ -61,6 +63,7 @@ function SearchResultItem({
     styledTitle,
   },
 }: SearchResultItemProps) {
+  const { t } = useTranslation();
   return (
     <li key={id}>
       <Link
@@ -86,7 +89,9 @@ function SearchResultItem({
         )}
         <div className="space-y-1">
           {vendor && (
-            <div className="text-body-subtle text-sm">By {vendor}</div>
+            <div className="text-body-subtle text-sm">
+              {t("search.byVendor", { vendor })}
+            </div>
           )}
           {styledTitle ? (
             <RevealUnderline as="div">

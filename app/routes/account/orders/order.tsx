@@ -1,12 +1,13 @@
 import { flattenConnection } from "@shopify/hydrogen";
 import type { FulfillmentStatus } from "@shopify/hydrogen/customer-account-api-types";
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import clsx from "clsx";
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
 import { redirect, useLoaderData } from "react-router";
 import { Icon } from "~/components/icon";
 import { Link } from "~/components/link";
 import { Section } from "~/components/section";
-import { ORDER_STATUS } from "~/routes/account/dashboard/orders-history";
+import { ORDER_STATUS_KEYS } from "~/routes/account/dashboard/orders-history";
 import { localizedPathForRequest } from "~/utils/locale";
 import { OrderLineItem } from "./order-line-item";
 import { CUSTOMER_ORDER_QUERY, type OrderFragment } from "./order-query";
@@ -71,6 +72,7 @@ export async function loader({ request, context, params }: LoaderFunctionArgs) {
 }
 
 export default function OrderDetails() {
+  const { t } = useTranslation();
   const { order, lineItems, fulfillmentStatus } =
     useLoaderData<typeof loader>();
 
@@ -86,20 +88,24 @@ export default function OrderDetails() {
     <Section width="fixed" verticalPadding="medium">
       <div className="w-full lg:py-6">
         <div className="mb-8 flex flex-col gap-4">
-          <h1 className="h4 font-medium">Order Detail</h1>
+          <h1 className="h4 font-medium">{t("account.order.title")}</h1>
           <Link
             to="/account"
             className="text-body-subtle after:bg-body-subtle w-fit items-center gap-2"
             variant="underline"
           >
             <Icon name="arrow-left" className="h-4 w-4" />
-            <span>Return to My Account</span>
+            <span>{t("account.order.back")}</span>
           </Link>
         </div>
         <div>
-          <p className="">Order No. {order.name}</p>
+          <p className="">
+            {t("account.orders.orderNo")} {order.name}
+          </p>
           <p className="mt-2">
-            Placed on {new Date(order.processedAt).toDateString()}
+            {t("account.order.placedOn", {
+              date: new Date(order.processedAt).toDateString(),
+            })}
           </p>
           <div className="mt-6 grid grid-cols-1 md:grid-cols-3">
             <div className="col-span-2 space-y-6 md:pr-14">
@@ -110,7 +116,9 @@ export default function OrderDetails() {
               <OrderSummary order={order} lineItems={lineItems} />
             </div>
             <div className="mt-4 shrink-0 pt-10 md:m-0 md:border-none md:pt-0">
-              <h3 className="text-base font-bold">Shipping Address</h3>
+              <h3 className="text-base font-bold">
+                {t("account.order.shippingAddress")}
+              </h3>
               {order?.shippingAddress ? (
                 <ul className="mt-3">
                   <li>{order.shippingAddress.name}</li>
@@ -123,9 +131,11 @@ export default function OrderDetails() {
                     : null}
                 </ul>
               ) : (
-                <p className="mt-3">No shipping address defined</p>
+                <p className="mt-3">{t("account.order.noShippingAddress")}</p>
               )}
-              <h3 className="mt-6 text-base font-bold">Status</h3>
+              <h3 className="mt-6 text-base font-bold">
+                {t("account.order.status")}
+              </h3>
               {fulfillmentStatus && (
                 <div
                   className={clsx(
@@ -133,7 +143,7 @@ export default function OrderDetails() {
                     "bg-body-subtle text-body-inverse rounded",
                   )}
                 >
-                  {ORDER_STATUS[fulfillmentStatus] || fulfillmentStatus}
+                  {t(ORDER_STATUS_KEYS[fulfillmentStatus] || fulfillmentStatus)}
                 </div>
               )}
             </div>

@@ -18,7 +18,9 @@
       "estimatedTotal": "الإجمالي التقديري:",
       "taxesDiscountsShipping": "تُحتسب الضرائب والخصومات و{{link}} عند إتمام الشراء.",
       "shipping": "الشحن",
-      "viewCart": "عرض السلة"
+      "viewCart": "عرض السلة",
+      "discount": "خصم",
+      "giftCard": "بطاقة هدية"
     },
     "actions": {
       "addNote": "إضافة ملاحظة",
@@ -28,7 +30,9 @@
       "cancel": "إلغاء",
       "saveNote": "حفظ الملاحظة",
       "apply": "تطبيق",
-      "redeem": "استخدام"
+      "redeem": "استخدام",
+      "note": "ملاحظة",
+      "applyDiscountCode": "تطبيق رمز الخصم"
     },
     "messages": {
       "noteSaved": "تم حفظ ملاحظة السلة بنجاح 🎉",
@@ -54,14 +58,24 @@
     "remove": "إزالة",
     "pictureOf": "صورة {{name}}",
     "secondPictureOf": "الصورة الثانية لـ {{name}}",
-    "combinationUnavailable": "التركيبة المحددة في الرابط غير متوفرة. يتم عرض {{variant}} بدلًا منها."
+    "combinationUnavailable": "التركيبة المحددة في الرابط غير متوفرة. يتم عرض {{variant}} بدلًا منها.",
+    "quantity": "الكمية",
+    "notAvailable": "{{name}} (غير متوفر)",
+    "addFailed": "تعذّرت إضافة المنتج إلى السلة. يُرجى المحاولة مرة أخرى.",
+    "featuredProducts": "منتجات مميزة",
+    "image": "صورة المنتج",
+    "video": "فيديو المنتج",
+    "addBundleToCart": "إضافة الحزمة إلى السلة",
+    "unavailable": "غير متوفر",
+    "bundledProducts": "منتجات الحزمة"
   },
   "newsletter": {
     "popup": {
       "heading": "ابقَ على اطلاع!",
       "description": "اشترك في نشرتنا البريدية واحصل على عروض حصرية وأحدث المنتجات والمزيد.",
       "buttonText": "احصل على خصم 15% على طلبك الأول",
-      "placeholder": "أدخل بريدك الإلكتروني"
+      "placeholder": "أدخل بريدك الإلكتروني",
+      "dontShowAgain": "عدم الإظهار مرة أخرى"
     }
   },
   "search": {
@@ -74,7 +88,20 @@
     "trendingProducts": "المنتجات الرائجة",
     "problemLoadingProducts": "حدثت مشكلة أثناء تحميل المنتجات ذات الصلة",
     "popularKeywords": "نظارات شمسية، قبعات، جاكيتات، أحذية",
-    "popularSearches": "عمليات البحث الشائعة:"
+    "popularSearches": "عمليات البحث الشائعة:",
+    "types": {
+      "queries": "الاقتراحات",
+      "products": "المنتجات",
+      "articles": "المقالات",
+      "pages": "الصفحات",
+      "collections": "المجموعات"
+    },
+    "noneAvailable": "لا توجد نتائج: {{type}}.",
+    "noneFound": "لا توجد نتائج: {{type}}",
+    "noneMatching": "لا توجد نتائج تطابق \"{{term}}\" ({{type}})",
+    "checkSpelling": "تحقق من الإملاء أو جرّب كلمات أخرى",
+    "byVendor": "من {{vendor}}",
+    "viewPage": "عرض الصفحة ←"
   },
   "footer": {
     "bio": "<p>نحن فريق من المصممين والمطورين والمبدعين الشغوفين بصناعة منتجات جميلة وعملية.</p>",
@@ -105,7 +132,38 @@
     "removeDiscount": "إزالة رمز الخصم {{code}}",
     "predictiveSearch": "البحث التنبؤي",
     "quickShopModal": "نافذة التسوق السريع",
-    "skipToContent": "الانتقال إلى المحتوى"
+    "skipToContent": "الانتقال إلى المحتوى",
+    "cartWithOneItem": "السلة، عدد المنتجات: {{count}}",
+    "cartWithItems": "السلة، عدد المنتجات: {{count}}",
+    "loadingCart": "جارٍ تحميل السلة",
+    "itemsIncluded": "المنتجات المضمّنة مع {{name}}",
+    "dismissError": "إغلاق رسالة الخطأ",
+    "decreaseQuantity": "تقليل الكمية",
+    "increaseQuantity": "زيادة الكمية",
+    "stickyAddToCart": "شريط ثابت للإضافة إلى السلة",
+    "clearSearch": "مسح البحث",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "selectCountry": "اختيار البلد",
+    "selectMarket": "اختيار {{country}}",
+    "selectMarketLanguage": "اختيار {{country}} ({{language}})",
+    "loadingAccount": "جارٍ تحميل الحساب",
+    "accountModal": "نافذة الحساب",
+    "closeAccountModal": "إغلاق نافذة الحساب",
+    "newsletterSignup": "الاشتراك في النشرة البريدية",
+    "previousSlide": "الشريحة السابقة",
+    "nextSlide": "الشريحة التالية",
+    "previousMedia": "الوسائط السابقة",
+    "nextMedia": "الوسائط التالية",
+    "zoomMedia": "تكبير وسائط المنتج",
+    "mediaZoom": "عرض مكبّر لوسائط المنتج",
+    "scrollLeft": "التمرير إلى اليسار",
+    "scrollRight": "التمرير إلى اليمين",
+    "firstPage": "الصفحة الأولى",
+    "previousPage": "الصفحة السابقة",
+    "nextPage": "الصفحة التالية",
+    "lastPage": "الصفحة الأخيرة",
+    "viewCollection": "عرض مجموعة {{title}}"
   },
   "account": {
     "signOut": "تسجيل الخروج",
@@ -163,7 +221,32 @@
       "country": "الدولة",
       "countryPlaceholder": "رمز الدولة (المنطقة)",
       "phone": "الهاتف",
-      "setDefault": "تعيين كعنوان افتراضي"
+      "setDefault": "تعيين كعنوان افتراضي",
+      "countryHint": "رمز البلد من حرفين، مثل AE أو US"
+    },
+    "myAccount": "حسابي",
+    "order": {
+      "title": "تفاصيل الطلب",
+      "back": "العودة إلى حسابي",
+      "placedOn": "تاريخ الطلب: {{date}}",
+      "product": "المنتج",
+      "price": "السعر الحالي",
+      "shippingAddress": "عنوان الشحن",
+      "noShippingAddress": "لم يتم تحديد عنوان شحن",
+      "status": "الحالة",
+      "subtotal": "المجموع الفرعي",
+      "tax": "الضريبة",
+      "shipping": "الشحن",
+      "total": "الإجمالي",
+      "totalSavings": "إجمالي التوفير"
+    },
+    "orderStatus": {
+      "success": "ناجح",
+      "pending": "قيد الانتظار",
+      "open": "مفتوح",
+      "failure": "فشل",
+      "error": "خطأ",
+      "cancelled": "ملغى"
     }
   },
   "collection": {
@@ -188,7 +271,9 @@
       "minPrice": "أقل سعر",
       "maxPrice": "أعلى سعر",
       "to": "إلى"
-    }
+    },
+    "showMore": "عرض المزيد",
+    "showLess": "عرض أقل"
   },
   "productDetails": {
     "description": "الوصف",
@@ -224,6 +309,23 @@
     "closeImageAriaLabel": "إغلاق الصورة",
     "previousImageAriaLabel": "الصورة السابقة",
     "nextImageAriaLabel": "الصورة التالية",
-    "reviewImageAlt": "صورة المراجعة"
+    "reviewImageAlt": "صورة المراجعة",
+    "rateOneStar": "التقييم بعدد النجوم: {{count}}",
+    "rateStars": "التقييم بعدد النجوم: {{count}}",
+    "ratingSummary": "{{rating}} (عدد التقييمات: {{total_reviews}})",
+    "noReviews": "لا توجد تقييمات"
+  },
+  "navigation": {
+    "home": "الرئيسية",
+    "menu": "القائمة",
+    "allProducts": "جميع المنتجات",
+    "policies": "السياسات",
+    "backToPolicies": "العودة إلى السياسات"
+  },
+  "countdown": {
+    "days": "أيام",
+    "hours": "ساعات",
+    "minutes": "دقائق",
+    "seconds": "ثوانٍ"
   }
 }

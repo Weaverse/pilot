@@ -1,4 +1,5 @@
 import { flattenConnection } from "@shopify/hydrogen";
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import { Suspense } from "react";
 import { Await, useLoaderData, useOutletContext } from "react-router";
 import { Icon } from "~/components/icon";
@@ -12,14 +13,14 @@ import { AddressBook } from "./address-book";
 import { OrdersHistory } from "./orders-history";
 
 export default function AccountDashboard() {
+  const { t } = useTranslation();
   const loaderData = useLoaderData<typeof accountLoader>();
   const outletContext =
     useOutletContext<Awaited<ReturnType<typeof accountLoader>>["data"]>();
 
-  let { customer, heading, featuredProducts } = loaderData || {};
+  let { customer, featuredProducts } = loaderData || {};
   if (!customer) {
     customer = outletContext?.customer;
-    heading = outletContext?.heading;
     featuredProducts = outletContext?.featuredProducts;
   }
 
@@ -37,7 +38,7 @@ export default function AccountDashboard() {
       containerClassName="space-y-10"
     >
       <div className="space-y-4">
-        <h1 className="h4 font-medium">{heading}</h1>
+        <h1 className="h4 font-medium">{t("account.myAccount")}</h1>
         {/* A plain <form>: the handler answers with a raw redirect (to
             Shopify's logout) that client-side routing cannot follow. */}
         <form method="post" action={CUSTOMER_ACCOUNT_LOGOUT_PATH}>
@@ -47,7 +48,7 @@ export default function AccountDashboard() {
           >
             <Icon name="sign-out" className="h-4 w-4" />
             <span className="underline-offset-4 group-hover:underline">
-              Sign out
+              {t("account.signOut")}
             </span>
           </button>
         </form>
@@ -59,11 +60,11 @@ export default function AccountDashboard() {
         <Suspense>
           <Await
             resolve={featuredProducts}
-            errorElement="There was a problem loading featured products."
+            errorElement={t("search.problemLoadingProducts")}
           >
             {({ featuredProducts: products }) => (
               <div className="space-y-8 pt-20">
-                <h5>Featured products</h5>
+                <h5>{t("product.featuredProducts")}</h5>
                 <Swimlane>
                   {products.nodes.map((product) => (
                     <ProductCard

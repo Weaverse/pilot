@@ -18,7 +18,9 @@
       "estimatedTotal": "Estimated total:",
       "taxesDiscountsShipping": "Taxes, discounts and {{link}} calculated at checkout.",
       "shipping": "shipping",
-      "viewCart": "View cart"
+      "viewCart": "View cart",
+      "discount": "Discount",
+      "giftCard": "Gift card"
     },
     "actions": {
       "addNote": "Add a note",
@@ -28,7 +30,9 @@
       "cancel": "Cancel",
       "saveNote": "Save note",
       "apply": "Apply",
-      "redeem": "Redeem"
+      "redeem": "Redeem",
+      "note": "Note",
+      "applyDiscountCode": "Apply a discount code"
     },
     "messages": {
       "noteSaved": "Cart note saved successfully 🎉",
@@ -54,14 +58,24 @@
     "remove": "Remove",
     "pictureOf": "Picture of {{name}}",
     "secondPictureOf": "Second picture of {{name}}",
-    "combinationUnavailable": "The combination in your link isn't available. You're viewing {{variant}} instead."
+    "combinationUnavailable": "The combination in your link isn't available. You're viewing {{variant}} instead.",
+    "quantity": "Quantity",
+    "notAvailable": "{{name}} (Not available)",
+    "addFailed": "Couldn't add this to your cart. Please try again.",
+    "featuredProducts": "Featured products",
+    "image": "Product image",
+    "video": "Product video",
+    "addBundleToCart": "Add bundle to cart",
+    "unavailable": "Unavailable",
+    "bundledProducts": "Bundled Products"
   },
   "newsletter": {
     "popup": {
       "heading": "Stay in the loop!",
       "description": "Subscribe to our newsletter and get exclusive offers, new product updates, and more.",
       "buttonText": "Get 15% Off Your First Order",
-      "placeholder": "Enter your email"
+      "placeholder": "Enter your email",
+      "dontShowAgain": "Don't show this again"
     }
   },
   "search": {
@@ -74,7 +88,20 @@
     "trendingProducts": "Trending Products",
     "problemLoadingProducts": "There was a problem loading related products",
     "popularKeywords": "sunglasses, hats, jackets, shoes",
-    "popularSearches": "Popular searches:"
+    "popularSearches": "Popular searches:",
+    "types": {
+      "queries": "suggestions",
+      "products": "products",
+      "articles": "articles",
+      "pages": "pages",
+      "collections": "collections"
+    },
+    "noneAvailable": "No {{type}} available.",
+    "noneFound": "No {{type}} found",
+    "noneMatching": "We couldn't find any {{type}} matching \"{{term}}\"",
+    "checkSpelling": "Try checking your spelling or using different keywords",
+    "byVendor": "By {{vendor}}",
+    "viewPage": "View page →"
   },
   "footer": {
     "bio": "<p>We are a team of designers, developers, and creatives who are passionate about creating beautiful and functional products.</p>",
@@ -105,7 +132,38 @@
     "removeDiscount": "Remove discount code {{code}}",
     "predictiveSearch": "Predictive search",
     "quickShopModal": "Quick shop modal",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "cartWithOneItem": "Cart, {{count}} item",
+    "cartWithItems": "Cart, {{count}} items",
+    "loadingCart": "Loading cart",
+    "itemsIncluded": "Items included with {{name}}",
+    "dismissError": "Dismiss error",
+    "decreaseQuantity": "Decrease quantity",
+    "increaseQuantity": "Increase quantity",
+    "stickyAddToCart": "Sticky add to cart bar",
+    "clearSearch": "Clear search",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "selectCountry": "Select country",
+    "selectMarket": "Select {{country}}",
+    "selectMarketLanguage": "Select {{country}} in {{language}}",
+    "loadingAccount": "Loading account",
+    "accountModal": "Account modal",
+    "closeAccountModal": "Close account modal",
+    "newsletterSignup": "Newsletter Signup",
+    "previousSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "previousMedia": "Previous media",
+    "nextMedia": "Next media",
+    "zoomMedia": "Zoom product media",
+    "mediaZoom": "Product media zoom",
+    "scrollLeft": "Scroll left",
+    "scrollRight": "Scroll right",
+    "firstPage": "First page",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "lastPage": "Last page",
+    "viewCollection": "View {{title}} collection"
   },
   "account": {
     "signOut": "Sign out",
@@ -163,7 +221,32 @@
       "country": "Country",
       "countryPlaceholder": "Country (Territory) Code",
       "phone": "Phone",
-      "setDefault": "Set as default address"
+      "setDefault": "Set as default address",
+      "countryHint": "Two-letter country code, such as US or GB"
+    },
+    "myAccount": "My Account",
+    "order": {
+      "title": "Order Detail",
+      "back": "Return to My Account",
+      "placedOn": "Placed on {{date}}",
+      "product": "Product",
+      "price": "Current Price",
+      "shippingAddress": "Shipping Address",
+      "noShippingAddress": "No shipping address defined",
+      "status": "Status",
+      "subtotal": "Subtotal",
+      "tax": "Tax",
+      "shipping": "Shipping",
+      "total": "Total",
+      "totalSavings": "Total savings"
+    },
+    "orderStatus": {
+      "success": "Success",
+      "pending": "Pending",
+      "open": "Open",
+      "failure": "Failure",
+      "error": "Error",
+      "cancelled": "Cancelled"
     }
   },
   "collection": {
@@ -188,7 +271,9 @@
       "minPrice": "Min price",
       "maxPrice": "Max price",
       "to": "To"
-    }
+    },
+    "showMore": "Show more",
+    "showLess": "Show less"
   },
   "productDetails": {
     "description": "Description",
@@ -224,6 +309,23 @@
     "closeImageAriaLabel": "Close image",
     "previousImageAriaLabel": "Previous image",
     "nextImageAriaLabel": "Next image",
-    "reviewImageAlt": "Review image"
+    "reviewImageAlt": "Review image",
+    "rateOneStar": "Rate {{count}} star",
+    "rateStars": "Rate {{count}} stars",
+    "ratingSummary": "{{rating}} ({{total_reviews}} reviews)",
+    "noReviews": "No reviews"
+  },
+  "navigation": {
+    "home": "Home",
+    "menu": "Menu",
+    "allProducts": "All Products",
+    "policies": "Policies",
+    "backToPolicies": "Back to Policies"
+  },
+  "countdown": {
+    "days": "Days",
+    "hours": "hours",
+    "minutes": "minutes",
+    "seconds": "seconds"
   }
 }

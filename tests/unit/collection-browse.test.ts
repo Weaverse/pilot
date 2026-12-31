@@ -102,7 +102,6 @@ async function browse(...click: string[]) {
     exportName: "CollectionBrowseProbe",
     props: { changes: click.length },
     pathname: "/collections/shoes",
-    wrapInTranslationProvider: false,
     click: [...click, "#settled"],
   });
   return requests.map((url) =>

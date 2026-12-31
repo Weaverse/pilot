@@ -1,5 +1,6 @@
 import * as Select from "@radix-ui/react-select";
 import type { ProductFormOptions } from "@shopify/hydrogen";
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import type { ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { Icon } from "~/components/icon";
@@ -48,6 +49,7 @@ export function ProductOptionValues({
   option: ProductOptionState;
   asLinks?: boolean;
 }) {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { pathname, search } = useLocation();
   const { register } = useProductForm();
@@ -150,7 +152,9 @@ export function ProductOptionValues({
               </div>
             </TooltipTrigger>
             <TooltipContent sideOffset={6}>
-              {value.exists ? value.name : `${value.name} (Not available)`}
+              {value.exists
+                ? value.name
+                : t("product.notAvailable", { name: value.name })}
             </TooltipContent>
           </Tooltip>
         );

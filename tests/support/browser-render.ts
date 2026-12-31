@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { type Browser, type BrowserContext, chromium } from "@playwright/test";
 import { build, type Plugin } from "esbuild";
+import englishContent from "../../app/i18n/en.json" with { type: "json" };
 
 const APP_DIR = new URL("../../app/", import.meta.url);
 const CACHE_DIR = new URL(
@@ -112,7 +113,7 @@ export async function apiRequestsFrom({
       ...rootData,
       weaverseTheme: {
         theme,
-        staticContent: {},
+        staticContent: englishContent,
         merchantOverrides: null,
       },
     })};
@@ -121,7 +122,7 @@ export async function apiRequestsFrom({
       const subject = createElement(Subject, ${JSON.stringify(props)});
       return ${wrapInTranslationProvider}
         ? createElement(TranslationProvider, {
-            staticContent: {},
+            staticContent: loaderData.weaverseTheme.staticContent,
             merchantOverrides: null,
             children: subject,
           })

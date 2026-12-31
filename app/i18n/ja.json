@@ -18,7 +18,9 @@
       "estimatedTotal": "推定合計:",
       "taxesDiscountsShipping": "税金、割引、{{link}}はレジで計算されます。",
       "shipping": "配送料",
-      "viewCart": "カートを見る"
+      "viewCart": "カートを見る",
+      "discount": "割引",
+      "giftCard": "ギフトカード"
     },
     "actions": {
       "addNote": "メモを追加",
@@ -28,7 +30,9 @@
       "cancel": "キャンセル",
       "saveNote": "メモを保存",
       "apply": "適用",
-      "redeem": "利用する"
+      "redeem": "利用する",
+      "note": "メモ",
+      "applyDiscountCode": "割引コードを適用"
     },
     "messages": {
       "noteSaved": "カートのメモを保存しました 🎉",
@@ -54,14 +58,24 @@
     "remove": "削除",
     "pictureOf": "{{name}}の画像",
     "secondPictureOf": "{{name}}の2枚目の画像",
-    "combinationUnavailable": "リンクで指定された組み合わせはご利用いただけません。代わりに{{variant}}を表示しています。"
+    "combinationUnavailable": "リンクで指定された組み合わせはご利用いただけません。代わりに{{variant}}を表示しています。",
+    "quantity": "数量",
+    "notAvailable": "{{name}}(利用できません)",
+    "addFailed": "カートに追加できませんでした。もう一度お試しください。",
+    "featuredProducts": "おすすめ商品",
+    "image": "商品画像",
+    "video": "商品動画",
+    "addBundleToCart": "セットをカートに追加",
+    "unavailable": "利用できません",
+    "bundledProducts": "セット内容"
   },
   "newsletter": {
     "popup": {
       "heading": "最新情報をお届けします！",
       "description": "ニュースレターに登録して、限定オファーや新商品情報などを受け取りましょう。",
       "buttonText": "初回注文が15%オフ",
-      "placeholder": "メールアドレスを入力"
+      "placeholder": "メールアドレスを入力",
+      "dontShowAgain": "今後表示しない"
     }
   },
   "search": {
@@ -74,7 +88,20 @@
     "trendingProducts": "人気の商品",
     "problemLoadingProducts": "関連商品の読み込み中に問題が発生しました",
     "popularKeywords": "サングラス、帽子、ジャケット、靴",
-    "popularSearches": "人気の検索:"
+    "popularSearches": "人気の検索:",
+    "types": {
+      "queries": "候補",
+      "products": "商品",
+      "articles": "記事",
+      "pages": "ページ",
+      "collections": "コレクション"
+    },
+    "noneAvailable": "{{type}}はありません。",
+    "noneFound": "{{type}}が見つかりません",
+    "noneMatching": "「{{term}}」に一致する{{type}}は見つかりませんでした",
+    "checkSpelling": "スペルを確認するか、別のキーワードをお試しください",
+    "byVendor": "{{vendor}}",
+    "viewPage": "ページを見る →"
   },
   "footer": {
     "bio": "<p>私たちは、美しく機能的な製品づくりに情熱を注ぐデザイナー、開発者、クリエイターのチームです。</p>",
@@ -105,7 +132,38 @@
     "removeDiscount": "割引コード{{code}}を削除",
     "predictiveSearch": "予測検索",
     "quickShopModal": "クイックショップのモーダル",
-    "skipToContent": "本文へスキップ"
+    "skipToContent": "本文へスキップ",
+    "cartWithOneItem": "カート、{{count}}点",
+    "cartWithItems": "カート、{{count}}点",
+    "loadingCart": "カートを読み込み中",
+    "itemsIncluded": "{{name}}に含まれる商品",
+    "dismissError": "エラーを閉じる",
+    "decreaseQuantity": "数量を減らす",
+    "increaseQuantity": "数量を増やす",
+    "stickyAddToCart": "カートに追加する固定バー",
+    "clearSearch": "検索をクリア",
+    "openMenu": "メニューを開く",
+    "closeMenu": "メニューを閉じる",
+    "selectCountry": "国を選択",
+    "selectMarket": "{{country}}を選択",
+    "selectMarketLanguage": "{{country}}({{language}})を選択",
+    "loadingAccount": "アカウントを読み込み中",
+    "accountModal": "アカウントのダイアログ",
+    "closeAccountModal": "アカウントのダイアログを閉じる",
+    "newsletterSignup": "ニュースレター登録",
+    "previousSlide": "前のスライド",
+    "nextSlide": "次のスライド",
+    "previousMedia": "前のメディア",
+    "nextMedia": "次のメディア",
+    "zoomMedia": "商品メディアを拡大",
+    "mediaZoom": "商品メディアの拡大表示",
+    "scrollLeft": "左にスクロール",
+    "scrollRight": "右にスクロール",
+    "firstPage": "最初のページ",
+    "previousPage": "前のページ",
+    "nextPage": "次のページ",
+    "lastPage": "最後のページ",
+    "viewCollection": "{{title}}コレクションを見る"
   },
   "account": {
     "signOut": "ログアウト",
@@ -163,7 +221,32 @@
       "country": "国",
       "countryPlaceholder": "国 (地域) コード",
       "phone": "電話番号",
-      "setDefault": "デフォルトの住所に設定"
+      "setDefault": "デフォルトの住所に設定",
+      "countryHint": "2文字の国コード(例: JP、US)"
+    },
+    "myAccount": "マイアカウント",
+    "order": {
+      "title": "注文の詳細",
+      "back": "マイアカウントに戻る",
+      "placedOn": "注文日: {{date}}",
+      "product": "商品",
+      "price": "現在の価格",
+      "shippingAddress": "配送先住所",
+      "noShippingAddress": "配送先住所が設定されていません",
+      "status": "ステータス",
+      "subtotal": "小計",
+      "tax": "税",
+      "shipping": "送料",
+      "total": "合計",
+      "totalSavings": "割引合計"
+    },
+    "orderStatus": {
+      "success": "完了",
+      "pending": "保留中",
+      "open": "未処理",
+      "failure": "失敗",
+      "error": "エラー",
+      "cancelled": "キャンセル済み"
     }
   },
   "collection": {
@@ -188,7 +271,9 @@
       "minPrice": "最低価格",
       "maxPrice": "最高価格",
       "to": "〜"
-    }
+    },
+    "showMore": "もっと見る",
+    "showLess": "閉じる"
   },
   "productDetails": {
     "description": "商品説明",
@@ -224,6 +309,23 @@
     "closeImageAriaLabel": "画像を閉じる",
     "previousImageAriaLabel": "前の画像",
     "nextImageAriaLabel": "次の画像",
-    "reviewImageAlt": "レビュー画像"
+    "reviewImageAlt": "レビュー画像",
+    "rateOneStar": "{{count}}つ星で評価",
+    "rateStars": "{{count}}つ星で評価",
+    "ratingSummary": "{{rating}}({{total_reviews}}件のレビュー)",
+    "noReviews": "レビューはありません"
+  },
+  "navigation": {
+    "home": "ホーム",
+    "menu": "メニュー",
+    "allProducts": "すべての商品",
+    "policies": "ポリシー",
+    "backToPolicies": "ポリシー一覧に戻る"
+  },
+  "countdown": {
+    "days": "日",
+    "hours": "時間",
+    "minutes": "分",
+    "seconds": "秒"
   }
 }

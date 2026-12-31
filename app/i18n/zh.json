@@ -18,7 +18,9 @@
       "estimatedTotal": "预计总额：",
       "taxesDiscountsShipping": "税费、折扣和{{link}}将在结账时计算。",
       "shipping": "运费",
-      "viewCart": "查看购物车"
+      "viewCart": "查看购物车",
+      "discount": "折扣",
+      "giftCard": "礼品卡"
     },
     "actions": {
       "addNote": "添加备注",
@@ -28,7 +30,9 @@
       "cancel": "取消",
       "saveNote": "保存备注",
       "apply": "应用",
-      "redeem": "兑换"
+      "redeem": "兑换",
+      "note": "备注",
+      "applyDiscountCode": "使用折扣码"
     },
     "messages": {
       "noteSaved": "购物车备注已保存 🎉",
@@ -54,14 +58,24 @@
     "remove": "移除",
     "pictureOf": "{{name}}的图片",
     "secondPictureOf": "{{name}}的第二张图片",
-    "combinationUnavailable": "您的链接中的款式组合不可用，当前显示的是{{variant}}。"
+    "combinationUnavailable": "您的链接中的款式组合不可用，当前显示的是{{variant}}。",
+    "quantity": "数量",
+    "notAvailable": "{{name}}(不可用)",
+    "addFailed": "无法加入购物车,请重试。",
+    "featuredProducts": "精选产品",
+    "image": "产品图片",
+    "video": "产品视频",
+    "addBundleToCart": "将套装加入购物车",
+    "unavailable": "不可用",
+    "bundledProducts": "套装内的产品"
   },
   "newsletter": {
     "popup": {
       "heading": "保持关注！",
       "description": "订阅我们的邮件，获取专属优惠、新品资讯等更多内容。",
       "buttonText": "首单立享 15% 折扣",
-      "placeholder": "请输入您的邮箱"
+      "placeholder": "请输入您的邮箱",
+      "dontShowAgain": "不再显示"
     }
   },
   "search": {
@@ -74,7 +88,20 @@
     "trendingProducts": "热门商品",
     "problemLoadingProducts": "加载相关商品时出现问题",
     "popularKeywords": "太阳镜、帽子、夹克、鞋子",
-    "popularSearches": "热门搜索："
+    "popularSearches": "热门搜索：",
+    "types": {
+      "queries": "建议",
+      "products": "产品",
+      "articles": "文章",
+      "pages": "页面",
+      "collections": "系列"
+    },
+    "noneAvailable": "暂无{{type}}。",
+    "noneFound": "未找到{{type}}",
+    "noneMatching": "没有与“{{term}}”匹配的{{type}}",
+    "checkSpelling": "请检查拼写或尝试其他关键词",
+    "byVendor": "{{vendor}}",
+    "viewPage": "查看页面 →"
   },
   "footer": {
     "bio": "<p>我们是一支由设计师、开发者和创意人才组成的团队，热衷于打造美观实用的产品。</p>",
@@ -105,7 +132,38 @@
     "removeDiscount": "移除折扣码 {{code}}",
     "predictiveSearch": "智能搜索",
     "quickShopModal": "快速选购弹窗",
-    "skipToContent": "跳到主要内容"
+    "skipToContent": "跳到主要内容",
+    "cartWithOneItem": "购物车,{{count}} 件商品",
+    "cartWithItems": "购物车,{{count}} 件商品",
+    "loadingCart": "正在加载购物车",
+    "itemsIncluded": "{{name}} 包含的商品",
+    "dismissError": "关闭错误提示",
+    "decreaseQuantity": "减少数量",
+    "increaseQuantity": "增加数量",
+    "stickyAddToCart": "固定的加入购物车栏",
+    "clearSearch": "清除搜索",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单",
+    "selectCountry": "选择国家/地区",
+    "selectMarket": "选择 {{country}}",
+    "selectMarketLanguage": "选择 {{country}}({{language}})",
+    "loadingAccount": "正在加载账户",
+    "accountModal": "账户对话框",
+    "closeAccountModal": "关闭账户对话框",
+    "newsletterSignup": "订阅新闻邮件",
+    "previousSlide": "上一张幻灯片",
+    "nextSlide": "下一张幻灯片",
+    "previousMedia": "上一个媒体",
+    "nextMedia": "下一个媒体",
+    "zoomMedia": "放大产品媒体",
+    "mediaZoom": "产品媒体放大视图",
+    "scrollLeft": "向左滚动",
+    "scrollRight": "向右滚动",
+    "firstPage": "第一页",
+    "previousPage": "上一页",
+    "nextPage": "下一页",
+    "lastPage": "最后一页",
+    "viewCollection": "查看 {{title}} 系列"
   },
   "account": {
     "signOut": "退出登录",
@@ -163,7 +221,32 @@
       "country": "国家",
       "countryPlaceholder": "国家（地区）代码",
       "phone": "电话",
-      "setDefault": "设为默认地址"
+      "setDefault": "设为默认地址",
+      "countryHint": "两个字母的国家/地区代码,例如 CN 或 US"
+    },
+    "myAccount": "我的账户",
+    "order": {
+      "title": "订单详情",
+      "back": "返回我的账户",
+      "placedOn": "下单日期:{{date}}",
+      "product": "产品",
+      "price": "当前价格",
+      "shippingAddress": "收货地址",
+      "noShippingAddress": "未设置收货地址",
+      "status": "状态",
+      "subtotal": "小计",
+      "tax": "税费",
+      "shipping": "运费",
+      "total": "总计",
+      "totalSavings": "共节省"
+    },
+    "orderStatus": {
+      "success": "成功",
+      "pending": "待处理",
+      "open": "未完成",
+      "failure": "失败",
+      "error": "错误",
+      "cancelled": "已取消"
     }
   },
   "collection": {
@@ -188,7 +271,9 @@
       "minPrice": "最低价格",
       "maxPrice": "最高价格",
       "to": "至"
-    }
+    },
+    "showMore": "显示更多",
+    "showLess": "收起"
   },
   "productDetails": {
     "description": "商品描述",
@@ -224,6 +309,23 @@
     "closeImageAriaLabel": "关闭图片",
     "previousImageAriaLabel": "上一张图片",
     "nextImageAriaLabel": "下一张图片",
-    "reviewImageAlt": "评价图片"
+    "reviewImageAlt": "评价图片",
+    "rateOneStar": "评 {{count}} 星",
+    "rateStars": "评 {{count}} 星",
+    "ratingSummary": "{{rating}}({{total_reviews}} 条评价)",
+    "noReviews": "暂无评价"
+  },
+  "navigation": {
+    "home": "首页",
+    "menu": "菜单",
+    "allProducts": "所有产品",
+    "policies": "政策",
+    "backToPolicies": "返回政策列表"
+  },
+  "countdown": {
+    "days": "天",
+    "hours": "小时",
+    "minutes": "分钟",
+    "seconds": "秒"
   }
 }

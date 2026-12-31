@@ -3,6 +3,7 @@ import {
   type WeaverseComponentProps,
   IMAGES_PLACEHOLDERS,
   useParentInstance,
+  useTranslation,
 } from "@weaverse/hydrogen/react-router";
 import type { VariantProps } from "class-variance-authority";
 import { cva } from "class-variance-authority";
@@ -70,6 +71,7 @@ function CollectionItems(props: CollectionItemsData & WeaverseComponentProps) {
     ...rest
   } = props;
 
+  const { t } = useTranslation();
   const parent = useParentInstance();
   let collections: FeaturedCollectionsLoaderData = parent.data?.loaderData;
   if (!collections?.length) {
@@ -102,7 +104,9 @@ function CollectionItems(props: CollectionItemsData & WeaverseComponentProps) {
         <Link
           to={collectionPath}
           animate={false}
-          aria-label={`View ${collection.title} collection`}
+          aria-label={t("accessibility.viewCollection", {
+            title: collection.title,
+          })}
           className={clsx("block overflow-hidden rounded-md", variants({}))}
           style={imageStyle}
         >

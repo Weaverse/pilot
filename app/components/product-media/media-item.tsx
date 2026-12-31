@@ -1,3 +1,4 @@
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import { lazy, Suspense } from "react";
 import { preload } from "react-dom";
 import { Image } from "~/components/image";
@@ -33,11 +34,12 @@ export function MediaItem({
   sizes?: string;
   mediaLayout?: "grid" | "slider";
 }) {
+  const { t } = useTranslation();
   if (media.mediaContentType === "IMAGE") {
     const { image, alt } = media as Media_MediaImage_Fragment;
     return (
       <Image
-        data={{ ...image, altText: alt || "Product image" }}
+        data={{ ...image, altText: alt || t("product.image") }}
         loading={index === 0 ? "eager" : "lazy"}
         fetchPriority={index === 0 ? "high" : undefined}
         className={cn("h-auto w-full object-cover", className)}
@@ -54,7 +56,7 @@ export function MediaItem({
       <div className={cn("relative overflow-hidden rounded-md", className)}>
         <video
           controls
-          aria-label={mediaVideo.alt || "Product video"}
+          aria-label={mediaVideo.alt || t("product.video")}
           className="h-auto max-h-[80vh] w-full bg-black object-contain"
           style={{ aspectRatio }}
           onError={console.error}

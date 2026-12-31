@@ -1,16 +1,18 @@
 import { flattenConnection } from "@shopify/hydrogen";
 import type { FulfillmentStatus } from "@shopify/hydrogen/customer-account-api-types";
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import { Image } from "~/components/image";
 import Link from "~/components/link";
 import type { OrderCardFragment } from "~/routes/account/layout";
 
-export const ORDER_STATUS: Record<FulfillmentStatus, string> = {
-  SUCCESS: "Success",
-  PENDING: "Pending",
-  OPEN: "Open",
-  FAILURE: "Failure",
-  ERROR: "Error",
-  CANCELLED: "Cancelled",
+/** Translation keys of the statuses a fulfillment can have. */
+export const ORDER_STATUS_KEYS: Record<FulfillmentStatus, string> = {
+  SUCCESS: "account.orderStatus.success",
+  PENDING: "account.orderStatus.pending",
+  OPEN: "account.orderStatus.open",
+  FAILURE: "account.orderStatus.failure",
+  ERROR: "account.orderStatus.error",
+  CANCELLED: "account.orderStatus.cancelled",
 };
 
 type OrderCardsProps = {
@@ -18,19 +20,21 @@ type OrderCardsProps = {
 };
 
 export function OrdersHistory({ orders }: OrderCardsProps) {
+  const { t } = useTranslation();
   return (
     <div className="space-y-4">
-      <h2 className="text-base font-bold">Orders</h2>
+      <h2 className="text-base font-bold">{t("account.orders.title")}</h2>
       {orders?.length ? (
         <Orders orders={orders} />
       ) : (
-        <div>You haven&apos;t placed any orders yet.</div>
+        <div>{t("account.orders.empty")}</div>
       )}
     </div>
   );
 }
 
 function Orders({ orders }: OrderCardsProps) {
+  const { t } = useTranslation();
   return (
     <ul className="grid grid-flow-row grid-cols-1 gap-5 sm:grid-cols-2">
       {orders.map((order) => {
@@ -58,7 +62,10 @@ function Orders({ orders }: OrderCardsProps) {
                     width={500}
                     height={500}
                     className="h-auto w-36"
-                    alt={lineItems[0].image?.altText ?? "Order image"}
+                    alt={
+                      lineItems[0].image?.altText ??
+                      t("account.orders.orderImage")
+                    }
                     src={lineItems[0].image.url}
                   />
                 </Link>
@@ -70,15 +77,17 @@ function Orders({ orders }: OrderCardsProps) {
               >
                 <div className="line-clamp-1 font-medium">
                   {lineItems.length > 1
-                    ? `${lineItems[0].title} +${lineItems.length - 1} more`
+                    ? `${lineItems[0].title} +${lineItems.length - 1} ${t("account.orders.more")}`
                     : lineItems[0].title}
                 </div>
                 <dl className="mt-2 flex flex-col">
-                  <dt className="sr-only">Order ID</dt>
+                  <dt className="sr-only">{t("account.orders.orderId")}</dt>
                   <dd>
-                    <p className="text-body-subtle">Order No. {order.number}</p>
+                    <p className="text-body-subtle">
+                      {t("account.orders.orderNo")} {order.number}
+                    </p>
                   </dd>
-                  <dt className="sr-only">Order Date</dt>
+                  <dt className="sr-only">{t("account.orders.orderDate")}</dt>
                   <dd>
                     <p className="text-body-subtle">
                       {new Date(order.processedAt).toDateString()}
@@ -86,10 +95,15 @@ function Orders({ orders }: OrderCardsProps) {
                   </dd>
                   {fulfillmentStatus && (
                     <>
-                      <dt className="sr-only">Fulfillment Status</dt>
+                      <dt className="sr-only">
+                        {t("account.orders.fulfillmentStatus")}
+                      </dt>
                       <dd className="mt-3">
                         <span className="border bg-gray-100 px-2.5 py-1 text-xs font-medium">
-                          {ORDER_STATUS[fulfillmentStatus] || fulfillmentStatus}
+                          {t(
+                            ORDER_STATUS_KEYS[fulfillmentStatus] ||
+                              fulfillmentStatus,
+                          )}
                         </span>
                       </dd>
                     </>
@@ -100,7 +114,7 @@ function Orders({ orders }: OrderCardsProps) {
                     variant="underline"
                     className="text-body-subtle after:bg-body-subtle mt-3 w-fit"
                   >
-                    View details
+                    {t("account.orders.viewDetails")}
                   </Link>
                 </dl>
               </div>

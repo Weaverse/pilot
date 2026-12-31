@@ -1,3 +1,4 @@
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import type { ComponentPropsWithRef } from "react";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "~/components/icon";
@@ -37,6 +38,7 @@ export function Swimlane({
   withArrows = true,
   ...rest
 }: SwimlaneProps) {
+  const { t } = useTranslation();
   let innerRef = useRef<HTMLDivElement>(null);
   let [canScrollLeft, setCanScrollLeft] = useState(false);
   let [canScrollRight, setCanScrollRight] = useState(false);
@@ -86,7 +88,7 @@ export function Swimlane({
               "flex size-10 items-center justify-center",
               canScrollLeft ? "opacity-100" : "pointer-events-none opacity-30",
             )}
-            aria-label="Scroll left"
+            aria-label={t("accessibility.scrollLeft")}
           >
             <Icon name="caret-left" size={24} />
           </button>
@@ -98,7 +100,7 @@ export function Swimlane({
               "flex size-10 items-center justify-center",
               canScrollRight ? "opacity-100" : "pointer-events-none opacity-30",
             )}
-            aria-label="Scroll right"
+            aria-label={t("accessibility.scrollRight")}
           >
             <Icon name="caret-right" size={24} />
           </button>

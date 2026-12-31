@@ -1,3 +1,4 @@
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import { Suspense } from "react";
 import {
   Await,
@@ -43,6 +44,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
 export const headers = routeHeaders;
 
 export default function CartRoute() {
+  const { t } = useTranslation();
   const { cart: serverCart, featuredProducts } = useLoaderData<typeof loader>();
   const storeCart = useCart((state) => state.data);
   const loading = useCart((state) => state.loading);
@@ -54,7 +56,7 @@ export default function CartRoute() {
     <>
       <Section width="fixed" verticalPadding="medium" overflow="unset">
         <h1 className="h3 mb-8 text-center md:mb-16">
-          Cart ({cart.totalQuantity || 0})
+          {t("cart.title")} ({cart.totalQuantity || 0})
         </h1>
         <CartErrorBanner className="mb-6" />
         <CartMain layout="page" serverCart={serverCart} />
@@ -70,7 +72,7 @@ export default function CartRoute() {
             }
             return (
               <Section width="stretch" verticalPadding="large" gap={32}>
-                <h2 className="h4 text-center">More from our best sellers</h2>
+                <h2 className="h4 text-center">{t("cart.bestSellers")}</h2>
                 <Swimlane className="gap-4">
                   {products.nodes.map((product) => (
                     <ProductCard

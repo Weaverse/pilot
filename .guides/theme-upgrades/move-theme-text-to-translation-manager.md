@@ -33,9 +33,9 @@ Publish your text **before** you deploy the new code, so shoppers never see the 
 4. Publish.
 5. Check the footer, announcement bar, product badges and quick shop button on a preview of the new version, in each language you sell in. Then deploy.
 
-Text you publish in the default language also shows in every language that has no published translation of its own, in place of Pilot's built-in translation. So:
+Text you change in the default language also shows in every language that has no published translation of its own, in place of Pilot's built-in translation. Text that still matches Pilot's English default doesn't: each language keeps its built-in translation. So:
 
-- Enter only text you wrote yourself. Leave a key alone if Pilot's default is fine, and each language keeps its built-in translation.
+- Leave a key alone if Pilot's default is fine.
 - If you change a label such as "Sold out", translate it for your other languages too.
 - To hide a text, publish it empty.
 

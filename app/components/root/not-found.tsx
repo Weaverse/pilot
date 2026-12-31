@@ -12,7 +12,7 @@ export function NotFound({ type = "page" }: { type?: string }) {
   return (
     <Section width="fixed" verticalPadding="medium">
       <div className="space-y-4 py-20">
-        <BreadCrumb className="justify-center" page="404" />
+        <BreadCrumb className="justify-center" page="404" homeLabel="Home" />
         <h4 className="mt-4 mb-2.5 text-center font-medium">
           We’ve lost this {type}
         </h4>

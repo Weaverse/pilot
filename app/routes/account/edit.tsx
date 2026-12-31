@@ -1,4 +1,5 @@
 import type { CustomerUpdateInput } from "@shopify/hydrogen/customer-account-api-types";
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import type { ActionFunction } from "react-router";
 import {
   data,
@@ -102,13 +103,14 @@ export const action: ActionFunction = async ({ request, context }) => {
  * - use the presence of outlet data (in `account.tsx`) to open/close the modal (no useState)
  */
 export default function AccountDetailsEdit() {
+  const { t } = useTranslation();
   const actionData = useActionData<ActionData>();
   const { customer } = useOutletContext<AccountOutletContext>();
   const { state } = useNavigation();
 
   return (
     <div className="space-y-2">
-      <div className="py-2.5 text-xl">Edit account</div>
+      <div className="py-2.5 text-xl">{t("account.edit.title")}</div>
       <Form method="post" className="space-y-3">
         {actionData?.formError && (
           <div className="flex items-center justify-center bg-red-100 p-3 text-red-900">
@@ -117,7 +119,7 @@ export default function AccountDetailsEdit() {
         )}
         <div>
           <label htmlFor="firstName" className="mb-1 block">
-            First name
+            {t("account.edit.firstName")}
           </label>
           <input
             id="firstName"
@@ -125,14 +127,14 @@ export default function AccountDetailsEdit() {
             className="border-line-subtle w-full appearance-none border p-3 focus:outline-hidden"
             type="text"
             autoComplete="given-name"
-            placeholder="First name"
-            aria-label="First name"
+            placeholder={t("account.edit.firstName")}
+            aria-label={t("account.edit.firstName")}
             defaultValue={customer.firstName ?? ""}
           />
         </div>
         <div>
           <label htmlFor="lastName" className="mb-1 block">
-            Last name
+            {t("account.edit.lastName")}
           </label>
           <input
             id="lastName"
@@ -140,17 +142,21 @@ export default function AccountDetailsEdit() {
             className="border-line-subtle w-full appearance-none border p-3 focus:outline-hidden"
             type="text"
             autoComplete="family-name"
-            placeholder="Last name"
-            aria-label="Last name"
+            placeholder={t("account.edit.lastName")}
+            aria-label={t("account.edit.lastName")}
             defaultValue={customer.lastName ?? ""}
           />
         </div>
         <div className="flex items-center justify-end gap-6 py-2.5">
           <Link to="/account" className="underline-offset-4 hover:underline">
-            Cancel
+            {t("account.edit.cancel")}
           </Link>
           <Button type="submit" variant="primary" disabled={state !== "idle"}>
-            {state === "submitting" ? "Saving" : "Save"}
+            {t(
+              state === "submitting"
+                ? "account.edit.saving"
+                : "account.edit.save",
+            )}
           </Button>
         </div>
       </Form>

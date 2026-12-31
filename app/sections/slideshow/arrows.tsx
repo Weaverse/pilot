@@ -1,3 +1,4 @@
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import type { VariantProps } from "class-variance-authority";
 import { cva } from "class-variance-authority";
 import clsx from "clsx";
@@ -62,6 +63,7 @@ export interface SlideshowArrowsProps extends VariantProps<typeof variants> {
 }
 
 export function Arrows(props: SlideshowArrowsProps) {
+  const { t } = useTranslation();
   const { arrowsIcon, iconSize, arrowsColor, showArrowsOnHover, arrowsShape } =
     props;
   const [canNext, setCanNext] = useState(true);
@@ -94,7 +96,7 @@ export function Arrows(props: SlideshowArrowsProps) {
           }),
         )}
         disabled={!canPrev}
-        aria-label="Previous slide"
+        aria-label={t("accessibility.previousSlide")}
       >
         {arrowsIcon === "caret" ? (
           <Icon
@@ -121,7 +123,7 @@ export function Arrows(props: SlideshowArrowsProps) {
           }),
         )}
         disabled={!canNext}
-        aria-label="Next slide"
+        aria-label={t("accessibility.nextSlide")}
       >
         {arrowsIcon === "caret" ? (
           <Icon

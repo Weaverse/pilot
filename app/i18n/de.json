@@ -18,7 +18,9 @@
       "estimatedTotal": "Voraussichtliche Summe:",
       "taxesDiscountsShipping": "Steuern, Rabatte und {{link}} werden beim Checkout berechnet.",
       "shipping": "Versandkosten",
-      "viewCart": "Warenkorb ansehen"
+      "viewCart": "Warenkorb ansehen",
+      "discount": "Rabatt",
+      "giftCard": "Geschenkkarte"
     },
     "actions": {
       "addNote": "Notiz hinzufügen",
@@ -28,7 +30,9 @@
       "cancel": "Abbrechen",
       "saveNote": "Notiz speichern",
       "apply": "Anwenden",
-      "redeem": "Einlösen"
+      "redeem": "Einlösen",
+      "note": "Notiz",
+      "applyDiscountCode": "Rabattcode anwenden"
     },
     "messages": {
       "noteSaved": "Notiz erfolgreich gespeichert 🎉",
@@ -54,14 +58,24 @@
     "remove": "Entfernen",
     "pictureOf": "Bild von {{name}}",
     "secondPictureOf": "Zweites Bild von {{name}}",
-    "combinationUnavailable": "Die Kombination aus Ihrem Link ist nicht verfügbar. Sie sehen stattdessen {{variant}}."
+    "combinationUnavailable": "Die Kombination aus Ihrem Link ist nicht verfügbar. Sie sehen stattdessen {{variant}}.",
+    "quantity": "Menge",
+    "notAvailable": "{{name}} (Nicht verfügbar)",
+    "addFailed": "Der Artikel konnte nicht in den Warenkorb gelegt werden. Bitte versuchen Sie es erneut.",
+    "featuredProducts": "Empfohlene Produkte",
+    "image": "Produktbild",
+    "video": "Produktvideo",
+    "addBundleToCart": "Set in den Warenkorb",
+    "unavailable": "Nicht verfügbar",
+    "bundledProducts": "Produkte im Set"
   },
   "newsletter": {
     "popup": {
       "heading": "Bleiben Sie auf dem Laufenden!",
       "description": "Abonnieren Sie unseren Newsletter und erhalten Sie exklusive Angebote, Neuheiten und mehr.",
       "buttonText": "15 % Rabatt auf Ihre erste Bestellung",
-      "placeholder": "E-Mail-Adresse eingeben"
+      "placeholder": "E-Mail-Adresse eingeben",
+      "dontShowAgain": "Nicht mehr anzeigen"
     }
   },
   "search": {
@@ -74,7 +88,20 @@
     "trendingProducts": "Beliebte Produkte",
     "problemLoadingProducts": "Ähnliche Produkte konnten nicht geladen werden",
     "popularKeywords": "Sonnenbrillen, Hüte, Jacken, Schuhe",
-    "popularSearches": "Beliebte Suchanfragen:"
+    "popularSearches": "Beliebte Suchanfragen:",
+    "types": {
+      "queries": "Vorschläge",
+      "products": "Produkte",
+      "articles": "Artikel",
+      "pages": "Seiten",
+      "collections": "Kollektionen"
+    },
+    "noneAvailable": "Keine {{type}} verfügbar.",
+    "noneFound": "Keine {{type}} gefunden",
+    "noneMatching": "Wir haben keine {{type}} zu „{{term}}“ gefunden",
+    "checkSpelling": "Prüfen Sie die Schreibweise oder versuchen Sie andere Suchbegriffe",
+    "byVendor": "Von {{vendor}}",
+    "viewPage": "Seite ansehen →"
   },
   "footer": {
     "bio": "<p>Wir sind ein Team aus Designerinnen, Entwicklern und Kreativen mit einer Leidenschaft für schöne und funktionale Produkte.</p>",
@@ -105,7 +132,38 @@
     "removeDiscount": "Rabattcode {{code}} entfernen",
     "predictiveSearch": "Sucheingabe mit Vorschlägen",
     "quickShopModal": "Schnellansicht-Dialog",
-    "skipToContent": "Zum Inhalt springen"
+    "skipToContent": "Zum Inhalt springen",
+    "cartWithOneItem": "Warenkorb, {{count}} Artikel",
+    "cartWithItems": "Warenkorb, {{count}} Artikel",
+    "loadingCart": "Warenkorb wird geladen",
+    "itemsIncluded": "Im Lieferumfang von {{name}} enthalten",
+    "dismissError": "Fehlermeldung schließen",
+    "decreaseQuantity": "Menge verringern",
+    "increaseQuantity": "Menge erhöhen",
+    "stickyAddToCart": "Fixierte Leiste zum Hinzufügen in den Warenkorb",
+    "clearSearch": "Suche löschen",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen",
+    "selectCountry": "Land auswählen",
+    "selectMarket": "{{country}} auswählen",
+    "selectMarketLanguage": "{{country}} auf {{language}} auswählen",
+    "loadingAccount": "Konto wird geladen",
+    "accountModal": "Konto-Dialog",
+    "closeAccountModal": "Konto-Dialog schließen",
+    "newsletterSignup": "Newsletter-Anmeldung",
+    "previousSlide": "Vorherige Folie",
+    "nextSlide": "Nächste Folie",
+    "previousMedia": "Vorheriges Medium",
+    "nextMedia": "Nächstes Medium",
+    "zoomMedia": "Produktmedien vergrößern",
+    "mediaZoom": "Vergrößerte Produktmedien",
+    "scrollLeft": "Nach links scrollen",
+    "scrollRight": "Nach rechts scrollen",
+    "firstPage": "Erste Seite",
+    "previousPage": "Vorherige Seite",
+    "nextPage": "Nächste Seite",
+    "lastPage": "Letzte Seite",
+    "viewCollection": "Kollektion {{title}} ansehen"
   },
   "account": {
     "signOut": "Abmelden",
@@ -163,7 +221,32 @@
       "country": "Land",
       "countryPlaceholder": "Ländercode (Region)",
       "phone": "Telefon",
-      "setDefault": "Als Standardadresse festlegen"
+      "setDefault": "Als Standardadresse festlegen",
+      "countryHint": "Ländercode mit zwei Buchstaben, z. B. DE oder AT"
+    },
+    "myAccount": "Mein Konto",
+    "order": {
+      "title": "Bestelldetails",
+      "back": "Zurück zu Mein Konto",
+      "placedOn": "Bestellt am {{date}}",
+      "product": "Produkt",
+      "price": "Aktueller Preis",
+      "shippingAddress": "Lieferadresse",
+      "noShippingAddress": "Keine Lieferadresse angegeben",
+      "status": "Status",
+      "subtotal": "Zwischensumme",
+      "tax": "Steuern",
+      "shipping": "Versand",
+      "total": "Gesamt",
+      "totalSavings": "Gesamtersparnis"
+    },
+    "orderStatus": {
+      "success": "Erfolgreich",
+      "pending": "Ausstehend",
+      "open": "Offen",
+      "failure": "Fehlgeschlagen",
+      "error": "Fehler",
+      "cancelled": "Storniert"
     }
   },
   "collection": {
@@ -188,7 +271,9 @@
       "minPrice": "Mindestpreis",
       "maxPrice": "Höchstpreis",
       "to": "bis"
-    }
+    },
+    "showMore": "Mehr anzeigen",
+    "showLess": "Weniger anzeigen"
   },
   "productDetails": {
     "description": "Beschreibung",
@@ -224,6 +309,23 @@
     "closeImageAriaLabel": "Bild schließen",
     "previousImageAriaLabel": "Vorheriges Bild",
     "nextImageAriaLabel": "Nächstes Bild",
-    "reviewImageAlt": "Bewertungsbild"
+    "reviewImageAlt": "Bewertungsbild",
+    "rateOneStar": "Mit {{count}} Stern bewerten",
+    "rateStars": "Mit {{count}} Sternen bewerten",
+    "ratingSummary": "{{rating}} ({{total_reviews}} Bewertungen)",
+    "noReviews": "Keine Bewertungen"
+  },
+  "navigation": {
+    "home": "Startseite",
+    "menu": "Menü",
+    "allProducts": "Alle Produkte",
+    "policies": "Richtlinien",
+    "backToPolicies": "Zurück zu den Richtlinien"
+  },
+  "countdown": {
+    "days": "Tage",
+    "hours": "Stunden",
+    "minutes": "Minuten",
+    "seconds": "Sekunden"
   }
 }

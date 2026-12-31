@@ -1,4 +1,7 @@
-import { IMAGES_PLACEHOLDERS } from "@weaverse/hydrogen/react-router";
+import {
+  IMAGES_PLACEHOLDERS,
+  useTranslation,
+} from "@weaverse/hydrogen/react-router";
 import { Image } from "~/components/image";
 import { Link } from "~/components/link";
 import { RevealUnderline } from "~/components/reveal-underline";
@@ -49,6 +52,7 @@ interface PagesListProps {
 }
 
 export function PagesList({ pages }: PagesListProps) {
+  const { t } = useTranslation();
   return (
     <div className="grid grid-cols-1 gap-x-4 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
       {pages.map((page) => (
@@ -74,7 +78,7 @@ export function PagesList({ pages }: PagesListProps) {
             )}
             <div>
               <Link to={getPageHref(page)} variant="underline">
-                View page →
+                {t("search.viewPage")}
               </Link>
             </div>
           </div>

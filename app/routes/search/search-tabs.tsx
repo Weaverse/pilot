@@ -1,3 +1,4 @@
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import { cn } from "~/utils/cn";
 import type { SearchCounts, SearchType } from "./types";
 
@@ -7,22 +8,18 @@ interface SearchTabsProps {
   onTabChange: (type: SearchType) => void;
 }
 
-const tabs: { type: SearchType; label: string }[] = [
-  { type: "products", label: "Products" },
-  { type: "articles", label: "Articles" },
-  { type: "pages", label: "Pages" },
-  { type: "collections", label: "Collections" },
-];
+const TABS: SearchType[] = ["products", "articles", "pages", "collections"];
 
 export function SearchTabs({
   counts,
   activeTab,
   onTabChange,
 }: SearchTabsProps) {
+  const { t } = useTranslation();
   return (
     <div className="border-line-subtle border-b">
       <div className="flex gap-8">
-        {tabs.map(({ type, label }) => (
+        {TABS.map((type) => (
           <button
             key={type}
             type="button"
@@ -34,7 +31,9 @@ export function SearchTabs({
                 : "text-body-subtle hover:text-foreground",
             )}
           >
-            <span>{label}</span>
+            <span className="inline-block first-letter:uppercase">
+              {t(`search.types.${type}`)}
+            </span>
             <span
               className={cn(
                 "ml-1.5",

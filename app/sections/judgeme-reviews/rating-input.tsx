@@ -1,3 +1,4 @@
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import { useState } from "react";
 import { Icon } from "~/components/icon";
 import { cn } from "~/utils/cn";
@@ -17,6 +18,7 @@ export function RatingInput({
   rating,
   onRatingChange,
 }: RatingInputProps) {
+  const { t } = useTranslation();
   const [hoverRating, setHoverRating] = useState(0);
 
   return (
@@ -44,7 +46,10 @@ export function RatingInput({
                 ? "scale-110 text-(--color-product-reviews)"
                 : "text-gray-300 hover:scale-105 hover:text-(--color-product-reviews)",
             )}
-            aria-label={`Rate ${value} star${value !== 1 ? "s" : ""}`}
+            aria-label={t(
+              value === 1 ? "review.rateOneStar" : "review.rateStars",
+              { count: value },
+            )}
             aria-pressed={value === rating}
           >
             <Icon

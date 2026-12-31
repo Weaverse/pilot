@@ -1,3 +1,4 @@
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import { Icon } from "~/components/icon";
 import { ScrollReveal } from "~/components/scroll-reveal";
 
@@ -7,7 +8,8 @@ interface QuantityProps {
   label?: string;
 }
 export function Quantity(props: QuantityProps) {
-  const { value, onChange, label = "Quantity" } = props;
+  const { t } = useTranslation();
+  const { value, onChange, label = t("product.quantity") } = props;
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     // Prevent the user from entering non-numeric characters
     if (
@@ -27,7 +29,7 @@ export function Quantity(props: QuantityProps) {
         <button
           type="button"
           name="decrease-quantity"
-          aria-label="Decrease quantity"
+          aria-label={t("accessibility.decreaseQuantity")}
           className="flex h-10 w-10 items-center justify-center transition"
           disabled={value <= 1}
           onClick={() => onChange(value - 1)}
@@ -36,7 +38,7 @@ export function Quantity(props: QuantityProps) {
         </button>
         <input
           className="w-12 border-none px-1 py-2.5 text-center focus:ring-0 focus:outline-hidden"
-          aria-label={label || "Quantity"}
+          aria-label={label || t("product.quantity")}
           value={value}
           onKeyDown={handleKeyDown}
           onChange={(e) => onChange(Number(e.currentTarget.value))}
@@ -45,7 +47,7 @@ export function Quantity(props: QuantityProps) {
           type="button"
           className="text-body hover:text-body flex h-10 w-10 items-center justify-center transition"
           name="increase-quantity"
-          aria-label="Increase quantity"
+          aria-label={t("accessibility.increaseQuantity")}
           onClick={() => onChange(value + 1)}
         >
           <Icon name="plus" size={18} />

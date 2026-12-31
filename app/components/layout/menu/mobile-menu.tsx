@@ -1,6 +1,9 @@
 import * as Collapsible from "@radix-ui/react-collapsible";
 import * as Dialog from "@radix-ui/react-dialog";
-import { getThemeElementProps } from "@weaverse/hydrogen/react-router";
+import {
+  getThemeElementProps,
+  useTranslation,
+} from "@weaverse/hydrogen/react-router";
 import { Icon } from "~/components/icon";
 import Link from "~/components/link";
 import { ScrollArea } from "~/components/scroll-area";
@@ -11,6 +14,7 @@ import { cn } from "~/utils/cn";
 import { headerSettings } from "~/weaverse/settings/header";
 
 export function MobileMenu() {
+  const { t } = useTranslation();
   const { headerMenu } = useShopMenu();
 
   if (!headerMenu) {
@@ -47,9 +51,12 @@ export function MobileMenu() {
         >
           <ShopifyInboxOverlayGuard />
           <Dialog.Title asChild>
-            <div className="px-4">Menu</div>
+            <div className="px-4">{t("navigation.menu")}</div>
           </Dialog.Title>
-          <Dialog.Close className="fixed top-4 right-4" aria-label="Close menu">
+          <Dialog.Close
+            className="fixed top-4 right-4"
+            aria-label={t("accessibility.closeMenu")}
+          >
             <Icon name="x" className="h-5 w-5" />
           </Dialog.Close>
           <div className="border-line-subtle mt-4 border-t" />
@@ -107,9 +114,10 @@ function CollapsibleMenuItem({ item }: { item: SingleMenuItem }) {
 function MenuTrigger(
   props: Dialog.DialogTriggerProps & { ref?: React.Ref<HTMLButtonElement> },
 ) {
+  const { t } = useTranslation();
   const { ...rest } = props;
   return (
-    <button type="button" aria-label="Open menu" {...rest}>
+    <button type="button" aria-label={t("accessibility.openMenu")} {...rest}>
       <Icon name="list" className="h-5 w-5" />
     </button>
   );

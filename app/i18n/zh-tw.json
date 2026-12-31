@@ -18,7 +18,9 @@
       "estimatedTotal": "預估總計：",
       "taxesDiscountsShipping": "稅金、折扣與{{link}}將於結帳時計算。",
       "shipping": "運費",
-      "viewCart": "查看購物車"
+      "viewCart": "查看購物車",
+      "discount": "折扣",
+      "giftCard": "禮品卡"
     },
     "actions": {
       "addNote": "新增備註",
@@ -28,7 +30,9 @@
       "cancel": "取消",
       "saveNote": "儲存備註",
       "apply": "套用",
-      "redeem": "兌換"
+      "redeem": "兌換",
+      "note": "備註",
+      "applyDiscountCode": "使用折扣碼"
     },
     "messages": {
       "noteSaved": "購物車備註已儲存 🎉",
@@ -54,14 +58,24 @@
     "remove": "移除",
     "pictureOf": "{{name}}的圖片",
     "secondPictureOf": "{{name}}的第二張圖片",
-    "combinationUnavailable": "您的連結中的款式組合無法提供，目前顯示的是{{variant}}。"
+    "combinationUnavailable": "您的連結中的款式組合無法提供，目前顯示的是{{variant}}。",
+    "quantity": "數量",
+    "notAvailable": "{{name}}(無法選擇)",
+    "addFailed": "無法加入購物車,請再試一次。",
+    "featuredProducts": "精選商品",
+    "image": "商品圖片",
+    "video": "商品影片",
+    "addBundleToCart": "將組合加入購物車",
+    "unavailable": "無法購買",
+    "bundledProducts": "組合內的商品"
   },
   "newsletter": {
     "popup": {
       "heading": "保持關注！",
       "description": "訂閱我們的電子報，獲取專屬優惠、新品資訊等更多內容。",
       "buttonText": "首單享 15% 折扣",
-      "placeholder": "請輸入您的電子郵件"
+      "placeholder": "請輸入您的電子郵件",
+      "dontShowAgain": "不再顯示"
     }
   },
   "search": {
@@ -74,7 +88,20 @@
     "trendingProducts": "熱門商品",
     "problemLoadingProducts": "載入相關商品時發生問題",
     "popularKeywords": "太陽眼鏡、帽子、外套、鞋子",
-    "popularSearches": "熱門搜尋："
+    "popularSearches": "熱門搜尋：",
+    "types": {
+      "queries": "建議",
+      "products": "商品",
+      "articles": "文章",
+      "pages": "頁面",
+      "collections": "系列"
+    },
+    "noneAvailable": "沒有{{type}}。",
+    "noneFound": "找不到{{type}}",
+    "noneMatching": "找不到符合「{{term}}」的{{type}}",
+    "checkSpelling": "請檢查拼字或改用其他關鍵字",
+    "byVendor": "{{vendor}}",
+    "viewPage": "查看頁面 →"
   },
   "footer": {
     "bio": "<p>我們是一支由設計師、開發者與創意人才組成的團隊，熱衷於打造美觀實用的產品。</p>",
@@ -105,7 +132,38 @@
     "removeDiscount": "移除折扣碼 {{code}}",
     "predictiveSearch": "智慧搜尋",
     "quickShopModal": "快速選購視窗",
-    "skipToContent": "跳至主要內容"
+    "skipToContent": "跳至主要內容",
+    "cartWithOneItem": "購物車,{{count}} 件商品",
+    "cartWithItems": "購物車,{{count}} 件商品",
+    "loadingCart": "正在載入購物車",
+    "itemsIncluded": "{{name}} 包含的商品",
+    "dismissError": "關閉錯誤訊息",
+    "decreaseQuantity": "減少數量",
+    "increaseQuantity": "增加數量",
+    "stickyAddToCart": "固定的加入購物車列",
+    "clearSearch": "清除搜尋",
+    "openMenu": "開啟選單",
+    "closeMenu": "關閉選單",
+    "selectCountry": "選擇國家/地區",
+    "selectMarket": "選擇 {{country}}",
+    "selectMarketLanguage": "選擇 {{country}}({{language}})",
+    "loadingAccount": "正在載入帳戶",
+    "accountModal": "帳戶對話框",
+    "closeAccountModal": "關閉帳戶對話框",
+    "newsletterSignup": "訂閱電子報",
+    "previousSlide": "上一張投影片",
+    "nextSlide": "下一張投影片",
+    "previousMedia": "上一個媒體",
+    "nextMedia": "下一個媒體",
+    "zoomMedia": "放大商品媒體",
+    "mediaZoom": "商品媒體放大檢視",
+    "scrollLeft": "向左捲動",
+    "scrollRight": "向右捲動",
+    "firstPage": "第一頁",
+    "previousPage": "上一頁",
+    "nextPage": "下一頁",
+    "lastPage": "最後一頁",
+    "viewCollection": "查看 {{title}} 系列"
   },
   "account": {
     "signOut": "登出",
@@ -163,7 +221,32 @@
       "country": "國家",
       "countryPlaceholder": "國家（地區）代碼",
       "phone": "電話",
-      "setDefault": "設為預設地址"
+      "setDefault": "設為預設地址",
+      "countryHint": "兩個字母的國家/地區代碼,例如 TW 或 HK"
+    },
+    "myAccount": "我的帳戶",
+    "order": {
+      "title": "訂單詳情",
+      "back": "返回我的帳戶",
+      "placedOn": "下單日期:{{date}}",
+      "product": "商品",
+      "price": "目前價格",
+      "shippingAddress": "收件地址",
+      "noShippingAddress": "未設定收件地址",
+      "status": "狀態",
+      "subtotal": "小計",
+      "tax": "稅金",
+      "shipping": "運費",
+      "total": "總計",
+      "totalSavings": "共節省"
+    },
+    "orderStatus": {
+      "success": "成功",
+      "pending": "待處理",
+      "open": "未完成",
+      "failure": "失敗",
+      "error": "錯誤",
+      "cancelled": "已取消"
     }
   },
   "collection": {
@@ -188,7 +271,9 @@
       "minPrice": "最低價格",
       "maxPrice": "最高價格",
       "to": "至"
-    }
+    },
+    "showMore": "顯示更多",
+    "showLess": "收合"
   },
   "productDetails": {
     "description": "商品描述",
@@ -224,6 +309,23 @@
     "closeImageAriaLabel": "關閉圖片",
     "previousImageAriaLabel": "上一張圖片",
     "nextImageAriaLabel": "下一張圖片",
-    "reviewImageAlt": "評論圖片"
+    "reviewImageAlt": "評論圖片",
+    "rateOneStar": "評 {{count}} 星",
+    "rateStars": "評 {{count}} 星",
+    "ratingSummary": "{{rating}}({{total_reviews}} 則評價)",
+    "noReviews": "尚無評價"
+  },
+  "navigation": {
+    "home": "首頁",
+    "menu": "選單",
+    "allProducts": "所有商品",
+    "policies": "政策",
+    "backToPolicies": "返回政策列表"
+  },
+  "countdown": {
+    "days": "天",
+    "hours": "小時",
+    "minutes": "分鐘",
+    "seconds": "秒"
   }
 }

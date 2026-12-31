@@ -1,6 +1,7 @@
 import {
   createSchema,
   type WeaverseComponentProps,
+  useTranslation,
 } from "@weaverse/hydrogen/react-router";
 import { elementAttributes } from "~/utils/element-attributes";
 import { Filters } from "./filters";
@@ -27,6 +28,7 @@ function CollectionFilters(props: CollectionFiltersProps) {
     filterItemsLimit,
     ...rest
   } = props;
+  const { t } = useTranslation();
 
   return (
     <div
@@ -38,7 +40,7 @@ function CollectionFilters(props: CollectionFiltersProps) {
         className="sticky flex h-[calc(100vh-var(--height-nav)-20px)] flex-col gap-4 pt-6 pr-5"
         style={{ top: "calc(var(--height-nav))" }}
       >
-        <h4 className="text-lg font-semibold">Filters</h4>
+        <h4 className="text-lg font-semibold">{t("collection.filters")}</h4>
         <Filters
           expandFilters={expandFilters}
           showFiltersCount={showFiltersCount}

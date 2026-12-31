@@ -1,6 +1,7 @@
 import * as Checkbox from "@radix-ui/react-checkbox";
 import * as Dialog from "@radix-ui/react-dialog";
 import { flattenConnection } from "@shopify/hydrogen";
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import clsx from "clsx";
 import type { ActionFunction } from "react-router";
 import {
@@ -114,6 +115,7 @@ export const action: ActionFunction = async ({ request, context }) => {
 };
 
 export default function AccountEditAddressForm() {
+  const { t } = useTranslation();
   const { id: addressId } = useParams();
   const isNewAddress = addressId === "add";
   const actionData = useActionData<{ formError?: string }>();
@@ -134,7 +136,11 @@ export default function AccountEditAddressForm() {
   return (
     <div className="space-y-2">
       <div className="py-2.5 text-xl">
-        {isNewAddress ? "Add new address" : "Edit address"}
+        {t(
+          isNewAddress
+            ? "account.addressForm.titleAdd"
+            : "account.addressForm.titleEdit",
+        )}
       </div>
       <Form method="post" className="space-y-3">
         <input
@@ -150,7 +156,7 @@ export default function AccountEditAddressForm() {
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div>
             <label htmlFor="firstName" className="mb-1 block">
-              First name
+              {t("account.edit.firstName")}
             </label>
             <input
               className="border-line w-full appearance-none border p-3 focus:outline-hidden"
@@ -159,14 +165,14 @@ export default function AccountEditAddressForm() {
               required
               type="text"
               autoComplete="given-name"
-              placeholder="First name"
-              aria-label="First name"
+              placeholder={t("account.edit.firstName")}
+              aria-label={t("account.edit.firstName")}
               defaultValue={address?.firstName ?? ""}
             />
           </div>
           <div>
             <label htmlFor="lastName" className="mb-1 block">
-              Last name
+              {t("account.edit.lastName")}
             </label>
             <input
               className="border-line w-full appearance-none border p-3 focus:outline-hidden"
@@ -175,14 +181,14 @@ export default function AccountEditAddressForm() {
               required
               type="text"
               autoComplete="family-name"
-              placeholder="Last name"
-              aria-label="Last name"
+              placeholder={t("account.edit.lastName")}
+              aria-label={t("account.edit.lastName")}
               defaultValue={address?.lastName ?? ""}
             />
           </div>
           <div className="md:col-span-2">
             <label htmlFor="company" className="mb-1 block">
-              Company
+              {t("account.addressForm.company")}
             </label>
             <input
               className="border-line w-full appearance-none border p-3 focus:outline-hidden"
@@ -190,14 +196,14 @@ export default function AccountEditAddressForm() {
               name="company"
               type="text"
               autoComplete="organization"
-              placeholder="Company"
-              aria-label="Company"
+              placeholder={t("account.addressForm.company")}
+              aria-label={t("account.addressForm.company")}
               defaultValue={address?.company ?? ""}
             />
           </div>
           <div className="md:col-span-2">
             <label htmlFor="address1" className="mb-1 block">
-              Address line 1
+              {t("account.addressForm.address1")}
             </label>
             <input
               className="border-line w-full appearance-none border p-3 focus:outline-hidden"
@@ -205,15 +211,15 @@ export default function AccountEditAddressForm() {
               name="address1"
               type="text"
               autoComplete="address-line1"
-              placeholder="Address line 1*"
+              placeholder={t("account.addressForm.address1Required")}
               required
-              aria-label="Address line 1"
+              aria-label={t("account.addressForm.address1")}
               defaultValue={address?.address1 ?? ""}
             />
           </div>
           <div className="md:col-span-2">
             <label htmlFor="address2" className="mb-1 block">
-              Address line 2
+              {t("account.addressForm.address2")}
             </label>
             <input
               className="border-line w-full appearance-none border p-3 focus:outline-hidden"
@@ -221,14 +227,14 @@ export default function AccountEditAddressForm() {
               name="address2"
               type="text"
               autoComplete="address-line2"
-              placeholder="Address line 2"
-              aria-label="Address line 2"
+              placeholder={t("account.addressForm.address2")}
+              aria-label={t("account.addressForm.address2")}
               defaultValue={address?.address2 ?? ""}
             />
           </div>
           <div>
             <label htmlFor="city" className="mb-1 block">
-              City
+              {t("account.addressForm.city")}
             </label>
             <input
               className="border-line w-full appearance-none border p-3 focus:outline-hidden"
@@ -237,14 +243,14 @@ export default function AccountEditAddressForm() {
               type="text"
               required
               autoComplete="address-level2"
-              placeholder="City"
-              aria-label="City"
+              placeholder={t("account.addressForm.city")}
+              aria-label={t("account.addressForm.city")}
               defaultValue={address?.city ?? ""}
             />
           </div>
           <div>
             <label htmlFor="zoneCode" className="mb-1 block">
-              State / Province
+              {t("account.addressForm.state")}
             </label>
             <input
               className="border-line w-full appearance-none border p-3 focus:outline-hidden"
@@ -252,15 +258,15 @@ export default function AccountEditAddressForm() {
               name="zoneCode"
               type="text"
               autoComplete="address-level1"
-              placeholder="State / Province (zoneCode)"
+              placeholder={t("account.addressForm.statePlaceholder")}
               required
-              aria-label="State / Province (zoneCode)"
+              aria-label={t("account.addressForm.state")}
               defaultValue={address?.zoneCode ?? ""}
             />
           </div>
           <div>
             <label htmlFor="zip" className="mb-1 block">
-              Zip / Postal Code
+              {t("account.addressForm.zip")}
             </label>
             <input
               className="border-line w-full appearance-none border p-3 focus:outline-hidden"
@@ -268,39 +274,41 @@ export default function AccountEditAddressForm() {
               name="zip"
               type="text"
               autoComplete="postal-code"
-              placeholder="Zip / Postal Code"
+              placeholder={t("account.addressForm.zip")}
               required
-              aria-label="Zip"
+              aria-label={t("account.addressForm.zip")}
               defaultValue={address?.zip ?? ""}
             />
           </div>
           <div className="space-y-1">
-            <label htmlFor="countryCode">Country</label>
+            <label htmlFor="countryCode">
+              {t("account.addressForm.country")}
+            </label>
             <input
               className="border-line w-full appearance-none border p-3 focus:outline-hidden"
               id="countryCode"
               name="countryCode"
               type="text"
               autoComplete="country"
-              placeholder="Country Code"
+              placeholder={t("account.addressForm.countryPlaceholder")}
               required
               maxLength={2}
               pattern="[A-Za-z]{2}"
-              title="Two-letter country code, such as US or GB"
-              aria-label="Country Code"
+              title={t("account.addressForm.countryHint")}
+              aria-label={t("account.addressForm.countryPlaceholder")}
               defaultValue={address?.countryCode ?? ""}
             />
           </div>
           <div className="space-y-1">
-            <label htmlFor="phone">Phone</label>
+            <label htmlFor="phone">{t("account.addressForm.phone")}</label>
             <input
               className="border-line w-full appearance-none border p-3 focus:outline-hidden"
               id="phone"
               name="phoneNumber"
               type="tel"
               autoComplete="tel"
-              placeholder="Phone"
-              aria-label="Phone"
+              placeholder={t("account.addressForm.phone")}
+              aria-label={t("account.addressForm.phone")}
               defaultValue={address?.phoneNumber ?? ""}
             />
           </div>
@@ -320,7 +328,9 @@ export default function AccountEditAddressForm() {
               <Icon name="check" className="h-4 w-4" />
             </Checkbox.Indicator>
           </Checkbox.Root>
-          <label htmlFor="defaultAddress">Set as default address</label>
+          <label htmlFor="defaultAddress">
+            {t("account.addressForm.setDefault")}
+          </label>
         </div>
         <div className="flex items-center justify-end gap-6">
           <Dialog.Close asChild>
@@ -328,7 +338,7 @@ export default function AccountEditAddressForm() {
               to="/account/address"
               className="underline-offset-4 hover:underline"
             >
-              Cancel
+              {t("account.edit.cancel")}
             </Link>
           </Dialog.Close>
           <Button
@@ -337,7 +347,11 @@ export default function AccountEditAddressForm() {
             variant="primary"
             disabled={state !== "idle"}
           >
-            {state === "submitting" ? "Saving" : "Save"}
+            {t(
+              state === "submitting"
+                ? "account.edit.saving"
+                : "account.edit.save",
+            )}
           </Button>
         </div>
       </Form>

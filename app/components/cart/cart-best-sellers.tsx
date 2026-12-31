@@ -30,7 +30,7 @@ interface CartBestSellersProps {
  */
 export function CartBestSellers({
   count = 4,
-  heading = "Shop Best Sellers",
+  heading,
   query,
   reverse,
   sortKey = "BEST_SELLING",

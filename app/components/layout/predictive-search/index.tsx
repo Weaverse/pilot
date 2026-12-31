@@ -1,6 +1,7 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import * as VisuallyHidden from "@radix-ui/react-visually-hidden";
 import { PredictiveSearchProvider } from "@shopify/hydrogen/react";
+import { useTranslation } from "@weaverse/hydrogen/react-router";
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { Icon } from "~/components/icon";
@@ -15,6 +16,7 @@ import { PredictiveSearchResult } from "./predictive-search-result";
 import { PredictiveSearchForm } from "./search-form";
 
 export function PredictiveSearchButton() {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
@@ -31,7 +33,7 @@ export function PredictiveSearchButton() {
         asChild
         className="hidden h-8 w-8 items-center justify-center focus-visible:outline-hidden lg:flex"
       >
-        <button type="button" aria-label="Search">
+        <button type="button" aria-label={t("search.title")}>
           <Icon name="magnifying-glass" className="h-5 w-5" />
         </button>
       </Dialog.Trigger>
@@ -55,7 +57,7 @@ export function PredictiveSearchButton() {
         >
           <ShopifyInboxOverlayGuard />
           <VisuallyHidden.Root asChild>
-            <Dialog.Title>Predictive search</Dialog.Title>
+            <Dialog.Title>{t("accessibility.predictiveSearch")}</Dialog.Title>
           </VisuallyHidden.Root>
           {/* Mounted with the dialog, so every open starts with fresh results.
               No debounce: a request per keystroke, earlier ones cancelled, as before. */}
@@ -93,7 +95,7 @@ export function PredictiveSearchButton() {
                             }
                           }
                         }}
-                        placeholder="Enter a keyword"
+                        placeholder={t("search.enterKeyword")}
                         ref={inputRef}
                         autoComplete="off"
                         className="h-full w-full border-none py-4 focus:ring-0 focus:outline-hidden focus-visible:outline-hidden"
@@ -101,7 +103,7 @@ export function PredictiveSearchButton() {
                       <button
                         type="button"
                         className="shrink-0 p-1 text-gray-500"
-                        aria-label="Clear search"
+                        aria-label={t("accessibility.clearSearch")}
                         onClick={() => {
                           if (inputRef.current) {
                             inputRef.current.value = "";
@@ -133,6 +135,7 @@ export function PredictiveSearchButton() {
 }
 
 function PredictiveSearchResults() {
+  const { t } = useTranslation();
   const { results, totalResults, searchTerm } = usePredictiveSearch();
   const queries = results?.find(({ type }) => type === "queries");
   const articles = results?.find(({ type }) => type === "articles");
@@ -168,7 +171,7 @@ function PredictiveSearchResults() {
                 variant="underline"
                 className="flex w-fit items-center gap-2"
               >
-                <span>View all results</span>
+                <span>{t("search.viewAllResults")}</span>
                 <Icon name="arrow-right" className="h-4 w-4" />
               </Link>
             </div>
@@ -180,12 +183,13 @@ function PredictiveSearchResults() {
 }
 
 function NoResults({ searchTerm }: { searchTerm: string }) {
+  const { t } = useTranslation();
   if (!searchTerm) {
     return null;
   }
   return (
     <p className="bg-background shadow-header w-160 rounded-b-lg p-6">
-      No results found for <q>{searchTerm}</q>
+      {t("search.noResultsShort")} <q>{searchTerm}</q>
     </p>
   );
 }
