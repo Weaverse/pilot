@@ -13,7 +13,7 @@
  * before serialization.
  */
 
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import { buildManifest, MANIFEST_PATH } from "./weaverse-manifest.mjs";
@@ -79,6 +79,7 @@ async function main() {
     return;
   }
 
+  await mkdir(path.dirname(MANIFEST_PATH), { recursive: true });
   await writeFile(MANIFEST_PATH, json);
   console.log(
     `Wrote ${relativePath} (${manifest.components.length} components, ${hash}).`,
