@@ -82,7 +82,12 @@ const BLOGS_QUERY = gql(`
         title
         description
       }
-      articles(first: $pageBy, after: $cursor) {
+      articles(
+        first: $pageBy
+        after: $cursor
+        sortKey: PUBLISHED_AT
+        reverse: true
+      ) {
         edges {
           node {
             ...Article

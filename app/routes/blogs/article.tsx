@@ -123,7 +123,7 @@ const ARTICLE_QUERY = gql(`
           title
         }
       }
-      articles (first: 20) {
+      articles(first: 20, sortKey: PUBLISHED_AT, reverse: true) {
         nodes {
             ...Article
         }
