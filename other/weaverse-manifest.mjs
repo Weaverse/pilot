@@ -46,7 +46,7 @@ export async function loadRegisteredComponents() {
   const server = await createServer({
     configFile: false,
     root: REPO_ROOT,
-    server: { middlewareMode: true, hmr: false },
+    server: { middlewareMode: true, hmr: false, ws: false },
     optimizeDeps: { noDiscovery: true },
     resolve: {
       alias: [{ find: /^~\//, replacement: path.join(REPO_ROOT, "app/") }],
