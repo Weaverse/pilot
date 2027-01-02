@@ -20,6 +20,7 @@ import { Quantity } from "~/components/product/quantity";
 import { VariantPrices } from "~/components/product/variant-prices";
 import { VariantSelector } from "~/components/product/variant-selector";
 import { ProductMedia } from "~/components/product-media";
+import { Prose } from "~/components/prose";
 import { ScrollReveal } from "~/components/scroll-reveal";
 import { layoutInputs, Section } from "~/components/section";
 import { cn } from "~/utils/cn";
@@ -140,10 +141,11 @@ function SingleProductContent({
                 noReviewsText={t("review.noReviews")}
                 errorText=""
               />
-              <p
+              <Prose
+                as="p"
+                unstyled
+                html={product?.summary}
                 className="line-clamp-5 leading-relaxed"
-                suppressHydrationWarning
-                dangerouslySetInnerHTML={{ __html: product?.summary }}
               />
               {isBundle && (
                 <div className="space-y-3">

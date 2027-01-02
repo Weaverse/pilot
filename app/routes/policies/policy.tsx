@@ -6,6 +6,7 @@ import invariant from "tiny-invariant";
 import { seoPayload } from "~/.server/seo";
 import { BreadCrumb } from "~/components/breadcrumb";
 import Link from "~/components/link";
+import { Prose } from "~/components/prose";
 import { Section } from "~/components/section";
 import { CACHE_DEFAULT, routeHeaders } from "~/utils/cache";
 import { unwrapStorefront } from "~/utils/storefront";
@@ -58,11 +59,7 @@ export default function Policies() {
         &larr; {t("navigation.backToPolicies")}
       </Link>
       <div className="mt-8 lg:mt-20">
-        <div
-          suppressHydrationWarning
-          dangerouslySetInnerHTML={{ __html: policy.body }}
-          className="prose"
-        />
+        <Prose html={policy.body} />
       </div>
     </Section>
   );

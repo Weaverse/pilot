@@ -8,6 +8,7 @@ import type { VariantProps } from "class-variance-authority";
 import { cva } from "class-variance-authority";
 import { Image } from "~/components/image";
 import Link, { type LinkProps, linkContentInputs } from "~/components/link";
+import { Prose } from "~/components/prose";
 import { ScrollReveal } from "~/components/scroll-reveal";
 import type { ImageAspectRatio } from "~/types/others";
 import { cn } from "~/utils/cn";
@@ -68,7 +69,7 @@ function ColumnWithImageItem(props: ColumnWithImageItemProps) {
       />
       <div className="mt-6 w-full space-y-3.5 text-center">
         {heading && <h6>{heading}</h6>}
-        {content && <p dangerouslySetInnerHTML={{ __html: content }} />}
+        {content && <Prose as="p" unstyled html={content} />}
         {text && (
           <Link variant={variant} to={to}>
             {text}

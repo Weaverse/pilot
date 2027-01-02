@@ -4,6 +4,7 @@ import {
   useTranslation,
 } from "@weaverse/hydrogen/react-router";
 import { useEffect } from "react";
+import { Prose } from "~/components/prose";
 import type { ThemeSettings } from "~/types/weaverse";
 import { announcementSettings } from "~/weaverse/settings/announcements";
 
@@ -81,9 +82,10 @@ export function ScrollingAnnouncement() {
             className="animate-marquee px-[calc(var(--gap)/2)] [animation-duration:var(--marquee-duration)]"
             key={idx}
           >
-            <div
+            <Prose
+              unstyled
+              html={topbarText}
               className="flex items-center gap-(--gap) whitespace-nowrap [&_p]:flex [&_p]:items-center [&_p]:gap-2"
-              dangerouslySetInnerHTML={{ __html: topbarText }}
             />
           </div>
         );

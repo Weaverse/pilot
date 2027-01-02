@@ -5,7 +5,7 @@ import {
 import type { VariantProps } from "class-variance-authority";
 import { cva } from "class-variance-authority";
 import { clsx } from "clsx";
-import { ScrollReveal } from "~/components/scroll-reveal";
+import { Prose } from "~/components/prose";
 import { elementAttributes } from "~/utils/element-attributes";
 
 export interface ParagraphProps
@@ -67,13 +67,14 @@ function Paragraph(props: ParagraphProps) {
   } = props;
   const Tag = as === "p" && BLOCK_CONTENT.test(content ?? "") ? "div" : as;
   return (
-    <ScrollReveal
+    <Prose
       as={Tag}
+      reveal
+      unstyled
+      html={content}
       {...elementAttributes(rest)}
       style={{ color }}
       className={clsx(variants({ textSize, width, alignment, className }))}
-      suppressHydrationWarning
-      dangerouslySetInnerHTML={{ __html: content }}
     />
   );
 }
