@@ -58,6 +58,9 @@ test("links that name no market get the shopper's market", () => {
   expect(localize('<a href="/discount/SALE">x</a>')).toBe(
     '<a href="/fr-ca/discount/SALE">x</a>',
   );
+  expect(localize('<a href="/discount/SAVE.10">x</a>')).toBe(
+    '<a href="/fr-ca/discount/SAVE.10">x</a>',
+  );
   expect(localize('<a href="/cart/1:2?discount=a">x</a>')).toBe(
     '<a href="/fr-ca/cart/1:2?discount=a">x</a>',
   );
@@ -78,7 +81,9 @@ test("every other link is left as the merchant wrote it", () => {
     "/cdn/shop/files/a",
     "/buy/1:2?payment=shop_pay",
     "/size-guide.pdf",
+    "/checkout ",
     "/cart/1:2?discount=a&amp;payment=shop_pay",
+    "/cart/1:2?discount=a&#38;payment=shop_pay",
   ]) {
     const html = `<a href="${href}">x</a>`;
     expect(localize(html), href).toBe(html);
@@ -124,6 +129,8 @@ test("the browser follows every link the router must not open", async () => {
     ["/api/cart", "/"],
     ["/buy/1:2", "/"],
     ["/fr-ca/products/x?variant=1", "/fr-ca"],
+    ["/fr-ca/collections/a/products/x?variant=1", "/fr-ca"],
+    ["/fr-ca/discount/SAVE.10", "/fr-ca"],
     // Another market: a new document.
     ["/products/x", "/fr-ca"],
     ["/en-ca/products/x", "/fr-ca"],

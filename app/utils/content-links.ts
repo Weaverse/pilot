@@ -18,25 +18,19 @@ const MARKET_PREFIXED = /^\/[a-z]{2}-[a-z]{2}(?=[/?#]|$)/i;
 
 /** Paths the server answers only without a market prefix. */
 const NEVER_PREFIXED =
-  /^\/(?:account\/(?:login|authorize|refresh|logout)|admin|api|buy|cdn|checkouts?|__shopify|\.well-known)(?=[/?#]|$)/i;
+  /^\/(?:account\/(?:login|authorize|refresh|logout)|admin|api|buy|cdn|checkouts?|__shopify|\.well-known)(?=[/?#\s]|$)/i;
 
 /** A cart permalink that Shop Pay checks out: `/cart/<variant>:<qty>?payment`. */
-const SHOP_PAY_PERMALINK = /^\/cart\/[^?#]*\?(?:[^#]*[&;])?payment(?=[=&#]|$)/i;
+const SHOP_PAY_PERMALINK = /^\/cart\/[^?#]*\?(?:.*[&;])?payment(?=[=&#\s]|$)/i;
 
-/** A file, such as `/size-guide.pdf`. Handles never contain a dot. */
-const FILE = /^[^?#]*\.[a-z0-9]+(?=[?#]|$)/i;
+/** A file, such as `/size-guide.pdf`. Only discount codes may contain a dot too. */
+const FILE = /^(?!\/discount\/)[^?#]*\.[a-z0-9]+(?=[?#\s]|$)/i;
 
 /**
  * Paths the router must not open: the server answers them, or redirects them
  * to Shopify or to another site.
  */
 const DOCUMENT_ONLY = /^\/(?:account|discount|cart\/[^/?#]+)(?=[/?#]|$)/i;
-
-/**
- * A product link with a variant ID. Hydrogen turns the ID into the product's
- * options on a document request only.
- */
-const PRODUCT = /^\/products\//i;
 
 /**
  * Adds the market to the links in merchant HTML that don't name one, as the
@@ -82,7 +76,9 @@ export function routerPathForLink(link: URL, current: URL): string | null {
     resolveLocale(link.pathname) !== resolveLocale(current.pathname) ||
     NEVER_PREFIXED.test(path) ||
     DOCUMENT_ONLY.test(path) ||
-    (PRODUCT.test(path) && link.searchParams.has("variant")) ||
+    // Hydrogen turns a product link's variant ID into the product's options on
+    // a document request only.
+    link.searchParams.has("variant") ||
     FILE.test(path) ||
     isAppProxyPath(path)
   ) {
