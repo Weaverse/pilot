@@ -7,6 +7,7 @@ import {
 } from "react-share";
 import { Icon } from "~/components/icon";
 import { Image } from "~/components/image";
+import { Prose } from "~/components/prose";
 import { layoutInputs, Section, type SectionProps } from "~/components/section";
 import type { RootLoader } from "~/root";
 import type { ArticleQuery } from "~/routes/blogs/article";
@@ -53,11 +54,7 @@ export default function BlogPost(props: BlogPostProps) {
         <div className="border-line-subtle mx-auto w-1/3 border-t" />
         <article className="mx-auto py-4 lg:max-w-5xl lg:py-10">
           <div className="mx-auto space-y-8 md:space-y-16">
-            <div
-              className="prose"
-              suppressHydrationWarning
-              dangerouslySetInnerHTML={{ __html: contentHtml }}
-            />
+            <Prose html={contentHtml} />
             <div className="border-line-subtle mx-auto w-1/3 border-t" />
             <div className="flex flex-col items-center justify-between gap-2 md:flex-row">
               {showShareButtons && (

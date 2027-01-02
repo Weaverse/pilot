@@ -4,6 +4,7 @@ import {
   type WeaverseImage,
 } from "@weaverse/hydrogen/react-router";
 import { Icon } from "~/components/icon";
+import { Prose } from "~/components/prose";
 import { ShopifyImage } from "~/components/shopify-image";
 import { cn } from "~/utils/cn";
 import { elementAttributes } from "~/utils/element-attributes";
@@ -51,7 +52,7 @@ export default function ProductPromoText(props: ProductPromoTextProps) {
       ) : iconName ? (
         <Icon name={iconName} className="size-5 shrink-0" />
       ) : null}
-      <div dangerouslySetInnerHTML={{ __html: text }} />
+      <Prose unstyled html={text} />
     </div>
   );
 }

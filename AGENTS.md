@@ -264,6 +264,7 @@ export let loader = async (args: WeaverseComponentLoaderArgs<DataType>) => { ...
 **Key rules:**
 - **Spread `{...elementAttributes(rest)}`** (`~/utils/element-attributes`) on the root element: it carries what Studio needs to select, outline and reorder the item (`ref`, `data-wv-*`, `id`/`elementId`, `aria-*`) and keeps the merchant's settings out of the HTML. A `<Section {...rest}>` root does this itself. `tests/unit/studio-attributes.test.ts` checks every registered component
 - **Placeholders only**: images in presets and defaults come from `IMAGES_PLACEHOLDERS`, and a section with nothing selected renders placeholders (`~/utils/placeholder`), never the store's own products or another image. Placeholder products and people render in Studio only
+- **Merchant HTML goes through `<Prose html={...}>`** (`~/components/prose`), never `dangerouslySetInnerHTML`: it keeps links in the shopper's market and opens them without a page reload. Pass `unstyled` for short text the section styles itself
 - **Render `{children}`** if the component accepts child components
 - **`type` must be unique**, use kebab-case (e.g., `hero-banner`)
 - **React 19**: use `ref` prop directly — `forwardRef` is deprecated

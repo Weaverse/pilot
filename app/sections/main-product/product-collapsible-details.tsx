@@ -7,6 +7,7 @@ import {
 import { useLoaderData } from "react-router";
 import { Icon } from "~/components/icon";
 import Link from "~/components/link";
+import { Prose } from "~/components/prose";
 import type { loader as productLoader } from "~/routes/products/product";
 import { cn } from "~/utils/cn";
 import { elementAttributes } from "~/utils/element-attributes";
@@ -75,11 +76,7 @@ export default function CollapsibleDetails(props: CollapsibleDetailsProps) {
               )}
             >
               <div className="space-y-4 px-5 pb-4">
-                <div
-                  suppressHydrationWarning
-                  className="prose"
-                  dangerouslySetInnerHTML={{ __html: content }}
-                />
+                <Prose html={content} />
                 {learnMore && (
                   <Link variant="underline" to={learnMore}>
                     {t("productDetails.learnMore")} →

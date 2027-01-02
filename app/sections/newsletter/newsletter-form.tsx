@@ -6,6 +6,7 @@ import { useFetcher } from "react-router";
 import { Banner } from "~/components/banner";
 import { Button } from "~/components/button";
 import { Icon } from "~/components/icon";
+import { Prose } from "~/components/prose";
 import { ScrollReveal } from "~/components/scroll-reveal";
 import type { CustomerApiPlayLoad } from "~/routes/api/customer";
 import { elementAttributes } from "~/utils/element-attributes";
@@ -61,9 +62,11 @@ function NewsLetterForm(props: NewsLetterInputProps) {
         </Button>
       </ScrollReveal>
       {helpText && (
-        <ScrollReveal
+        <Prose
+          reveal
+          unstyled
+          html={helpText}
           className="text-body-subtle mt-3 text-sm"
-          dangerouslySetInnerHTML={{ __html: helpText }}
         />
       )}
       {submitted && (

@@ -5,6 +5,7 @@ import {
 } from "@weaverse/hydrogen/react-router";
 import clsx from "clsx";
 import { Image } from "~/components/image";
+import { Prose } from "~/components/prose";
 import { ScrollReveal } from "~/components/scroll-reveal";
 import { elementAttributes } from "~/utils/element-attributes";
 
@@ -37,10 +38,11 @@ export default function TestimonialItem(props: TestimonialItemProps) {
       <figure className="rounded-md bg-gray-50 p-6">
         <blockquote>
           <h4 className="text-xl md:text-2xl md:leading-[1.3]">{heading}</h4>
-          <p
+          <Prose
+            as="p"
+            unstyled
+            html={content}
             className="my-4 text-gray-500"
-            suppressHydrationWarning
-            dangerouslySetInnerHTML={{ __html: content }}
           />
         </blockquote>
         <figcaption className="flex items-center space-x-3">

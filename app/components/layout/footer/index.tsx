@@ -1,3 +1,4 @@
+import { Prose } from "~/components/prose";
 import { ShopifyImage } from "~/components/shopify-image";
 import {
   getThemeElementProps,
@@ -91,7 +92,7 @@ export function Footer() {
                   </h3>
                 )}
                 {t("footer.bio") ? (
-                  <div dangerouslySetInnerHTML={{ __html: t("footer.bio") }} />
+                  <Prose unstyled html={t("footer.bio")} />
                 ) : null}
                 <SocialLinks
                   socialInstagram={socialInstagram}

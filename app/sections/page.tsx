@@ -1,6 +1,7 @@
 import { createSchema, useTranslation } from "@weaverse/hydrogen/react-router";
 import { useLoaderData } from "react-router";
 import { Link } from "~/components/link";
+import { Prose } from "~/components/prose";
 import { layoutInputs, Section, type SectionProps } from "~/components/section";
 import type { PageDetailsQuery } from "~/routes/pages/regular-page";
 
@@ -25,11 +26,7 @@ export default function Page(props: PageProps) {
         </div>
         <h1 className="h2 mb-8 text-center md:mb-16">{page.title}</h1>
         <div className="mx-auto max-w-3xl">
-          <div
-            suppressHydrationWarning
-            dangerouslySetInnerHTML={{ __html: page.body }}
-            className="prose border-t border-gray-200"
-          />
+          <Prose html={page.body} className="border-t border-gray-200" />
         </div>
       </Section>
     );
